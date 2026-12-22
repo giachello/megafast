@@ -1,10 +1,10 @@
-# Superfast - a completely vibecoded 8086 assembly code game (including the clipart)
+# Megafast - a completely vibecoded 8086 assembly code game (including the clipart)
 
 This is a demo game that's entirely vibecoded with OpenAI's Codex 5.2. 
 
 I've always wanted to code a game like Gradius that would work on a 1981 IBM PC. That required coding it all in assembly and using lots of hardware tricks. However, the work required to get anything working was just too long, so I abandoned it after a half-hearted attempt a few years ago.
 
-Enter OpenAI Codex and vibe coding. I wrote this in a few hours while watching TV.
+Enter OpenAI Codex and vibe coding. It helped me write this in a few hours while watching TV.
 
 It is written for the IBM PC in 8086 assembly language and runs on emulators like 86Box, DosBox and on original hardware (CGA/EGA/VGA required).
 
@@ -13,23 +13,20 @@ It is written for the IBM PC in 8086 assembly language and runs on emulators lik
 
 
 ## What is this
-This is a horizontal scroll videogame. A space ship flys into a cavern. It avoids things (aliens, asteroids) and can destroy them using a laser beam. 
+This is a vertical scroll videogame. A space ship flys into a cavern. It avoids things (aliens, asteroids) and can destroy them using a laser beam. 
 
 The only way to do this on a IBM PC (which has a memory mapped video card, no graphics acceleration and just 300-400K memory access instructions per second) is to use assembly and hardware tricks. Everything is vibecoded using VSCode and Codex, including the art and music using ChatGPT.
 
 To run it, copy the repo, and use [nasm](https://www.nasm.us) to assemble into a .COM file.
 
 ## Why are you doing this?
-This is not about writing a game, or learn assembly language. 
+This is not about writing a game, or learn assembly language. I already know how to do both things.
 
-The purpose of this project is to understand:
+This is a  "why not"  project, with the secondary benefits of:
 
-- what are common pitfalls of vibecoding agents.
-- how do I become proficient with agents? how do I move from coding to effective spec writing.
-- can a 2026 LLM write software in a 40-50 year old programming language
-- how fast is the vibecoding loop
-- how effective is Codex at learning to develop and will it improve over time?
-- what other tools are required (e.g., debug)
+- getting a feel for what are common pitfalls of AI-assisted coding.
+- becoming proficient with agents and spec writing.
+- improve my vibecoding loop speed
 
 ## A few learnings
 - pitfalls: state preservation across instructions, ignores implicit knowledge in the langauge

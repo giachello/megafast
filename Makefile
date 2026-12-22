@@ -1,9 +1,9 @@
-sfast.com: sfast.asm
-	nasm -f bin sfast.asm -o sfast.com -l sfast.lst
+megafast.com: megafast.asm
+	nasm -f bin megafast.asm -o megafast.com -l megafast.lst
 
 .PHONY: clean
 clean:
-	rm -f sfast.com sfast.lst
+	rm -f megafast.com megafast.lst
 
 install:
-	mcopy -i ~/Emulators/86Box/Images/giochetti.img sfast.com :: 
+	mcopy -i ~/Emulators/86Box/Images/giochetti.img megafast.com :: 
