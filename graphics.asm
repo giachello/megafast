@@ -131,6 +131,13 @@ write_string:
     shl ax, 1
     add di, ax
     add di, [bp-6]
+    and di, 1FFFh
+    mov ax, [bp-8]
+    add ax, [bp-10]
+    test al, 1
+    jz .row_bank_ready
+    or di, 2000h
+.row_bank_ready:
 
     ; Left 4 pixels (font bits 7..4) -> destination byte [ES:DI].
     mov al, [bp-14]
@@ -148,7 +155,12 @@ write_string:
     or bl, al
     mov [es:di], bl
 
-    ; Right 4 pixels (font bits 3..0) -> destination byte [ES:DI+1].
+    ; Right 4 pixels (font bits 3..0), wrapping within the same bank.
+    inc di
+    test di, 1FFFh
+    jnz .right_byte_ready
+    sub di, 2000h
+.right_byte_ready:
     mov al, [bp-14]
     and al, 0Fh
     xor bh, bh
@@ -157,10 +169,10 @@ write_string:
     mov ah, al
     and al, dl
     not ah
-    mov bl, [es:di+1]
+    mov bl, [es:di]
     and bl, ah
     or bl, al
-    mov [es:di+1], bl
+    mov [es:di], bl
 
     inc word [bp-10]
     cmp word [bp-10], 8

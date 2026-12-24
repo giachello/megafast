@@ -5,5 +5,5 @@ megafast.com: megafast.asm
 clean:
 	rm -f megafast.com megafast.lst
 
-install:
-	mcopy -i ~/Emulators/86Box/Images/giochetti.img megafast.com :: 
+install: megafast.com
+	mcopy -o -i ~/Emulators/86Box/Images/giochetti.img megafast.com :: 

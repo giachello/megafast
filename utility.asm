@@ -1,0 +1,106 @@
+
+; -----------------------------
+; Loop 2000 times, roughly 7ms on a 4.77 MHz 8086 CPU
+short_delay:
+    mov cx, 2000
+.delay:
+    loop .delay
+    ret
+
+; Convert AX to four uppercase hexadecimal ASCII digits, most significant first.
+; Returns digit 0 in AL, digit 1 in AH, digit 2 in DL, and digit 3 in DH.
+hex16_to_string:
+    push bx
+    push cx
+    mov bx, ax
+    mov cl, 4
+    mov al, bh
+    shr al, cl
+    call .hex_digit
+    mov dl, al
+    mov al, bh
+    and al, 0Fh
+    call .hex_digit
+    mov dh, al
+    mov al, bl
+    shr al, cl
+    call .hex_digit
+    mov ch, al
+    mov al, bl
+    and al, 0Fh
+    call .hex_digit
+    mov ah, dh
+    mov dh, al
+    mov al, dl
+    mov dl, ch
+    pop cx
+    pop bx
+    ret
+
+.hex_digit:
+    add al, '0'
+    cmp al, '9'
+    jbe .done
+    add al, 7
+.done:
+    ret
+
+; -----------------------------
+; Print AX as four hex digits
+print_hex16:
+    push ax
+    mov al, ah
+    call print_hex8
+    pop ax
+    call print_hex8
+    ret
+
+; -----------------------------
+; Print AL as two hex digits
+print_hex8:
+    push ax
+    mov cl, 4
+    shr al, cl
+    call print_hex_nibble
+    pop ax
+    and al, 0Fh
+    call print_hex_nibble
+    ret
+
+print_hex_nibble:
+    push bx
+    and al, 0Fh
+    add al, '0'
+    cmp al, '9'
+    jbe .out
+    add al, 7       ; skip to 'A' for hex digits A-F
+.out:
+    mov ah, 0Eh     ; print character in AL
+    mov bh, 0       ; page number for text mode
+    mov bl, 7       ; color
+    int 10h
+    pop bx
+    ret
+
+; -----------------------------
+; Set cursor position (text mode)
+; DH = row, DL = column, BH = page
+set_cursor_pos:
+    mov ah, 02h
+    int 10h
+    ret
+
+; -----------------------------
+
+
+
+; -----------------------------
+; 16-bit LCG random
+; seed = seed*25173 + 13849
+rand16:
+    mov ax, [seed]
+    mov bx, 25173
+    mul bx             ; DX:AX = AX * 25173
+    add ax, 13849
+    mov [seed], ax
+    ret

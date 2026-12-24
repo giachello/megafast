@@ -2,13 +2,14 @@
 ; NASM .COM program
 ; Conventions: routines dont' save AX,BX,CX,DX, but do save SI,DI,BP,ES if used. Stack params are WORDs unless noted otherwise. Screen buffer is accessed via ES.
 %define DEBUG 1
-; %define STEP_DEBUG 1
+%define STEP_DEBUG 1
 
 ;CLOCK_TICKS EQU 19912 ; number of PIT ticks for ~1/59.94 Hz delay (for smooth scrolling)
 CLOCK_TICKS EQU 39824 ; number of PIT ticks for ~1/30s delay (for smooth scrolling)
 ;CLOCK_TICKS EQU 0 ; standard 18.2 Hz rate
 SCROLL_INTERVAL EQU 2 ; frames per 2-pixel scroll step (1-255)
 CGA_BASE EQU 0B800h
+CGA_START_ADDR EQU 4096 ; start address in WORDS (8192 bytes = BC00 mirror = display byte 0)
 PLAYER_SPRITE_INDEX EQU 31
 BOSS_SLOT_INDEX EQU 23
 HSIZE EQU 320
@@ -63,7 +64,7 @@ start:
     call sync_vertical_retrace
     mov ax, CLOCK_TICKS ; set clock to 59.94hz
     call set_pit_rate
-    mov word [start_addr], 8192   ; start address in WORDS (8192 words = BC00 mirror = display byte 0)
+    mov word [start_addr], CGA_START_ADDR   ; start address in WORDS (8192 words = BC00 mirror = display byte 0)
 
     ; Seed RNG from BIOS timer tick
     mov ah, 00h
@@ -166,8 +167,8 @@ scroll_loop:
     ; Vertical scroll: decrement start_addr by 40 words (1 CGA row pair = 2 pixels)
     mov ax, [start_addr]
     sub ax, 40
-    jns .scroll_ok
-    add ax, 8192            ; wrap at BC00 mirror boundary
+    jns .scroll_ok          ; jump if positive or 0
+    add ax, CGA_START_ADDR            ; wrap at BC00 mirror boundary
 .scroll_ok:
     mov [start_addr], ax
     mov bx, ax
@@ -191,10 +192,43 @@ scroll_loop:
     call draw_sprites
 
 %ifdef STEP_DEBUG
+    mov ax, [start_addr]
+    call hex16_to_string
+    mov [scratch_string], ax
+    mov [scratch_string+2], dx
+    mov [scratch_string+4], 0
+; clear space
+    xor ax, ax
+    push ax            ; x1=0
+    push ax            ; y1=0
+    mov ax, 31
+    push ax            ; x2=HSIZE-1
+    mov ax, 7
+    push ax            ; y2=1
+    xor ax, ax
+    push ax            ; pattern=0 (black)
+    call fill_rect
+    add sp, 10
+; print string
+    mov ax, 0ffh
+    push ax                        ; color mask
+    mov ax, 0
+    push ax                        ; y (row 12 * 8)
+    mov ax, 0
+    push ax                        ; x (col 16 * 8)
+    mov ax,scratch_string                        ; ASCIIZ pointer
+    push ax
+    call write_string
+    add sp, 8
+
+    call write_string
 .no_input:
     call get_scancode
     cmp al, 0
     jz .no_input
+    cmp al, 01h            ; Esc
+    je exit_to_dos
+ 
 %endif
 
     cmp byte [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_COLLIDE], 6
@@ -506,7 +540,7 @@ start_new_game:
     mov cx, (32*SPRITE_STRUCT_SIZE)/2
     rep movsw
 
-    mov word [start_addr], 8192
+    mov word [start_addr], CGA_START_ADDR
     mov byte [scroll_counter], 0
     mov bx, [start_addr]
     call set_start_addr
@@ -622,6 +656,11 @@ draw_sprite:
     or dx, dx
     jz .done
 
+    and di, 1FFFh
+    test al, 1
+    jz .first_bank_ready
+    or di, 2000h
+.first_bank_ready:
     push di                    ; base start address for row 0
     push cx                    ; original height
 
@@ -629,30 +668,7 @@ draw_sprite:
     mov bp, cx
     inc bp
     shr bp, 1
-.even_rows_loop:
-    ; Coarse collision test: if any destination word is non-zero, set collision bit.
-    push di
-    mov cx, dx         ; draw_bytes
-    shr cx, 1          ; word count (sprites assumed multiple of 8px in X)
-.collision_scan_loop_even:
-    cmp word [es:di], 0
-    je .next_collision_word_even
-    or byte [bx], 1
-    jmp .collision_scan_done_even
-.next_collision_word_even:
-    add di, 2
-    loop .collision_scan_loop_even
-.collision_scan_done_even:
-    pop di
-
-    mov cx, dx
-    shr cx, 1
-    rep movsw
-
-    add di, 80
-    sub di, dx
-    dec bp
-    jnz .even_rows_loop
+    call .draw_rows
 
     ; Restore base/height, then Pass 2: rows 1,3,5,...
     pop cx
@@ -662,34 +678,74 @@ draw_sprite:
     jz .done
     test al, 1
     jnz .second_pass_starts_even
-    add di, 8192
-    jmp .odd_rows_loop
+    or di, 2000h
+    jmp .second_pass_ready
 .second_pass_starts_even:
-    sub di, 8112
+    and di, 1FFFh
+    add di, 80
+    and di, 1FFFh
+.second_pass_ready:
+    call .draw_rows
+    jmp .done
 
-.odd_rows_loop:
+.draw_rows:
+    ; Use byte copies only for a row that crosses the bank boundary.
+    push di
+    push ax
+    mov ax, di
+    and ax, 1FFFh
+    add ax, dx
+    cmp ax, 2000h
+    pop ax
+    ja .wrapped_row
     push di
     mov cx, dx
     shr cx, 1
-.collision_scan_loop_odd:
+.collision_scan_loop:
     cmp word [es:di], 0
-    je .next_collision_word_odd
+    je .next_collision_word
     or byte [bx], 1
-    jmp .collision_scan_done_odd
-.next_collision_word_odd:
+    jmp .collision_scan_done
+.next_collision_word:
     add di, 2
-    loop .collision_scan_loop_odd
-.collision_scan_done_odd:
+    loop .collision_scan_loop
+.collision_scan_done:
     pop di
 
     mov cx, dx
     shr cx, 1
     rep movsw
-
+    jmp .row_done
+.wrapped_row:
+    push ax
+    mov cx, dx
+.wrapped_byte:
+    cmp byte [es:di], 0
+    je .wrapped_no_collision
+    or byte [bx], 1
+.wrapped_no_collision:
+    mov al, [si]
+    mov [es:di], al
+    inc si
+    inc di
+    test di, 1FFFh
+    jnz .wrapped_next
+    sub di, 2000h
+.wrapped_next:
+    loop .wrapped_byte
+    pop ax
+.row_done:
+    pop di
+    push ax
+    mov ax, di
+    and ax, 2000h
     add di, 80
-    sub di, dx
+    and di, 1FFFh
+    or di, ax
+    pop ax
     dec bp
-    jnz .odd_rows_loop
+    jnz .draw_rows
+    ret
 
 .done:
     xor ax, ax
@@ -1149,46 +1205,78 @@ clear_sprite:
     push bp
     push di
 
+    and di, 1FFFh
+    test al, 1
+    jz .first_bank_ready
+    or di, 2000h
+.first_bank_ready:
     push di                    ; base start address for row 0
     push cx                    ; original height
-    mov ah, al                 ; preserve y parity while AX is used as clear color
+    push ax                    ; preserve y parity while AX is used as clear color
     xor ax, ax
 
     ; Pass 1: rows 0,2,4,...
     mov bp, cx
     inc bp
     shr bp, 1
-.even_rows_loop:
-    mov cx, dx
-    shr cx, 1
-    rep stosw
-    add di, 80
-    sub di, dx
-    dec bp
-    jnz .even_rows_loop
+    call .clear_rows
 
     ; Pass 2: rows 1,3,5,...
+    pop ax
     pop cx
     pop di
     shr cx, 1
     mov bp, cx
     jz .done
-    test ah, 1
+    test al, 1
     jnz .second_pass_starts_even
-    add di, 8192
-    jmp .odd_rows_loop
+    or di, 2000h
+    jmp .second_pass_ready
 .second_pass_starts_even:
-    sub di, 8112
-.odd_rows_loop:
+    and di, 1FFFh
+    add di, 80
+    and di, 1FFFh
+.second_pass_ready:
+    call .clear_rows
+    jmp .done
+
+.clear_rows:
+    push di
+    mov ax, di
+    and ax, 1FFFh
+    add ax, dx
+    cmp ax, 2000h
+    ja .wrapped_row
+    xor ax, ax
     mov cx, dx
     shr cx, 1
     rep stosw
+    jmp .row_done
+.wrapped_row:
+    xor ax, ax
+    mov cx, dx
+.wrapped_byte:
+    mov [es:di], al
+    inc di
+    test di, 1FFFh
+    jnz .wrapped_next
+    sub di, 2000h
+.wrapped_next:
+    loop .wrapped_byte
+.row_done:
+    pop di
+    mov ax, di
+    and ax, 2000h
     add di, 80
-    sub di, dx
+    and di, 1FFFh
+    or di, ax
+    xor ax, ax
     dec bp
-    jnz .odd_rows_loop
+    jnz .clear_rows
+    ret
 
 .done:
+    xor ax, ax
     pop di
     pop bp
     ret
@@ -1224,69 +1312,6 @@ sync_vertical_retrace:
     in al, dx
     test al, 08h
     jz .wait_retrace
-    ret
-
-; -----------------------------
-; 16-bit LCG random
-; seed = seed*25173 + 13849
-rand16:
-    mov ax, [seed]
-    mov bx, 25173
-    mul bx             ; DX:AX = AX * 25173
-    add ax, 13849
-    mov [seed], ax
-    ret
-
-; -----------------------------
-short_delay:
-    mov cx, 2000
-.delay:
-    loop .delay
-    ret
-
-; -----------------------------
-; Print AX as four hex digits
-print_hex16:
-    push ax
-    mov al, ah
-    call print_hex8
-    pop ax
-    call print_hex8
-    ret
-
-; -----------------------------
-; Print AL as two hex digits
-print_hex8:
-    push ax
-    mov cl, 4
-    shr al, cl
-    call print_hex_nibble
-    pop ax
-    and al, 0Fh
-    call print_hex_nibble
-    ret
-
-print_hex_nibble:
-    push bx
-    and al, 0Fh
-    add al, '0'
-    cmp al, '9'
-    jbe .out
-    add al, 7
-.out:
-    mov ah, 0Eh
-    mov bh, 0
-    mov bl, 7
-    int 10h
-    pop bx
-    ret
-
-; -----------------------------
-; Set cursor position (text mode)
-; DH = row, DL = column, BH = page
-set_cursor_pos:
-    mov ah, 02h
-    int 10h
     ret
 
 ; -----------------------------
@@ -1480,6 +1505,7 @@ int1c_handler:
 .no_overflow:
     iret
 
+%include "utility.asm"
 %include "graphics.asm"
 %include "rungine.asm"
 
@@ -1499,6 +1525,7 @@ title_line_1 db "(C) THX 2026",0
 title_line_2 db "PRESS SPACE TO PLAY",0
 game_over_text db "GAME OVER",0
 victory_text db "VICTORY",0
+scratch_string times 256 db 0
 
 ; ----------------------------- Keyboard buffer (ring of 16 bytes)
 sc_head        db 0
