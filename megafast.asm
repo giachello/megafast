@@ -1,8 +1,9 @@
 ; cga_scroll_boxes.asm
 ; NASM .COM program
 ; Conventions: routines dont' save AX,BX,CX,DX, but do save SI,DI,BP,ES if used. Stack params are WORDs unless noted otherwise. Screen buffer is accessed via ES.
-%define DEBUG 1
-%define STEP_DEBUG 1
+; %define DEBUG_PALETTE 1
+; %define DEBUG_STEP 1
+; %define DEBUG_START_ADDR 1
 
 ;CLOCK_TICKS EQU 19912 ; number of PIT ticks for ~1/59.94 Hz delay (for smooth scrolling)
 CLOCK_TICKS EQU 39824 ; number of PIT ticks for ~1/30s delay (for smooth scrolling)
@@ -87,7 +88,7 @@ scroll_loop:
 .got_tick:
     mov byte [tick_flag], 0
 
-%ifdef DEBUG
+%ifdef DEBUG_PALETTE
     set_cga_palette 1,1,0
 %endif
 
@@ -191,7 +192,7 @@ scroll_loop:
     ; Redraw sprites at new positions (capture background then draw)
     call draw_sprites
 
-%ifdef STEP_DEBUG
+%ifdef DEBUG_START_ADDR
     mov ax, [start_addr]
     call hex16_to_string
     mov [scratch_string], ax
@@ -222,6 +223,9 @@ scroll_loop:
     add sp, 8
 
     call write_string
+%endif
+
+%ifdef DEBUG_STEP
 .no_input:
     call get_scancode
     cmp al, 0
@@ -267,7 +271,7 @@ scroll_loop:
     cmp byte [lives], 0
     je exit_to_dos
 
-%ifdef DEBUG
+%ifdef DEBUG_PALETTE
     set_cga_palette 0,1,1
 %endif
 
