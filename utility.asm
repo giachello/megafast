@@ -7,8 +7,27 @@ short_delay:
     loop .delay
     ret
 
+; Append DS:SI to DS:DI. The destination must have space for both strings.
+; Returns the destination in DI; clobbers CL.
+strcat:
+    push di
+.find_end:
+    cmp byte [di], 0
+    je .copy
+    inc di
+    jmp .find_end
+.copy:
+    mov cl, [si]
+    mov [di], cl
+    inc si
+    inc di
+    or cl, cl
+    jnz .copy
+    pop di
+    ret
+
 ; Convert AX to four uppercase hexadecimal ASCII digits, most significant first.
-; Returns digit 0 in AL, digit 1 in AH, digit 2 in DL, and digit 3 in DH.
+; Returns the four ASCII digits in AX:DX.
 hex16_to_string:
     push bx
     push cx

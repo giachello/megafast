@@ -594,6 +594,15 @@ show_title_screen:
     play_sound melody
 
     ; Print "(C) THX 2026" at text cursor-equivalent position: col 13,row 20 => x=104,y=160.
+    mov ax, MEGAFAST_VERSION
+    call hex16_to_string
+    mov word [title_line_1], 'v.'
+    mov [title_line_1+2], dx
+    mov byte [title_line_1+4], 0
+    mov di, title_line_1
+    mov si, copyright_text
+    call strcat
+
     mov ax, 077h
     push ax
     mov ax, 160
@@ -1521,7 +1530,8 @@ w     dw 0
 h     dw 0
 color db 0
 title_dummy_collide db 0
-title_line_1 db "(C) THX 2026",0
+title_line_1 times 40 db 0
+copyright_text db " (C) THX 2026",0
 title_line_2 db "PRESS SPACE TO PLAY",0
 game_over_text db "GAME OVER",0
 victory_text db "VICTORY",0

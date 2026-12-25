@@ -1,5 +1,9 @@
-megafast.com: megafast.asm
-	nasm -f bin megafast.asm -o megafast.com -l megafast.lst
+megafast.com: megafast.asm version.txt
+	echo $$(($$(cat version.txt) + 1)) > version.txt
+	nasm -f bin -DMEGAFAST_VERSION=$$(cat version.txt) megafast.asm -o megafast.com -l megafast.lst
+
+version.txt: 
+	echo 0 > version.txt
 
 .PHONY: clean
 clean:
