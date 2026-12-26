@@ -66,14 +66,19 @@ sprites_list:
     SPRITE_ENTRY numeral_0, 0, 24, 0, 0, 0, 0, 0
 
     SPRITE_ENTRY space_ship, 0, 40, 0, 0, 0, 0, 0
-    SPRITE_ENTRY space_ship, 0, 48, 0, 0, 0, 0, 0
-    SPRITE_ENTRY space_ship, 0, 56, 0, 0, 0, 0, 0
+    SPRITE_ENTRY space_ship, 0, 50, 0, 0, 0, 0, 0
+    SPRITE_ENTRY space_ship, 0, 60, 0, 0, 0, 0, 0
 
     ; 31 player ship
     SPRITE_ENTRY vert_space_ship, 148, 152, 0, 0, 0, 0, 0
 
 
 align 2
+
+; Sprite data section
+; Words 0-2: hsize (pixels), vsize (scanlines), hsize (bytes) = pixels / 4
+; Bytes following the first three words represent the sprite pixel data, interlaced.
+;
 
 alien_ship dw 16,8,4
 db 00h,020h,00h,080h
@@ -84,15 +89,16 @@ db 00h,08h,02h,00h
 db 02h,020h,00h,088h
 db 02h,02h,058h,08h
 db 00h,02Ah,0AAh,080h
+; 8x8 reduction of vert_space_ship, retaining nonzero colors in each 2x2 block.
 space_ship dw 8,8,2
-db 00h,00h
-db 00h,014h
-db 02h,084h
-db 05h,050h
-db 00h,0F0h
-db 0D5h,09h
-db 06h,0A0h
-db 00h,00h
+db 00h,080h
+db 0Ch,04Ch
+db 0Ch,04Ch
+db 02Ch,04Eh
+db 00h,0C0h
+db 07h,034h
+db 03Dh,01Fh
+db 08h,08h
 asteroid dw 8,8,2
 db 01h,050h
 db 011h,011h
@@ -248,10 +254,10 @@ db 0h,0h
 numeral_6 dw 8,8,2
 db 03h,0F0h
 db 0Ch,00h
-db 0Fh,0F0h
+db 0Ch,0Ch
 db 03h,0F0h
 db 0Ch,0Ch
-db 0Ch,00h
+db 0Fh,0F0h
 db 0Ch,0Ch
 db 0h,0h
 

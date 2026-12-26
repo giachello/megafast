@@ -14,7 +14,7 @@
 ;CLOCK_TICKS EQU 19912 ; number of PIT ticks for ~1/59.94 Hz delay (for smooth scrolling)
 CLOCK_TICKS EQU 39824 ; number of PIT ticks for ~1/30s delay (for smooth scrolling)
 ;CLOCK_TICKS EQU 0 ; standard 18.2 Hz rate
-SCROLL_INTERVAL EQU 4 ; frames per 2-pixel scroll step (1-255)
+SCROLL_INTERVAL EQU 2 ; frames per 2-pixel scroll step (1-255)
 CGA_BASE EQU 0B800h
 CGA_START_ADDR EQU 4096 ; start address in WORDS (8192 bytes = BC00 mirror = display byte 0)
 PLAYER_SPRITE_INDEX EQU 31
@@ -28,8 +28,9 @@ ASTEROID_SPAWN_CYCLE_DELAY EQU 20
 ALIEN_WAVE_CYCLE_DELAY EQU 320
 TICKS_ARRAY_SIZE EQU 1000
  
-LASER_Y_OFFSET EQU 8 ; where the laser fires relative to the top of the ship sprite
-
+LASER_Y_OFFSET EQU 12 ; where the laser fires relative to the top of the ship sprite
+LASER_Y_SPEED EQU 12
+LASER_Y_SIZE EQU 8
 ; =====================================================================
 ; MACROS
 ;
@@ -179,8 +180,18 @@ scroll_loop:
     mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X_BYTE], ax
     jmp .continue
 .right:
-    add word [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X], 4
-    inc word [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X_BYTE]
+    mov ax, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X]
+    cmp ax, HSIZE-16
+    jae .continue
+    add ax, 4
+    cmp ax, HSIZE-16
+    jbe .right_store
+    mov ax, HSIZE-16
+.right_store:
+    mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X], ax
+    shr ax, 1
+    shr ax, 1
+    mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X_BYTE], ax
     jmp .continue
 .fire:
     cmp byte [player_respawn_delay], 0
@@ -328,66 +339,109 @@ exit_to_dos:
     ret
 
 ; -----------------------------
-; Draw the next terrain row at the top of the visible screen (y=0..1).
-; Called each frame after start_addr is decremented. fill_rect adds start_addr*2
-; so y=0 targets the newly revealed top row in the CGA buffer.
+; Draw two terrain rows at the top after start_addr is decremented.
+; Consume the image top-to-bottom, left-to-right.
 next_terrain_row:
-    ; Clear the full new top row (y=0..1) to black
-    xor ax, ax
-    push ax            ; x1=0
-    push ax            ; y1=0
-    mov ax, HSIZE-1
-    push ax            ; x2=HSIZE-1
-    mov ax, 1
-    push ax            ; y2=1
-    xor ax, ax
-    push ax            ; pattern=0 (black)
-    call fill_rect
-    add sp, 10
+    push bp
+    push si
+    push di
 
-    ; Draw left wall: random width 0..MOUNTAIN_MAX_HEIGHT
-    call rand16
-    xor dx, dx
-    mov bx, MOUNTAIN_MAX_HEIGHT
-    div bx             ; DX = 0..MOUNTAIN_MAX_HEIGHT-1
-    or dx, dx
-    jz .right_wall
-    mov ax, HUD_WIDTH
-    push ax            ; x1=HUD_WIDTH
+    mov si, [terrain_ptr]
+    xor di, di
+.row:
+    cmp si, terrain_data_end
+    jae .done
+    mov bp, HUD_WIDTH
+.run:
     xor ax, ax
-    push ax            ; y1=0
-    add dx, HUD_WIDTH-1
-    push dx            ; x2=HUD_WIDTH+rand_width-1
-    mov ax, 1
-    push ax            ; y2=1
-    mov ax, MOUNTAIN_COLOR
-    push ax            ; pattern
-    call fill_rect
-    add sp, 10
+    mov al, [si]
+    inc si
+    mov bl, al
+    and ax, 7Fh
+    mov dx, bp
+    add bp, ax
+    mov ax, dx
+    mov dx, bp
+    dec dx
+    call draw_terrain_span
+    cmp bp, HSIZE
+    jb .run
 
-.right_wall:
-    ; Draw right wall: random width 0..MOUNTAIN_MAX_HEIGHT
-    call rand16
-    xor dx, dx
-    mov bx, MOUNTAIN_MAX_HEIGHT
-    div bx             ; DX = 0..MOUNTAIN_MAX_HEIGHT-1
-    or dx, dx
-    jz .done
-    mov ax, HSIZE
-    sub ax, dx         ; ax = HSIZE - rand_width (right wall start x)
-    push ax            ; x1
-    xor ax, ax
-    push ax            ; y1=0
-    mov ax, HSIZE-1
-    push ax            ; x2=HSIZE-1
-    mov ax, 1
-    push ax            ; y2=1
-    mov ax, MOUNTAIN_COLOR
-    push ax            ; pattern
-    call fill_rect
-    add sp, 10
+    inc di
+    cmp di, 2
+    jb .row
 
 .done:
+    mov [terrain_ptr], si
+    pop di
+    pop si
+    pop bp
+    ret
+
+; AX = first x, DX = last x, DI = scanline (0 or 1), BL bit 7 = color.
+draw_terrain_span:
+    push bp
+    push si
+    push di
+    push bx
+
+    mov bp, dx
+    mov si, ax
+    shr ax, 1
+    shr ax, 1
+    mov cx, dx
+    shr cx, 1
+    shr cx, 1
+    sub cx, ax
+    inc cx
+    mov bx, [start_addr]
+    shl bx, 1
+    add bx, ax
+    and bx, 1FFFh
+    test di, 1
+    jz .bank_ready
+    or bx, 2000h
+.bank_ready:
+    mov di, bx
+    pop bx
+    xor ax, ax
+    test bl, 80h
+    jz .pattern_ready
+    mov al, MOUNTAIN_COLOR
+    test di, 2000h
+    jz .pattern_ready
+    ror al, 1
+    ror al, 1
+.pattern_ready:
+    mov bx, si
+    and bx, 3
+    mov dl, [terrain_left_masks+bx]
+    mov bx, bp
+    and bx, 3
+    mov dh, [terrain_right_masks+bx]
+.byte:
+    mov ah, dl
+    cmp cx, 1
+    jne .write
+    and ah, dh
+.write:
+    mov bh, ah
+    not ah
+    and ah, [es:di]
+    and bh, al
+    or ah, bh
+    mov [es:di], ah
+    inc di
+    test di, 1FFFh
+    jnz .no_wrap
+    sub di, 2000h
+.no_wrap:
+    mov dl, 0FFh
+    loop .byte
+
+    pop di
+    pop si
+    pop bp
     ret
 
 ; -----------------------------
@@ -409,7 +463,7 @@ erase_laser:
     shr ax, 1                    ; x / 4
     mov bp, ax
     push cx
-    mov cx, 4
+    mov cx, LASER_Y_SIZE
 .clear_rows:
     mov bx, dx
     shl bx, 1
@@ -442,7 +496,7 @@ advance_laser:
     mov di, si
     shl di, 1
     mov ax, [laser_y_arr+di]
-    sub ax, 12             ; laser moves upward (negative Y direction)
+    sub ax, LASER_Y_SPEED             ; laser moves upward (negative Y direction)
     mov [laser_y_arr+di], ax
     ; Deactivate when laser exits top of screen (y goes negative)
     test ax, 8000h
@@ -473,7 +527,7 @@ draw_laser:
     shr ax, 1                    ; x / 4
     mov bp, ax
     push cx
-    mov cx, 4
+    mov cx, LASER_Y_SIZE
 .draw_rows:
     mov bx, dx
     shl bx, 1
@@ -563,6 +617,7 @@ start_new_game:
     rep movsw
 
     mov word [start_addr], CGA_START_ADDR
+    mov word [terrain_ptr], terrain_data
     mov byte [scroll_counter], 0
     mov bx, [start_addr]
     call set_start_addr
@@ -1564,6 +1619,9 @@ section .data align=16
 
 ; -----------------------------
 seed  dw 0
+terrain_ptr dw terrain_data
+terrain_left_masks db 0FFh, 03Fh, 00Fh, 003h
+terrain_right_masks db 0C0h, 0F0h, 0FCh, 0FFh
 x1    dw 0
 y1    dw 0
 x2    dw 0
@@ -1630,3 +1688,5 @@ y_base:
 sprites_list_seed times (32*SPRITE_STRUCT_SIZE) db 0
 ticks_array times TICKS_ARRAY_SIZE dw 0
 ticks_index dw 0
+%include "images/terrain.asm"
+terrain_data_end:
