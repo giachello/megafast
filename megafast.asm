@@ -1,7 +1,9 @@
 ; MEGAFAST.ASM
 ; NASM .COM program
 ; Conventions: routines dont' save AX,BX,CX,DX, but do save SI,DI,BP,ES if used. Stack params are WORDs unless noted otherwise. Screen buffer is accessed via ES.
-
+%ifndef MEGAFAST_VERSION
+    %define MEGAFAST_VERSION 0
+%endif
 ; DEBUG OPTIONS
 
 ; %define DEBUG_PALETTE 1
@@ -117,7 +119,7 @@ start:
 ; Scroll via CGA CRTC start address (infinite)
 scroll_loop:
 
-    ; Wait for BIOS tick (INT 1Ch) to sync scrolling
+; Wait for BIOS tick (INT 1Ch) to sync scrolling
 .wait_tick:
     cmp byte [tick_flag], 0
     jne .got_tick
@@ -140,7 +142,8 @@ scroll_loop:
     call erase_laser
 
 
-    ; Handle input (before scroll so VBUF_ADDR recompute sees latest X/Y)
+; Handle keyboard input (before scroll so VBUF_ADDR recompute sees latest X/Y)
+
 .read_input:
     call get_scancode
     test al, al
@@ -241,6 +244,8 @@ scroll_loop:
     shr ax, 1
     shr ax, 1
     mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X_BYTE], ax
+
+; Update start address for scrolling
 
 .continue:
     ; Advance to the even scanline first, then draw odd at the same offset.
