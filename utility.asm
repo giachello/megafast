@@ -66,27 +66,27 @@ hex16_to_string:
 
 ; -----------------------------
 ; Print AX as four hex digits
-print_hex16:
+print_hex16_bios:
     push ax
     mov al, ah
-    call print_hex8
+    call print_hex8_bios
     pop ax
-    call print_hex8
+    call print_hex8_bios
     ret
 
 ; -----------------------------
 ; Print AL as two hex digits
-print_hex8:
+print_hex8_bios:
     push ax
     mov cl, 4
     shr al, cl
-    call print_hex_nibble
+    call print_hex_nibble_bios
     pop ax
     and al, 0Fh
-    call print_hex_nibble
+    call print_hex_nibble_bios
     ret
 
-print_hex_nibble:
+print_hex_nibble_bios:
     push bx
     and al, 0Fh
     add al, '0'
@@ -101,10 +101,44 @@ print_hex_nibble:
     pop bx
     ret
 
+; Print AX as four hex digits through DOS standard output.
+print_hex16_dos:
+    push ax
+    mov al, ah
+    call print_hex8_dos
+    pop ax
+    call print_hex8_dos
+    ret
+
+; Print AL as two hex digits through DOS standard output.
+print_hex8_dos:
+    push ax
+    mov cl, 4
+    shr al, cl
+    call print_hex_nibble_dos
+    pop ax
+    and al, 0Fh
+    call print_hex_nibble_dos
+    ret
+
+print_hex_nibble_dos:
+    push dx
+    and al, 0Fh
+    add al, '0'
+    cmp al, '9'
+    jbe .out
+    add al, 7
+.out:
+    mov dl, al
+    mov ah, 02h
+    int 21h
+    pop dx
+    ret
+
 ; -----------------------------
 ; Set cursor position (text mode)
 ; DH = row, DL = column, BH = page
-set_cursor_pos:
+set_cursor_pos_bios:
     mov ah, 02h
     int 10h
     ret

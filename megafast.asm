@@ -1,12 +1,17 @@
-; cga_scroll_boxes.asm
+; MEGAFAST.ASM
 ; NASM .COM program
 ; Conventions: routines dont' save AX,BX,CX,DX, but do save SI,DI,BP,ES if used. Stack params are WORDs unless noted otherwise. Screen buffer is accessed via ES.
-; %define DEBUG_PALETTE 1
+
+; DEBUG OPTIONS
+
+%define DEBUG_PALETTE 1
 ; %define DEBUG_STEP 1
 ; %define DEBUG_START_ADDR 1
 
-;CLOCK_TICKS EQU 19912 ; number of PIT ticks for ~1/59.94 Hz delay (for smooth scrolling)
-CLOCK_TICKS EQU 39824 ; number of PIT ticks for ~1/30s delay (for smooth scrolling)
+; CONSTANTS
+
+CLOCK_TICKS EQU 1991 ; number of PIT ticks for ~1/59.94 Hz delay (for smooth scrolling)
+;CLOCK_TICKS EQU 39824 ; number of PIT ticks for ~1/30s delay (for smooth scrolling)
 ;CLOCK_TICKS EQU 0 ; standard 18.2 Hz rate
 SCROLL_INTERVAL EQU 2 ; frames per 2-pixel scroll step (1-255)
 CGA_BASE EQU 0B800h
@@ -15,17 +20,19 @@ PLAYER_SPRITE_INDEX EQU 31
 BOSS_SLOT_INDEX EQU 23
 HSIZE EQU 320
 VSIZE EQU 184
+HUD_WIDTH EQU 12
 MOUNTAIN_MAX_HEIGHT EQU 30
 MOUNTAIN_COLOR EQU 22h
 ASTEROID_SPAWN_CYCLE_DELAY EQU 20
 ALIEN_WAVE_CYCLE_DELAY EQU 320
+TICKS_ARRAY_SIZE EQU 10000
  
 LASER_Y_OFFSET EQU 8 ; where the laser fires relative to the top of the ship sprite
 
-[map all scroll.map]
-CPU 8086
-section .text align=16
-org 100h
+; =====================================================================
+; MACROS
+;
+;
 
 %macro set_cga_palette 3
     mov al, ((%1 << 5) + (%2 << 4) + (%3 & 15))
@@ -46,6 +53,16 @@ org 100h
     and al, 0FCh
     out 61h, al
 %endmacro
+
+; =====================================================================
+; CODE AREA
+;
+;
+
+[map all scroll.map]
+CPU 8086
+section .text align=16
+org 100h
 
 start:
     ; Set DS = CS
@@ -81,20 +98,20 @@ start:
 scroll_loop:
 
     ; Wait for BIOS tick (INT 1Ch) to sync scrolling
-.wait_tick:
-    cmp byte [tick_flag], 0
-    jne .got_tick
-    jmp .wait_tick
-.got_tick:
-    mov byte [tick_flag], 0
+;.wait_tick:
+;    cmp byte [tick_flag], 0
+;    jne .got_tick
+;    jmp .wait_tick
+;.got_tick:
+;    mov byte [tick_flag], 0
 
+    call record_ticks
+
+;    call sync_vertical_retrace     ; wait for vertical retrace
 %ifdef DEBUG_PALETTE
     set_cga_palette 1,1,0
 %endif
 
-    call sync_vertical_retrace     ; wait for vertical retrace
-    ; Erase sprites at old positions
-    call erase_sprites
     ; Erase laser at old position
     call erase_laser
 
@@ -143,8 +160,18 @@ scroll_loop:
     mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_Y], ax
     jmp .continue
 .left:
-    sub word [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X], 4
-    dec word [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X_BYTE]
+    mov ax, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X]
+    cmp ax, HUD_WIDTH
+    jbe .continue
+    sub ax, 4
+    cmp ax, HUD_WIDTH
+    jae .left_store
+    mov ax, HUD_WIDTH
+.left_store:
+    mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X], ax
+    shr ax, 1
+    shr ax, 1
+    mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X_BYTE], ax
     jmp .continue
 .right:
     add word [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X], 4
@@ -189,40 +216,18 @@ scroll_loop:
     ; Draw laser before sprites so sprite redraw can collide with it.
     call draw_laser
 
-    ; Redraw sprites at new positions (capture background then draw)
+%ifdef DEBUG_PALETTE
+    set_cga_palette 0,1,1
+%endif
+
+;    call sync_vertical_retrace
+    call record_ticks
+
+    ; Erase and redraw each sprite at its new position.
     call draw_sprites
 
 %ifdef DEBUG_START_ADDR
-    mov ax, [start_addr]
-    call hex16_to_string
-    mov [scratch_string], ax
-    mov [scratch_string+2], dx
-    mov [scratch_string+4], 0
-; clear space
-    xor ax, ax
-    push ax            ; x1=0
-    push ax            ; y1=0
-    mov ax, 31
-    push ax            ; x2=HSIZE-1
-    mov ax, 7
-    push ax            ; y2=1
-    xor ax, ax
-    push ax            ; pattern=0 (black)
-    call fill_rect
-    add sp, 10
-; print string
-    mov ax, 0ffh
-    push ax                        ; color mask
-    mov ax, 0
-    push ax                        ; y (row 12 * 8)
-    mov ax, 0
-    push ax                        ; x (col 16 * 8)
-    mov ax,scratch_string                        ; ASCIIZ pointer
-    push ax
-    call write_string
-    add sp, 8
-
-    call write_string
+    call debug_print_start_addr
 %endif
 
 %ifdef DEBUG_STEP
@@ -248,7 +253,7 @@ scroll_loop:
 
     ; Boss resolution:
     ; - collide=6: player killed boss => victory
-    ; - collide=7 or x<=0 while alive: boss reached left side => restart game
+    ; - collide=7 or x<=0 while alive: boss reached bottom => restart game
 .boss_status_check:
     cmp byte [boss_active], 0
     je .check_game_over
@@ -272,7 +277,7 @@ scroll_loop:
     je exit_to_dos
 
 %ifdef DEBUG_PALETTE
-    set_cga_palette 0,1,1
+    set_cga_palette 0,1,2
 %endif
 
     jmp scroll_loop
@@ -308,6 +313,8 @@ exit_to_dos:
 
     mov ax, 0003h ; restore text mode
     int 10h
+
+    call print_ticks_array
     ret
 
 ; -----------------------------
@@ -335,11 +342,12 @@ next_terrain_row:
     div bx             ; DX = 0..MOUNTAIN_MAX_HEIGHT-1
     or dx, dx
     jz .right_wall
+    mov ax, HUD_WIDTH
+    push ax            ; x1=HUD_WIDTH
     xor ax, ax
-    push ax            ; x1=0
     push ax            ; y1=0
-    dec dx
-    push dx            ; x2=rand_width-1
+    add dx, HUD_WIDTH-1
+    push dx            ; x2=HUD_WIDTH+rand_width-1
     mov ax, 1
     push ax            ; y2=1
     mov ax, MOUNTAIN_COLOR
@@ -774,12 +782,15 @@ draw_sprite:
 ;   dw x_byte (x/4), dw points
 init_sprites:
     push si
+    push di
     mov cl, [sprites_count]
     xor ch, ch
     mov si, sprites_list
+    mov di, sprites_drawn
 
 .loop:
     push cx
+    mov byte [di+DRAWN_VALID], 0
 
     mov bx, [si+SPRITE_PTR]
     mov ax, [bx+4]                     ; bytes_per_row
@@ -818,6 +829,7 @@ init_sprites:
     jae .skip_init_draw
 
     ; Now draw the sprite (register ABI).
+    push di
     push si
     lea bx, [si+SPRITE_COLLIDE]
     mov cx, [si+SPRITE_HEIGHT]
@@ -828,34 +840,30 @@ init_sprites:
     mov si, [si+SPRITE_PIC_PTR]
     call draw_sprite
     pop si
+    pop di
+    call save_drawn_sprite
 .skip_init_draw:
 
     pop cx
     add si, SPRITE_STRUCT_SIZE
+    add di, DRAWN_STRUCT_SIZE
     loop .loop
+    pop di
     pop si
     ret
 
-erase_sprites:
-    push si
-    mov cl, [sprites_count]
-    xor ch, ch
-    mov si, sprites_list
-.loop:
-    push cx
-    cmp byte [si+SPRITE_COLLIDE], 6 ; if sprite is fully exploded, skip erasing since it won't be drawn next frame either
-    jae .skip_erase
-    mov cx, [si+SPRITE_HEIGHT]
-    mov dx, [si+SPRITE_DRAW_BYTES]
-    mov di, [si+SPRITE_VBUF_ADDR]
-    mov ax, [si+SPRITE_Y]
+; SI = sprite entry, DI = its last-drawn record.
+save_drawn_sprite:
+    mov ax, [si+SPRITE_VBUF_ADDR]
+    mov [di+DRAWN_VBUF_ADDR], ax
+    mov ax, [si+SPRITE_HEIGHT]
+    mov [di+DRAWN_HEIGHT], ax
+    mov ax, [si+SPRITE_DRAW_BYTES]
+    mov [di+DRAWN_BYTES], ax
+    mov al, [si+SPRITE_Y]
     and al, 1
-    call clear_sprite
-.skip_erase:
-    pop cx
-    add si, SPRITE_STRUCT_SIZE
-    loop .loop
-    pop si
+    mov [di+DRAWN_Y_PARITY], al
+    mov byte [di+DRAWN_VALID], 1
     ret
 
 ; ------------------------------
@@ -1004,6 +1012,13 @@ update_sprites:
     mov ax, [si+SPRITE_X]
     test ax, 8000h
     jnz .out_of_bounds
+    cmp ax, HUD_WIDTH
+    jae .x_in_playfield
+    cmp si, sprites_list + 24*SPRITE_STRUCT_SIZE
+    jb .out_of_bounds
+    cmp si, sprites_list + PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE
+    je .out_of_bounds
+.x_in_playfield:
     mov bx, [si+SPRITE_PTR]
     mov dx, [bx]                   ; width_pixels
     add dx, ax
@@ -1181,13 +1196,27 @@ respawn_player:
 
 draw_sprites:
     push si
+    push di
     mov cl, [sprites_count]
     xor ch, ch
     mov si, sprites_list
+    mov di, sprites_drawn
 .loop:
     push cx
+    cmp byte [di+DRAWN_VALID], 0
+    je .skip_erase
+    push di
+    mov cx, [di+DRAWN_HEIGHT]
+    mov dx, [di+DRAWN_BYTES]
+    mov al, [di+DRAWN_Y_PARITY]
+    mov di, [di+DRAWN_VBUF_ADDR]
+    call clear_sprite
+    pop di
+    mov byte [di+DRAWN_VALID], 0
+.skip_erase:
     cmp byte [si+SPRITE_COLLIDE], 6
     jae .skip_draw
+    push di
     push si
     lea bx, [si+SPRITE_COLLIDE]
     mov cx, [si+SPRITE_HEIGHT]
@@ -1198,11 +1227,15 @@ draw_sprites:
     mov si, [si+SPRITE_PIC_PTR]
     call draw_sprite
     pop si
+    pop di
+    call save_drawn_sprite
 .skip_draw:
     pop cx
 
     add si, SPRITE_STRUCT_SIZE
+    add di, DRAWN_STRUCT_SIZE
     loop .loop
+    pop di
     pop si
     ret
 
@@ -1521,6 +1554,13 @@ int1c_handler:
 %include "utility.asm"
 %include "graphics.asm"
 %include "rungine.asm"
+%include "debug.asm"
+
+; =====================================================================
+; DATA SECTION
+;
+;
+
 
 section .data align=16
 
@@ -1590,3 +1630,6 @@ y_base:
 %include "runbook.asm"
 
 sprites_list_seed times (32*SPRITE_STRUCT_SIZE) db 0
+sprites_drawn times (32*DRAWN_STRUCT_SIZE) db 0
+ticks_array times TICKS_ARRAY_SIZE dw 0
+ticks_index dw 0

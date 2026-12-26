@@ -21,6 +21,13 @@ SPRITE_X_BYTE equ 26
 SPRITE_POINTS equ 28
 SPRITE_STRUCT_SIZE equ 30
 
+DRAWN_VBUF_ADDR equ 0
+DRAWN_HEIGHT equ 2
+DRAWN_BYTES equ 4
+DRAWN_Y_PARITY equ 6
+DRAWN_VALID equ 7
+DRAWN_STRUCT_SIZE equ 8
+
 cosine_table_40 dw 150,	149,	148,	145,	140,	135,	129,	123,	115,	108,	100,	92,	85,	77,	71,	65,	60,	55,	52,	51,	50,	51,	52,	55,	60,	65,	71,	77,	85,	92,	100,	108,	115,	123,	129,	135,	140,	145,	148,	149
 
 %macro SPRITE_ENTRY 8
@@ -60,14 +67,14 @@ sprites_list:
 %endrep
 
     ; score and ships indicator
-    SPRITE_ENTRY numeral_0, 16, 188, 0, 0, 0, 0, 0
-    SPRITE_ENTRY numeral_0, 24, 188, 0, 0, 0, 0, 0
-    SPRITE_ENTRY numeral_0, 32, 188, 0, 0, 0, 0, 0
-    SPRITE_ENTRY numeral_0, 40, 188, 0, 0, 0, 0, 0
+    SPRITE_ENTRY numeral_0, 0, 0, 0, 0, 0, 0, 0
+    SPRITE_ENTRY numeral_0, 0, 8, 0, 0, 0, 0, 0
+    SPRITE_ENTRY numeral_0, 0, 16, 0, 0, 0, 0, 0
+    SPRITE_ENTRY numeral_0, 0, 24, 0, 0, 0, 0, 0
 
-    SPRITE_ENTRY space_ship, 56, 188, 0, 0, 0, 0, 0
-    SPRITE_ENTRY space_ship, 72, 188, 0, 0, 0, 0, 0
-    SPRITE_ENTRY space_ship, 90, 188, 0, 0, 0, 0, 0
+    SPRITE_ENTRY space_ship, 0, 40, 0, 0, 0, 0, 0
+    SPRITE_ENTRY space_ship, 0, 48, 0, 0, 0, 0, 0
+    SPRITE_ENTRY space_ship, 0, 56, 0, 0, 0, 0, 0
 
     ; 31 player ship
     SPRITE_ENTRY vert_space_ship, 148, 152, 0, 0, 0, 0, 0
@@ -84,15 +91,15 @@ db 00h,08h,02h,00h
 db 02h,020h,00h,088h
 db 02h,02h,058h,08h
 db 00h,02Ah,0AAh,080h
-space_ship dw 16,8,4
-db 00h,00h,00h,00h
-db 00h,00h,05h,040h
-db 00h,06h,0A0h,040h
-db 00h,015h,054h,00h
-db 00h,00h,03Ch,00h
-db 035h,055h,00h,094h
-db 00h,01Ah,0A9h,00h
-db 00h,00h,00h,00h
+space_ship dw 8,8,2
+db 00h,00h
+db 00h,014h
+db 02h,084h
+db 05h,050h
+db 00h,0F0h
+db 0D5h,09h
+db 06h,0A0h
+db 00h,00h
 asteroid dw 8,8,2
 db 01h,050h
 db 011h,011h
@@ -188,71 +195,72 @@ numeral_0 dw 8,8,2
 db 03h,0F0h
 db 0Ch,0Ch
 db 0Ch,0Ch
-db 0Ch,0Ch
-db 0Ch,0Ch
-db 0Ch,0Ch
-db 0Ch,0Ch
 db 03h,0F0h
+db 0Ch,0Ch
+db 0Ch,0Ch
+db 0Ch,0Ch
+db 0h,0h
 
 numeral_1 dw 8,8,2
 db 00h,0C0h
 db 00h,0C0h
 db 00h,0C0h
-db 00h,0C0h
+db 0Fh,0FCh
 db 03h,0C0h
 db 00h,0C0h
 db 00h,0C0h
-db 0Fh,0FCh
+db 0h,0h
 
 numeral_2 dw 8,8,2
 db 03h,0F0h
 db 00h,0Ch
 db 00h,0C0h
-db 0Ch,0Ch
+db 0Fh,0FCh
 db 0Ch,0Ch
 db 00h,030h
 db 03h,00h
-db 0Fh,0FCh
+db 0h,0h
 
 numeral_3 dw 8,8,2
 db 03h,0F0h
 db 00h,0Ch
-db 00h,0F0h
-db 0Ch,0Ch
-db 0Ch,0Ch
-db 00h,0F0h
 db 00h,0Ch
 db 03h,0F0h
+
+db 0Ch,0Ch
+db 00h,0F0h
+db 0ch,0Ch
+db 0h,0h
 
 numeral_4 dw 8,8,2
 db 00h,030h
 db 03h,030h
 db 0Fh,0FCh
-db 00h,030h
+db 00h,0FCh
 db 00h,0F0h
 db 0Ch,030h
 db 00h,030h
-db 00h,0FCh
+db 0h,0h
 
 numeral_5 dw 8,8,2
 db 0Fh,0FCh
 db 0Ch,00h
 db 00h,0Ch
-db 0Ch,0Ch
+db 0Fh,0F0h
 db 0Ch,00h
 db 0Fh,0F0h
 db 00h,0Ch
-db 0Fh,0F0h
+db 0h,0h
 
 numeral_6 dw 8,8,2
 db 03h,0F0h
 db 0Ch,00h
 db 0Fh,0F0h
-db 0Ch,0Ch
+db 03h,0F0h
 db 0Ch,0Ch
 db 0Ch,00h
 db 0Ch,0Ch
-db 03h,0F0h
+db 0h,0h
 
 numeral_7 dw 8,8,2
 db 0Fh,0FCh
@@ -262,27 +270,27 @@ db 03h,00h
 db 0Ch,0Ch
 db 00h,030h
 db 00h,0C0h
-db 03h,00h
+db 0h,0h
 
 numeral_8 dw 8,8,2
 db 03h,0F0h
 db 0Ch,0Ch
 db 0Ch,0Ch
-db 0Ch,0Ch
-db 0Ch,0Ch
 db 03h,0F0h
 db 0Ch,0Ch
 db 03h,0F0h
+db 0Ch,0Ch
+db 0h,0h
 
 numeral_9 dw 8,8,2
 db 03h,0F0h
 db 0Ch,0Ch
 db 00h,0Ch
-db 0Ch,0Ch
+db 03h,0F0h
 db 0Ch,0Ch
 db 03h,0FCh
 db 00h,0Ch
-db 03h,0F0h
+db 0h,0h
 
 boss_ship dw 64,32,16
 db	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0

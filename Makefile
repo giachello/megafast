@@ -1,4 +1,4 @@
-megafast.com: megafast.asm version.txt
+megafast.com: megafast.asm version.txt sprites.asm utility.asm rungine.asm runbook.asm
 	echo $$(($$(cat version.txt) + 1)) > version.txt
 	nasm -f bin -DMEGAFAST_VERSION=$$(cat version.txt) megafast.asm -o megafast.com -l megafast.lst
 

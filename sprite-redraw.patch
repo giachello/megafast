@@ -1,0 +1,175 @@
+--- a/megafast.asm
++++ b/megafast.asm
+@@ -92,8 +92,6 @@
+     set_cga_palette 1,1,0
+ %endif
+ 
+-    ; Erase sprites at old positions
+-    call erase_sprites
+     ; Erase laser at old position
+     call erase_laser
+ 
+@@ -189,7 +187,7 @@
+     call draw_laser
+ 
+     ; call sync_vertical_retrace     ; wait for vertical retrace
+-    ; Redraw sprites at new positions (capture background then draw)
++    ; Erase and redraw each sprite at its new position.
+     call draw_sprites
+ 
+ %ifdef DEBUG_START_ADDR
+@@ -774,12 +772,15 @@
+ ;   dw x_byte (x/4), dw points
+ init_sprites:
+     push si
++    push di
+     mov cl, [sprites_count]
+     xor ch, ch
+     mov si, sprites_list
++    mov di, sprites_drawn
+ 
+ .loop:
+     push cx
++    mov byte [di+DRAWN_VALID], 0
+ 
+     mov bx, [si+SPRITE_PTR]
+     mov ax, [bx+4]                     ; bytes_per_row
+@@ -818,6 +819,7 @@
+     jae .skip_init_draw
+ 
+     ; Now draw the sprite (register ABI).
++    push di
+     push si
+     lea bx, [si+SPRITE_COLLIDE]
+     mov cx, [si+SPRITE_HEIGHT]
+@@ -828,34 +830,30 @@
+     mov si, [si+SPRITE_PIC_PTR]
+     call draw_sprite
+     pop si
++    pop di
++    call save_drawn_sprite
+ .skip_init_draw:
+ 
+     pop cx
+     add si, SPRITE_STRUCT_SIZE
++    add di, DRAWN_STRUCT_SIZE
+     loop .loop
++    pop di
+     pop si
+     ret
+ 
+-erase_sprites:
+-    push si
+-    mov cl, [sprites_count]
+-    xor ch, ch
+-    mov si, sprites_list
+-.loop:
+-    push cx
+-    cmp byte [si+SPRITE_COLLIDE], 6 ; if sprite is fully exploded, skip erasing since it won't be drawn next frame either
+-    jae .skip_erase
+-    mov cx, [si+SPRITE_HEIGHT]
+-    mov dx, [si+SPRITE_DRAW_BYTES]
+-    mov di, [si+SPRITE_VBUF_ADDR]
+-    mov ax, [si+SPRITE_Y]
++; SI = sprite entry, DI = its last-drawn record.
++save_drawn_sprite:
++    mov ax, [si+SPRITE_VBUF_ADDR]
++    mov [di+DRAWN_VBUF_ADDR], ax
++    mov ax, [si+SPRITE_HEIGHT]
++    mov [di+DRAWN_HEIGHT], ax
++    mov ax, [si+SPRITE_DRAW_BYTES]
++    mov [di+DRAWN_BYTES], ax
++    mov al, [si+SPRITE_Y]
+     and al, 1
+-    call clear_sprite
+-.skip_erase:
+-    pop cx
+-    add si, SPRITE_STRUCT_SIZE
+-    loop .loop
+-    pop si
++    mov [di+DRAWN_Y_PARITY], al
++    mov byte [di+DRAWN_VALID], 1
+     ret
+ 
+ ; ------------------------------
+@@ -1181,13 +1179,27 @@
+ 
+ draw_sprites:
+     push si
++    push di
+     mov cl, [sprites_count]
+     xor ch, ch
+     mov si, sprites_list
++    mov di, sprites_drawn
+ .loop:
+     push cx
++    cmp byte [di+DRAWN_VALID], 0
++    je .skip_erase
++    push di
++    mov cx, [di+DRAWN_HEIGHT]
++    mov dx, [di+DRAWN_BYTES]
++    mov al, [di+DRAWN_Y_PARITY]
++    mov di, [di+DRAWN_VBUF_ADDR]
++    call clear_sprite
++    pop di
++    mov byte [di+DRAWN_VALID], 0
++.skip_erase:
+     cmp byte [si+SPRITE_COLLIDE], 6
+     jae .skip_draw
++    push di
+     push si
+     lea bx, [si+SPRITE_COLLIDE]
+     mov cx, [si+SPRITE_HEIGHT]
+@@ -1198,11 +1210,15 @@
+     mov si, [si+SPRITE_PIC_PTR]
+     call draw_sprite
+     pop si
++    pop di
++    call save_drawn_sprite
+ .skip_draw:
+     pop cx
+ 
+     add si, SPRITE_STRUCT_SIZE
++    add di, DRAWN_STRUCT_SIZE
+     loop .loop
++    pop di
+     pop si
+     ret
+ 
+@@ -1590,3 +1606,4 @@
+ %include "runbook.asm"
+ 
+ sprites_list_seed times (32*SPRITE_STRUCT_SIZE) db 0
++sprites_drawn times (32*DRAWN_STRUCT_SIZE) db 0
+--- a/sprites.asm
++++ b/sprites.asm
+@@ -20,6 +20,13 @@
+ SPRITE_X_BYTE equ 26
+ SPRITE_POINTS equ 28
+ SPRITE_STRUCT_SIZE equ 30
++
++DRAWN_VBUF_ADDR equ 0
++DRAWN_HEIGHT equ 2
++DRAWN_BYTES equ 4
++DRAWN_Y_PARITY equ 6
++DRAWN_VALID equ 7
++DRAWN_STRUCT_SIZE equ 8
+ 
+ cosine_table_40 dw 150,	149,	148,	145,	140,	135,	129,	123,	115,	108,	100,	92,	85,	77,	71,	65,	60,	55,	52,	51,	50,	51,	52,	55,	60,	65,	71,	77,	85,	92,	100,	108,	115,	123,	129,	135,	140,	145,	148,	149
+ 
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -57,10 +57,11 @@
+ 
+ - Up to 32 sprites, each a 30-byte `SPRITE_ENTRY` struct (offsets defined as `SPRITE_*` equates in `sprites.asm`).
+ - Sprites 24–30 are the HUD (score digits + life indicators); sprite 31 is always the player.
+-- `SPRITE_VBUF_ADDR` caches the sprite's current byte address in CGA memory and is updated incrementally each scroll frame.
++- `SPRITE_VBUF_ADDR` caches the sprite's current byte address in CGA memory and is recomputed during updates.
++- `sprites_drawn` records the address, dimensions, Y parity, and validity of each last-drawn sprite. `draw_sprites` erases that rectangle and immediately draws the current sprite before advancing to the next slot.
+ - `SPRITE_COLLIDE` is a state machine: 0 = alive, 1–5 = exploding frames, 6 = removed, 7 = off-screen/inactive.
+ - `SPRITE_MOVE_MODE 1` uses `cosine_table_40` (40-entry table in `sprites.asm`) to oscillate sprite Y sinusoidally while it moves linearly in X — used for alien ship weaving.
+-- Collision detection is pixel-level: the draw routine checks whether destination video bytes are non-zero before writing.
++- Collision detection is coarse: the draw routine checks destination video bytes for non-zero values. With per-sprite redraw, other sprites may still be at their previous positions, and an erase can remove overlapping sprite or laser pixels.
+ 
+ ### Wave Engine (rungine.asm / runbook.asm)
+ 
