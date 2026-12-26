@@ -5,25 +5,41 @@
 ; DEBUG OPTIONS
 
 ; %define DEBUG_PALETTE 1
-; %define DEBUG_STEP 1
+%define DEBUG_STEP 1
 ; %define DEBUG_START_ADDR 1
 ; %define DEBUG_TICKS 1
 
 ; CONSTANTS
 
+; Keyboard scan codes (set 1)
+SC_ESC         EQU 01h
+SC_SPACE       EQU 39h
+SC_UP          EQU 48h
+SC_DOWN        EQU 50h
+SC_LEFT        EQU 4Bh
+SC_RIGHT       EQU 4Dh
+SC_M24_UP      EQU 5Bh
+SC_M24_DOWN    EQU 59h
+SC_M24_LEFT    EQU 58h
+SC_M24_RIGHT   EQU 5Ah
+SC_PREFIX_E0   EQU 0E0h
+SC_PREFIX_E1   EQU 0E1h
+SC_RELEASE_BIT EQU 80h
+SC_CODE_MASK   EQU 7Fh
+
 ;CLOCK_TICKS EQU 19912 ; number of PIT ticks for ~1/59.94 Hz delay (for smooth scrolling)
 CLOCK_TICKS EQU 39824 ; number of PIT ticks for ~1/30s delay (for smooth scrolling)
 ;CLOCK_TICKS EQU 0 ; standard 18.2 Hz rate
-SCROLL_INTERVAL EQU 2 ; frames per 2-pixel scroll step (1-255)
 CGA_BASE EQU 0B800h
-CGA_START_ADDR EQU 4096 ; start address in WORDS (8192 bytes = BC00 mirror = display byte 0)
+CGA_START_ADDR EQU 0 ; start address
+CGA_WRAP_SIZE EQU 4096 ; wraparound WORDS (8192 bytes)
 PLAYER_SPRITE_INDEX EQU 31
 BOSS_SLOT_INDEX EQU 23
 HSIZE EQU 320
 VSIZE EQU 184
 HUD_WIDTH EQU 12
 MOUNTAIN_MAX_HEIGHT EQU 30
-MOUNTAIN_COLOR EQU 22h
+TERRAIN_ROW_BYTES EQU (HSIZE-HUD_WIDTH)/4
 ASTEROID_SPAWN_CYCLE_DELAY EQU 20
 ALIEN_WAVE_CYCLE_DELAY EQU 320
 TICKS_ARRAY_SIZE EQU 1000
@@ -85,6 +101,8 @@ start:
     mov ax, CLOCK_TICKS ; set clock to 59.94hz
     call set_pit_rate
     mov word [start_addr], CGA_START_ADDR   ; start address in WORDS (8192 words = BC00 mirror = display byte 0)
+    mov bx, [start_addr]
+    call set_start_addr
 
     ; Seed RNG from BIOS timer tick
     mov ah, 00h
@@ -123,23 +141,46 @@ scroll_loop:
 
 
     ; Handle input (before scroll so VBUF_ADDR recompute sees latest X/Y)
+.read_input:
     call get_scancode
+    test al, al
+    jz .move_vertical
+    cmp al, SC_PREFIX_E0
+    je .read_input
+    cmp al, SC_PREFIX_E1
+    je .read_input
 
-    ; Extended keys: use scan code in AH
-    cmp al, 48h            ; up
-    je .up
-    cmp al, 50h            ; down
-    je .down
-    cmp al, 4Bh            ; left
-    je .left
-    cmp al, 4Dh            ; right
-    je .right
-    cmp al, 39h            ; space (make)
+    ; Set 1 uses bit 7 for releases. Keep AL intact for Space and Esc.
+    mov bl, al
+    and bx, SC_CODE_MASK
+    mov ah, 1
+    test al, SC_RELEASE_BIT
+    jz .store_key
+    dec ah
+.store_key:
+    mov [key_down+bx], ah
+    cmp al, SC_SPACE
     je .fire
-    cmp al, 01h            ; Esc
+    cmp al, SC_ESC
     je exit_to_dos
-    jmp .continue
+    jmp .read_input
 
+.fire:
+    cmp byte [player_respawn_delay], 0
+    jne .move_vertical
+    cmp byte [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_COLLIDE], 6
+    je .move_vertical
+    call fire_laser
+    play_sound sound_laser
+
+.move_vertical:
+    mov al, [key_down+SC_UP]
+    or al, [key_down+SC_M24_UP]
+    mov ah, [key_down+SC_DOWN]
+    or ah, [key_down+SC_M24_DOWN]
+    cmp al, ah
+    je .move_horizontal    ; neither or both held
+    jb .down
 .up:
     mov ax, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_Y]
     cmp ax, 4
@@ -150,7 +191,7 @@ scroll_loop:
     xor ax, ax
 .up_store:
     mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_Y], ax
-    jmp .continue
+    jmp .move_horizontal
 .down:
     mov bx, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_PTR]
     mov dx, 199
@@ -164,7 +205,15 @@ scroll_loop:
     mov ax, dx
 .down_store:
     mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_Y], ax
-    jmp .continue
+
+.move_horizontal:
+    mov al, [key_down+SC_LEFT]
+    or al, [key_down+SC_M24_LEFT]
+    mov ah, [key_down+SC_RIGHT]
+    or ah, [key_down+SC_M24_RIGHT]
+    cmp al, ah
+    je .continue
+    jb .right
 .left:
     mov ax, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X]
     cmp ax, HUD_WIDTH
@@ -192,34 +241,21 @@ scroll_loop:
     shr ax, 1
     shr ax, 1
     mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X_BYTE], ax
-    jmp .continue
-.fire:
-    cmp byte [player_respawn_delay], 0
-    jne .continue
-    cmp byte [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_COLLIDE], 6
-    je .continue
-    call fire_laser
-    play_sound sound_laser
-    jmp .continue
 
 .continue:
-    inc byte [scroll_counter]
-    cmp byte [scroll_counter], SCROLL_INTERVAL
-    jb .skip_scroll
-    mov byte [scroll_counter], 0
-
-    ; Vertical scroll: decrement start_addr by 40 words (1 CGA row pair = 2 pixels)
-    mov ax, [start_addr]
-    sub ax, 40
-    jns .scroll_ok          ; jump if positive or 0
-    add ax, CGA_START_ADDR            ; wrap at BC00 mirror boundary
-.scroll_ok:
-    mov [start_addr], ax
-    mov bx, ax
+    ; Advance to the even scanline first, then draw odd at the same offset.
+    mov bx, [start_addr]
+    test bx, CGA_WRAP_SIZE
+    jnz .next_even_row
+    add bx, CGA_WRAP_SIZE
+    jmp .scroll_ready
+.next_even_row:
+    sub bx, CGA_WRAP_SIZE + 40
+    and bx, CGA_WRAP_SIZE - 1  ; wrap within the low bank
+.scroll_ready:
+    mov [start_addr], bx
     call set_start_addr
     call next_terrain_row
-
-.skip_scroll:
     ; Update sprite positions and recompute VBUF_ADDR from scratch
     call update_sprites
 
@@ -254,7 +290,7 @@ scroll_loop:
     call get_scancode
     cmp al, 0
     jz .no_input
-    cmp al, 01h            ; Esc
+    cmp al, SC_ESC
     je exit_to_dos
  
 %endif
@@ -339,113 +375,156 @@ exit_to_dos:
     ret
 
 ; -----------------------------
-; Draw two terrain rows at the top after start_addr is decremented.
-; Consume the image top-to-bottom, left-to-right.
+; Build one packed scanline in RAM, then copy it into the active CGA bank.
 next_terrain_row:
     push bp
     push si
     push di
+    cld
+    push es
+    push ds
+    pop es
+    mov di, terrain_line
+    xor ax, ax
+    mov cx, HSIZE/8
+    rep stosw
+    pop es
 
     mov si, [terrain_ptr]
-    xor di, di
-.row:
-    xor ax, ax
-    xor bx, bx
-    mov dx, HUD_WIDTH-1
-    call draw_terrain_span
     cmp si, terrain_data_end
-    jae .next_row
+    jae .copy
     mov bp, HUD_WIDTH
 .run:
-    xor ax, ax
-    mov al, [si]
+    mov ax, bp                  ; first pixel of this run
+    xor ch, ch
+    mov cl, [si]
     inc si
-    mov bl, al
-    and ax, 7Fh
-    mov dx, bp
-    add bp, ax
-    mov ax, dx
+    mov bl, cl
+    and cl, 7Fh
+    add bp, cx                  ; exclusive end
+    test bl, 80h
+    jz .advance
+
+    ; A 127-pixel RLE split is not a ridge.
+.extend:
+    cmp bp, HSIZE
+    jae .solid
+    test byte [si], 80h
+    jz .solid
+    mov cl, [si]
+    inc si
+    and cl, 7Fh
+    add bp, cx
+    jmp .extend
+.solid:
     mov dx, bp
     dec dx
+    push ax
+    xor bl, bl                  ; texture
     call draw_terrain_span
+    pop ax
+
+    ; Keep both highlights inside the solid run. No edge at the screen border.
+    cmp ax, HUD_WIDTH
+    je .exit_edge
+    push ax
+    mov dx, ax
+    inc dx
+    cmp dx, bp
+    jb .yellow
+    dec dx
+.yellow:
+    mov bl, 0FFh                ; yellow (11)
+    call draw_terrain_span
+    pop ax
+    inc ax                      ; reserve at least one yellow pixel
+.exit_edge:
+    cmp bp, HSIZE
+    jae .advance
+    mov dx, bp
+    dec dx
+    cmp ax, dx
+    ja .advance
+    je .red
+    mov ax, dx
+    dec ax
+.red:
+    mov bl, 0AAh                ; red (10)
+    call draw_terrain_span
+.advance:
     cmp bp, HSIZE
     jb .run
-
-.next_row:
-    inc di
-    cmp di, 2
-    jb .row
-
     mov [terrain_ptr], si
+    add word [terrain_tile_ptr], TERRAIN_ROW_BYTES
+    cmp word [terrain_tile_ptr], terrain_lunar_tile_end
+    jb .copy
+    mov word [terrain_tile_ptr], terrain_lunar_tile
+
+.copy:
+    mov si, terrain_line
+    mov di, [start_addr]
+    shl di, 1
+    mov cx, HSIZE/8
+    ; Split a wrapping scanline without changing the bank bit.
+    mov ax, [start_addr]
+    and ax, CGA_WRAP_SIZE-1
+    add ax, HSIZE/8
+    sub ax, CGA_WRAP_SIZE
+    jbe .tail
+    sub cx, ax
+    rep movsw
+    sub di, CGA_WRAP_SIZE*2
+    mov cx, ax
+.tail:
+    rep movsw
     pop di
     pop si
     pop bp
     ret
 
-; AX = first x, DX = last x, DI = scanline (0 or 1), BL bit 7 = color.
+; AX..DX inclusive screen pixels. BL = packed ridge color or zero for tile.
 draw_terrain_span:
-    push bp
     push si
-    push di
-    push bx
-
-    mov bp, dx
     mov si, ax
     shr ax, 1
     shr ax, 1
+    mov di, ax
     mov cx, dx
     shr cx, 1
     shr cx, 1
     sub cx, ax
     inc cx
-    mov bx, [start_addr]
-    shl bx, 1
-    add bx, ax
-    and bx, 1FFFh
-    test di, 1
-    jz .bank_ready
-    or bx, 2000h
-.bank_ready:
-    mov di, bx
-    pop bx
-    xor ax, ax
-    test bl, 80h
-    jz .pattern_ready
-    mov al, MOUNTAIN_COLOR
-    test di, 2000h
-    jz .pattern_ready
-    ror al, 1
-    ror al, 1
-.pattern_ready:
+    mov al, bl
+    mov bx, dx
+    and bx, 3
+    mov dh, [terrain_right_masks+bx]
     mov bx, si
     and bx, 3
     mov dl, [terrain_left_masks+bx]
-    mov bx, bp
-    and bx, 3
-    mov dh, [terrain_right_masks+bx]
+    mov si, [terrain_tile_ptr]
+    sub si, HUD_WIDTH/4
+    add si, di
 .byte:
     mov ah, dl
     cmp cx, 1
-    jne .write
+    jne .source
     and ah, dh
-.write:
-    mov bh, ah
+.source:
+    mov bl, al
+    test al, al
+    jnz .merge
+    mov bl, [si]
+.merge:
+    and bl, ah
     not ah
-    and ah, [es:di]
-    and bh, al
-    or ah, bh
-    mov [es:di], ah
+    and ah, [terrain_line+di]
+    or ah, bl
+    mov [terrain_line+di], ah
     inc di
-    test di, 1FFFh
-    jnz .no_wrap
-    sub di, 2000h
-.no_wrap:
+    inc si
     mov dl, 0FFh
     loop .byte
-
-    pop di
     pop si
-    pop bp
     ret
 
 ; -----------------------------
@@ -620,9 +699,10 @@ start_new_game:
     mov cx, (32*SPRITE_STRUCT_SIZE)/2
     rep movsw
 
-    mov word [start_addr], CGA_START_ADDR
+    ; Prime the odd bank so the first scroll step selects the even bank.
+    mov word [start_addr], CGA_START_ADDR + CGA_WRAP_SIZE
     mov word [terrain_ptr], terrain_data
-    mov byte [scroll_counter], 0
+    mov word [terrain_tile_ptr], terrain_lunar_tile
     mov bx, [start_addr]
     call set_start_addr
 
@@ -709,7 +789,7 @@ show_title_screen:
 
 .wait_key:
     call get_scancode
-    cmp al, 39h            ; space (continue)
+    cmp al, SC_SPACE
     jne .wait_key
 
     stop_sound
@@ -1501,7 +1581,7 @@ int9_handler:
     mov [sc_tail], bh
 .store_head:
     mov [sc_head], bl
-    cmp al, 01h ; is Esc key?
+    cmp al, SC_ESC
     jne .done
     mov byte [esc_flag], 1
 
@@ -1624,6 +1704,8 @@ section .data align=16
 ; -----------------------------
 seed  dw 0
 terrain_ptr dw terrain_data
+terrain_tile_ptr dw terrain_lunar_tile
+terrain_line times HSIZE/4 db 0
 terrain_left_masks db 0FFh, 03Fh, 00Fh, 003h
 terrain_right_masks db 0C0h, 0F0h, 0FCh, 0FFh
 x1    dw 0
@@ -1645,6 +1727,7 @@ scratch_string times 256 db 0
 sc_head        db 0
 sc_tail        db 0
 sc_buf         times 16 db 0
+key_down       times 128 db 0
 esc_flag      db 0
 
 old9_off dw 0
@@ -1659,7 +1742,6 @@ old1c_seg dw 0
 tick_acc dw 0
 score dw 0
 lives db 3
-scroll_counter db 0
 player_respawn_delay db 0
 victory_flag db 0
 bios_charset_ptr dw 0FA6Eh,0f000h      ; CGA font data 
@@ -1690,7 +1772,12 @@ y_base:
 %include "runbook.asm"
 
 sprites_list_seed times (32*SPRITE_STRUCT_SIZE) db 0
+
+%ifdef DEBUG_TICKS
 ticks_array times TICKS_ARRAY_SIZE dw 0
 ticks_index dw 0
+%endif
+
+%include "images/terrain-lunar-tile.asm"
 %include "images/terrain.asm"
 terrain_data_end:

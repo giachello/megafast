@@ -1,6 +1,9 @@
 ; scancode.asm
 ; NASM .COM program: capture keyboard scancodes via INT 9h
+CPU 8086
 org 100h
+
+SC_ESC EQU 01h
 
 start:
     ; Set DS = CS
@@ -28,6 +31,8 @@ main_loop:
     inc al
     and al, 0Fh
     mov [sc_tail], al
+    mov al, [sc_buf+bx]
+    push ax
     sti
 
 .print:
@@ -36,7 +41,7 @@ main_loop:
     mov ah, 09h
     int 21h
 
-    mov al, [sc_buf+bx]
+    pop ax
     call print_hex8
 
     mov dx, msg_crlf
@@ -51,7 +56,7 @@ exit_to_dos:
     int 21h
 
 ; -----------------------------
-; INT 9h handler: read scancode, set flag, flush BIOS buffer
+; INT 9h handler: read and acknowledge the scancode, then queue it.
 int9_handler:
     push ax
     push bx
@@ -61,6 +66,15 @@ int9_handler:
     pop ds
 
     in al, 60h ; get scancode from keyboard controller
+
+    push ax
+    in al, 61h
+    mov ah, al
+    or al, 80h
+    out 61h, al
+    mov al, ah
+    out 61h, al
+    pop ax
 
     ; Push scan code into ring buffer (overwrite oldest on full)
     xor bh, bh
@@ -78,7 +92,7 @@ int9_handler:
     mov [sc_tail], bh
 .store_head:
     mov [sc_head], bl
-    cmp al, 01h ; is Esc key?
+    cmp al, SC_ESC
     jne .sendpic
     mov byte [esc_flag], 1
 
@@ -118,12 +132,15 @@ restore_int9:
 ; -----------------------------
 ; Print AL as two hex digits
 print_hex8:
+    push cx
     push ax
-    shr al, 4
+    mov cl, 4
+    shr al, cl
     call print_hex_nibble
     pop ax
     and al, 0Fh
     call print_hex_nibble
+    pop cx
     ret
 
 ; -----------------------------

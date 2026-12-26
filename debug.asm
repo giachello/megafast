@@ -3,6 +3,8 @@
 ;
 ;
 
+%ifdef DEBUG_TICKS
+
 ; records the tickes elapsed in an array for profiling reasons
 ;
 ;
@@ -44,7 +46,9 @@ print_ticks_array:
     int 21h
     pop si
     ret
+%endif
 
+%ifdef DEBUG_START_ADDR
 ; Print the start address of the CGA buffer in the top left corner in graphics mode
 ;
 ;
@@ -81,3 +85,4 @@ debug_print_start_addr:
 
     call write_string
     ret
+%endif

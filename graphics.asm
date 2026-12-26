@@ -423,7 +423,7 @@ clear_screen:
     push ax
     mov ax, HSIZE-1
     push ax
-    mov ax, 199
+    mov ax, VSIZE
     push ax
     xor ax, ax
     push ax
