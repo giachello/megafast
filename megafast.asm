@@ -7,13 +7,14 @@
 %define DEBUG_PALETTE 1
 ; %define DEBUG_STEP 1
 ; %define DEBUG_START_ADDR 1
+; %define DEBUG_TICKS 1
 
 ; CONSTANTS
 
-CLOCK_TICKS EQU 1991 ; number of PIT ticks for ~1/59.94 Hz delay (for smooth scrolling)
-;CLOCK_TICKS EQU 39824 ; number of PIT ticks for ~1/30s delay (for smooth scrolling)
+;CLOCK_TICKS EQU 19912 ; number of PIT ticks for ~1/59.94 Hz delay (for smooth scrolling)
+CLOCK_TICKS EQU 39824 ; number of PIT ticks for ~1/30s delay (for smooth scrolling)
 ;CLOCK_TICKS EQU 0 ; standard 18.2 Hz rate
-SCROLL_INTERVAL EQU 2 ; frames per 2-pixel scroll step (1-255)
+SCROLL_INTERVAL EQU 4 ; frames per 2-pixel scroll step (1-255)
 CGA_BASE EQU 0B800h
 CGA_START_ADDR EQU 4096 ; start address in WORDS (8192 bytes = BC00 mirror = display byte 0)
 PLAYER_SPRITE_INDEX EQU 31
@@ -75,7 +76,7 @@ start:
     ; Switch to CGA 320x200 4-color mode (mode 4)
     mov ax, 0004h
     int 10h
-    set_cga_palette 0,1,0
+    set_cga_palette 0,1,0 ; black background
 
     call install_int9 ; keyboard interrupt handler for non-blocking input
     call install_int1c ; timer tick handler for smooth scrolling (optional, can also just poll BIOS tick flag without chaining handler)
@@ -98,18 +99,20 @@ start:
 scroll_loop:
 
     ; Wait for BIOS tick (INT 1Ch) to sync scrolling
-;.wait_tick:
-;    cmp byte [tick_flag], 0
-;    jne .got_tick
-;    jmp .wait_tick
-;.got_tick:
-;    mov byte [tick_flag], 0
+.wait_tick:
+    cmp byte [tick_flag], 0
+    jne .got_tick
+    jmp .wait_tick
+.got_tick:
+    mov byte [tick_flag], 0
 
+%ifdef DEBUG_TICKS
     call record_ticks
+%endif
 
-;    call sync_vertical_retrace     ; wait for vertical retrace
+    call sync_vertical_retrace     ; wait for vertical retrace
 %ifdef DEBUG_PALETTE
-    set_cga_palette 1,1,0
+    set_cga_palette 1,1,0 ; black background
 %endif
 
     ; Erase laser at old position
@@ -217,11 +220,13 @@ scroll_loop:
     call draw_laser
 
 %ifdef DEBUG_PALETTE
-    set_cga_palette 0,1,1
+    set_cga_palette 0,1,1 ; blue background
 %endif
 
 ;    call sync_vertical_retrace
+%ifdef DEBUG_TICKS
     call record_ticks
+%endif
 
     ; Erase and redraw each sprite at its new position.
     call draw_sprites
@@ -277,7 +282,7 @@ scroll_loop:
     je exit_to_dos
 
 %ifdef DEBUG_PALETTE
-    set_cga_palette 0,1,2
+    set_cga_palette 0,1,0 ; black background
 %endif
 
     jmp scroll_loop
@@ -314,7 +319,9 @@ exit_to_dos:
     mov ax, 0003h ; restore text mode
     int 10h
 
+%ifdef DEBUG_TICKS
     call print_ticks_array
+%endif
     ret
 
 ; -----------------------------
@@ -571,7 +578,7 @@ start_new_game:
     mov ax, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_Y]
     mov [player_spawn_y], ax
 
-    set_cga_palette 0,1,1
+    set_cga_palette 0,1,1 ; blue background
 
     pop di
     pop si
