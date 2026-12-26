@@ -8,3 +8,5 @@
 /*.COM
 /*.MAP
 /*.LOG
+.DS_Store
+images/__pycache__/

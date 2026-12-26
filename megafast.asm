@@ -349,8 +349,12 @@ next_terrain_row:
     mov si, [terrain_ptr]
     xor di, di
 .row:
+    xor ax, ax
+    xor bx, bx
+    mov dx, HUD_WIDTH-1
+    call draw_terrain_span
     cmp si, terrain_data_end
-    jae .done
+    jae .next_row
     mov bp, HUD_WIDTH
 .run:
     xor ax, ax
@@ -367,11 +371,11 @@ next_terrain_row:
     cmp bp, HSIZE
     jb .run
 
+.next_row:
     inc di
     cmp di, 2
     jb .row
 
-.done:
     mov [terrain_ptr], si
     pop di
     pop si
@@ -1634,7 +1638,7 @@ title_line_1 times 40 db 0
 copyright_text db " (C) THX 2026",0
 title_line_2 db "PRESS SPACE TO PLAY",0
 game_over_text db "GAME OVER",0
-victory_text db "VICTORY",0
+victory_text db "VICTORY!",0
 scratch_string times 256 db 0
 
 ; ----------------------------- Keyboard buffer (ring of 16 bytes)
