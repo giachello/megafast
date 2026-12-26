@@ -4,7 +4,7 @@
 
 ; DEBUG OPTIONS
 
-%define DEBUG_PALETTE 1
+; %define DEBUG_PALETTE 1
 ; %define DEBUG_STEP 1
 ; %define DEBUG_START_ADDR 1
 ; %define DEBUG_TICKS 1
@@ -26,7 +26,7 @@ MOUNTAIN_MAX_HEIGHT EQU 30
 MOUNTAIN_COLOR EQU 22h
 ASTEROID_SPAWN_CYCLE_DELAY EQU 20
 ALIEN_WAVE_CYCLE_DELAY EQU 320
-TICKS_ARRAY_SIZE EQU 10000
+TICKS_ARRAY_SIZE EQU 1000
  
 LASER_Y_OFFSET EQU 8 ; where the laser fires relative to the top of the ship sprite
 
@@ -110,11 +110,13 @@ scroll_loop:
     call record_ticks
 %endif
 
-    call sync_vertical_retrace     ; wait for vertical retrace
+;    call sync_vertical_retrace     ; wait for vertical retrace
 %ifdef DEBUG_PALETTE
     set_cga_palette 1,1,0 ; black background
 %endif
 
+    ; Erase sprites at old positions
+    call erase_sprites
     ; Erase laser at old position
     call erase_laser
 
@@ -228,7 +230,8 @@ scroll_loop:
     call record_ticks
 %endif
 
-    ; Erase and redraw each sprite at its new position.
+    ; Draw sprites at their new positions.
+;    call sync_vertical_retrace     ; wait for vertical retrace
     call draw_sprites
 
 %ifdef DEBUG_START_ADDR
@@ -793,11 +796,9 @@ init_sprites:
     mov cl, [sprites_count]
     xor ch, ch
     mov si, sprites_list
-    mov di, sprites_drawn
 
 .loop:
     push cx
-    mov byte [di+DRAWN_VALID], 0
 
     mov bx, [si+SPRITE_PTR]
     mov ax, [bx+4]                     ; bytes_per_row
@@ -836,7 +837,6 @@ init_sprites:
     jae .skip_init_draw
 
     ; Now draw the sprite (register ABI).
-    push di
     push si
     lea bx, [si+SPRITE_COLLIDE]
     mov cx, [si+SPRITE_HEIGHT]
@@ -847,30 +847,37 @@ init_sprites:
     mov si, [si+SPRITE_PIC_PTR]
     call draw_sprite
     pop si
-    pop di
-    call save_drawn_sprite
 .skip_init_draw:
 
     pop cx
     add si, SPRITE_STRUCT_SIZE
-    add di, DRAWN_STRUCT_SIZE
     loop .loop
     pop di
     pop si
     ret
 
-; SI = sprite entry, DI = its last-drawn record.
-save_drawn_sprite:
-    mov ax, [si+SPRITE_VBUF_ADDR]
-    mov [di+DRAWN_VBUF_ADDR], ax
-    mov ax, [si+SPRITE_HEIGHT]
-    mov [di+DRAWN_HEIGHT], ax
-    mov ax, [si+SPRITE_DRAW_BYTES]
-    mov [di+DRAWN_BYTES], ax
-    mov al, [si+SPRITE_Y]
+erase_sprites:
+    push si
+    push di
+    mov cl, [sprites_count]
+    xor ch, ch
+    mov si, sprites_list
+.loop:
+    push cx
+    cmp byte [si+SPRITE_COLLIDE], 6
+    jae .skip_erase
+    mov cx, [si+SPRITE_HEIGHT]
+    mov dx, [si+SPRITE_DRAW_BYTES]
+    mov di, [si+SPRITE_VBUF_ADDR]
+    mov ax, [si+SPRITE_Y]
     and al, 1
-    mov [di+DRAWN_Y_PARITY], al
-    mov byte [di+DRAWN_VALID], 1
+    call clear_sprite
+.skip_erase:
+    pop cx
+    add si, SPRITE_STRUCT_SIZE
+    loop .loop
+    pop di
+    pop si
     ret
 
 ; ------------------------------
@@ -1207,23 +1214,10 @@ draw_sprites:
     mov cl, [sprites_count]
     xor ch, ch
     mov si, sprites_list
-    mov di, sprites_drawn
 .loop:
     push cx
-    cmp byte [di+DRAWN_VALID], 0
-    je .skip_erase
-    push di
-    mov cx, [di+DRAWN_HEIGHT]
-    mov dx, [di+DRAWN_BYTES]
-    mov al, [di+DRAWN_Y_PARITY]
-    mov di, [di+DRAWN_VBUF_ADDR]
-    call clear_sprite
-    pop di
-    mov byte [di+DRAWN_VALID], 0
-.skip_erase:
     cmp byte [si+SPRITE_COLLIDE], 6
     jae .skip_draw
-    push di
     push si
     lea bx, [si+SPRITE_COLLIDE]
     mov cx, [si+SPRITE_HEIGHT]
@@ -1234,13 +1228,10 @@ draw_sprites:
     mov si, [si+SPRITE_PIC_PTR]
     call draw_sprite
     pop si
-    pop di
-    call save_drawn_sprite
 .skip_draw:
     pop cx
 
     add si, SPRITE_STRUCT_SIZE
-    add di, DRAWN_STRUCT_SIZE
     loop .loop
     pop di
     pop si
@@ -1637,6 +1628,5 @@ y_base:
 %include "runbook.asm"
 
 sprites_list_seed times (32*SPRITE_STRUCT_SIZE) db 0
-sprites_drawn times (32*DRAWN_STRUCT_SIZE) db 0
 ticks_array times TICKS_ARRAY_SIZE dw 0
 ticks_index dw 0

@@ -60,10 +60,9 @@ The leftmost 12 pixels are reserved for the vertical score and life indicators. 
 - Up to 32 sprites, each a 30-byte `SPRITE_ENTRY` struct (offsets defined as `SPRITE_*` equates in `sprites.asm`).
 - Sprites 24–30 are the HUD (score digits + life indicators); sprite 31 is always the player.
 - `SPRITE_VBUF_ADDR` caches the sprite's current byte address in CGA memory and is recomputed during updates.
-- `sprites_drawn` records the address, dimensions, Y parity, and validity of each last-drawn sprite. `draw_sprites` erases that rectangle and immediately draws the current sprite before advancing to the next slot.
 - `SPRITE_COLLIDE` is a state machine: 0 = alive, 1–5 = exploding frames, 6 = removed, 7 = off-screen/inactive.
 - `SPRITE_MOVE_MODE 1` uses `cosine_table_40` (40-entry table in `sprites.asm`) to oscillate sprite Y sinusoidally while it moves linearly in X — used for alien ship weaving.
-- Collision detection is coarse: the draw routine checks destination video bytes for non-zero values. With per-sprite redraw, other sprites may still be at their previous positions, and an erase can remove overlapping sprite or laser pixels.
+- Collision detection is coarse: the draw routine checks destination video bytes for non-zero values.
 
 ### Wave Engine (rungine.asm / runbook.asm)
 

@@ -100,12 +100,12 @@ spawn_profiles:
     dw asteroid                         ; sprite pointer
     db SPAWN_SLOT_POOLED                ; slot mode (pooled or fixed)
     db 0                                ; slot index (unused for pooled)
-    dw HUD_WIDTH                        ; x base (past the HUD)
-    dw HSIZE-HUD_WIDTH-8                ; x range (spread across width)
+    dw HUD_WIDTH+MOUNTAIN_MAX_HEIGHT      ; x base (past the HUD)
+    dw HSIZE-HUD_WIDTH-MOUNTAIN_MAX_HEIGHT*2                ; x range (spread across width)
     dw 0                                ; y base (top of screen)
     dw 0                                ; y range
     dw 0                                ; vx
-    dw 4                                ; vy (falls downward)
+    dw 2                                ; vy (falls downward)
     dw 10                               ; points
     db 0                                ; move mode
 
@@ -113,8 +113,8 @@ spawn_profiles:
     dw alien_ship
     db SPAWN_SLOT_POOLED
     db 0
-    dw HUD_WIDTH                        ; x base (cosine table sets X)
-    dw HSIZE-HUD_WIDTH-32               ; x range (initial X randomized; cosine overrides each frame)
+    dw HUD_WIDTH+MOUNTAIN_MAX_HEIGHT      ; x base (cosine table sets X)
+    dw HSIZE-HUD_WIDTH-MOUNTAIN_MAX_HEIGHT*2               ; x range (initial X randomized; cosine overrides each frame)
     dw 0                                ; y base (top of screen)
     dw 0                                ; y range
     dw 0                                ; vx
