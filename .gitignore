@@ -10,3 +10,4 @@
 /*.LOG
 .DS_Store
 images/__pycache__/
+/references/
