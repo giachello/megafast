@@ -1,7 +1,13 @@
 WAVE_KIND_ASTEROID         EQU 0
 WAVE_KIND_ALIEN            EQU 1
 WAVE_KIND_BOSS             EQU 2
-WAVE_KIND_STOP             EQU 3
+WAVE_KIND_MISSILE          EQU 3
+WAVE_KIND_STOP             EQU 4
+
+MOVE_LINEAR                EQU 0
+MOVE_COSINE                EQU 1
+MOVE_DELAYED               EQU 2
+MISSILE_WAIT_FRAMES        EQU 90
 
 WAVE_FOREVER               EQU 255
 WAVE_DISABLE_ID            EQU 255
@@ -28,7 +34,7 @@ WAVE_RT_DELAY_TARGET       EQU 7
 WAVE_RT_DELAY_REMAIN       EQU 8
 WAVE_RT_SIZE               EQU 10
 
-RUNBOOK_WAVE_COUNT         EQU 4
+RUNBOOK_WAVE_COUNT         EQU 7
 
 SPAWN_SLOT_POOLED          EQU 0
 SPAWN_SLOT_FIXED           EQU 1
@@ -93,7 +99,26 @@ runbook_defs:
     db WAVE_DISABLE_ID
     dw 0
 
+    db WAVE_KIND_MISSILE
+    dw 502, 0                   ; start, period
+    db 1, 1, 0, 0, 0            ; one spawn, no gap, nonexclusive
+    db WAVE_DISABLE_ID
+    dw 0
+
+    db WAVE_KIND_MISSILE
+    dw 532, 0                   ; start, period
+    db 1, 1, 0, 0, 0            ; one spawn, no gap, nonexclusive
+    db WAVE_DISABLE_ID
+    dw 0
+
+    db WAVE_KIND_MISSILE
+    dw 554, 0                   ; start, period
+    db 1, 1, 0, 0, 0            ; one spawn, no gap, nonexclusive
+    db WAVE_DISABLE_ID
+    dw 0
+
 ; ------------------------------ Spawn profile per kind:
+; Linear velocities are signed pixels per frame relative to the terrain.
 ; x/y are fixed when range=0, otherwise base + random(0..range).
 spawn_profiles:
     ; asteroid
@@ -105,9 +130,9 @@ spawn_profiles:
     dw 0                                ; y base (top of screen)
     dw 0                                ; y range
     dw 0                                ; vx
-    dw 2                                ; vy (falls downward)
+    dw 1                                ; vy (falls faster than terrain)
     dw 10                               ; points
-    db 0                                ; move mode
+    db MOVE_LINEAR                      ; move mode
 
     ; alien
     dw alien_ship
@@ -120,7 +145,7 @@ spawn_profiles:
     dw 0                                ; vx
     dw 2                                ; vy (cosine phase index start)
     dw 100
-    db 1                                ; move mode (cosine X oscillation + constant downward Y)
+    db MOVE_COSINE                      ; move mode (cosine X oscillation + constant downward Y)
 
     ; boss
     dw boss_ship
@@ -131,9 +156,18 @@ spawn_profiles:
     dw 0                                ; y base (top of screen)
     dw 0
     dw 0                                ; vx
-    dw 1                                ; vy (slow descent)
+    dw 0                                ; vy (rides the terrain)
     dw 1000
-    db 0
+    db MOVE_LINEAR
+
+    ; right-facing missile
+    dw missile_right
+    db SPAWN_SLOT_POOLED, 0
+    dw 48, 0                           ; fixed X
+    dw 0, 0                             ; fixed Y
+    dw 2, 0                             ; vx, vy
+    dw 0                                ; points
+    db MOVE_DELAYED
 
 ; ------------------------------ Runbook runtime
 runbook_clock        dw 0

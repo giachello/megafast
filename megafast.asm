@@ -16,6 +16,8 @@
 ; Keyboard scan codes (set 1)
 SC_ESC         EQU 01h
 SC_SPACE       EQU 39h
+SC_P           EQU 19h
+SC_S           EQU 1Fh
 SC_UP          EQU 48h
 SC_DOWN        EQU 50h
 SC_LEFT        EQU 4Bh
@@ -32,6 +34,7 @@ SC_CODE_MASK   EQU 7Fh
 ;CLOCK_TICKS EQU 19912 ; number of PIT ticks for ~1/59.94 Hz delay (for smooth scrolling)
 CLOCK_TICKS EQU 39824 ; number of PIT ticks for ~1/30s delay (for smooth scrolling)
 ;CLOCK_TICKS EQU 0 ; standard 18.2 Hz rate
+SCROLL_INTERVAL EQU 2 ; frames per two-scanline scroll step
 CGA_BASE EQU 0B800h
 CGA_START_ADDR EQU 0 ; start address
 CGA_WRAP_SIZE EQU 4096 ; wraparound WORDS (8192 bytes)
@@ -145,23 +148,14 @@ scroll_loop:
 ; Handle keyboard input (before scroll so VBUF_ADDR recompute sees latest X/Y)
 
 .read_input:
-    call get_scancode
+    call read_key_event
     test al, al
     jz .move_vertical
-    cmp al, SC_PREFIX_E0
-    je .read_input
-    cmp al, SC_PREFIX_E1
-    je .read_input
-
-    ; Set 1 uses bit 7 for releases. Keep AL intact for Space and Esc.
-    mov bl, al
-    and bx, SC_CODE_MASK
-    mov ah, 1
-    test al, SC_RELEASE_BIT
-    jz .store_key
-    dec ah
-.store_key:
-    mov [key_down+bx], ah
+    cmp al, SC_S
+    jne .check_fire
+    mov byte [stats_pending], 1
+    jmp .read_input
+.check_fire:
     cmp al, SC_SPACE
     je .fire
     cmp al, SC_ESC
@@ -245,22 +239,22 @@ scroll_loop:
     shr ax, 1
     mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X_BYTE], ax
 
-; Update start address for scrolling
-
 .continue:
-    ; Advance to the even scanline first, then draw odd at the same offset.
+    xor ax, ax                  ; no terrain displacement unless the CRTC advances
+    inc byte [scroll_counter]
+    cmp byte [scroll_counter], SCROLL_INTERVAL
+    jb .skip_scroll
+    mov byte [scroll_counter], 0
+
+    ; Both CGA banks share the same CRTC word offset.
     mov bx, [start_addr]
-    test bx, CGA_WRAP_SIZE
-    jnz .next_even_row
-    add bx, CGA_WRAP_SIZE
-    jmp .scroll_ready
-.next_even_row:
-    sub bx, CGA_WRAP_SIZE + 40
-    and bx, CGA_WRAP_SIZE - 1  ; wrap within the low bank
-.scroll_ready:
+    sub bx, HSIZE/8             ; 40 words per scanline pair
+    and bx, CGA_WRAP_SIZE-1
     mov [start_addr], bx
     call set_start_addr
     call next_terrain_row
+    mov ax, 2                   ; one CGA scanline pair moved down
+.skip_scroll:
     ; Update sprite positions and recompute VBUF_ADDR from scratch
     call update_sprites
 
@@ -290,14 +284,25 @@ scroll_loop:
     call debug_print_start_addr
 %endif
 
+    cmp byte [stats_pending], 0
+    je .stats_done
+    mov byte [stats_pending], 0
+    call debug_print_stats
+.stats_done:
+
 %ifdef DEBUG_STEP
-.no_input:
-    call get_scancode
-    cmp al, 0
-    jz .no_input
+    ; Keep the rendered frame visible until P is released.
+.pause_check:
+    cmp byte [key_down+SC_P], 0
+    je .pause_done
+    call read_key_event
     cmp al, SC_ESC
     je exit_to_dos
- 
+    cmp al, SC_S
+    jne .pause_check
+    call debug_print_stats
+    jmp .pause_check
+.pause_done:
 %endif
 
     cmp byte [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_COLLIDE], 6
@@ -380,12 +385,27 @@ exit_to_dos:
     ret
 
 ; -----------------------------
-; Build one packed scanline in RAM, then copy it into the active CGA bank.
+; Draw two successive terrain rows at the same offset in separate CGA banks.
 next_terrain_row:
     push bp
     push si
     push di
     cld
+    mov di, [start_addr]
+    shl di, 1
+    add di, CGA_WRAP_SIZE*2
+    push di
+    call .scanline              ; even scanline
+    pop di
+    sub di, CGA_WRAP_SIZE*2
+    call .scanline              ; odd scanline
+    pop di
+    pop si
+    pop bp
+    ret
+
+.scanline:
+    push di
     push es
     push ds
     pop es
@@ -467,12 +487,10 @@ next_terrain_row:
 
 .copy:
     mov si, terrain_line
-    mov di, [start_addr]
-    shl di, 1
+    pop di
     mov cx, HSIZE/8
     ; Split a wrapping scanline without changing the bank bit.
     mov ax, [start_addr]
-    and ax, CGA_WRAP_SIZE-1
     add ax, HSIZE/8
     sub ax, CGA_WRAP_SIZE
     jbe .tail
@@ -482,9 +500,6 @@ next_terrain_row:
     mov cx, ax
 .tail:
     rep movsw
-    pop di
-    pop si
-    pop bp
     ret
 
 ; AX..DX inclusive screen pixels. BL = packed ridge color or zero for tile.
@@ -704,8 +719,8 @@ start_new_game:
     mov cx, (32*SPRITE_STRUCT_SIZE)/2
     rep movsw
 
-    ; Prime the odd bank so the first scroll step selects the even bank.
-    mov word [start_addr], CGA_START_ADDR + CGA_WRAP_SIZE
+    mov word [start_addr], CGA_START_ADDR
+    mov byte [scroll_counter], 0
     mov word [terrain_ptr], terrain_data
     mov word [terrain_tile_ptr], terrain_lunar_tile
     mov bx, [start_addr]
@@ -1027,9 +1042,10 @@ erase_sprites:
 ; ------------------------------
 ; Update sprite positions based on velocity, check for collisions, and recompute
 ; each sprite's VBUF_ADDR from scratch using the current start_addr.
+; AX = actual terrain displacement in pixels this frame.
 update_sprites:
     push bp
-    mov bp, sp
+    mov bp, ax
     push di
     push si
 
@@ -1130,15 +1146,30 @@ update_sprites:
     mov [si+SPRITE_PIC_PTR], ax
 
 .state_done:
+    ; Spawn is the first stationary frame. ACCUM_X starts at zero per spawn.
+    cmp byte [si+SPRITE_MOVE_MODE], MOVE_DELAYED
+    jne .move_x
+    inc word [si+SPRITE_ACCUM_X]
+    cmp word [si+SPRITE_ACCUM_X], MISSILE_WAIT_FRAMES
+    jb .x_ready
+    mov byte [si+SPRITE_MOVE_MODE], 0
+.move_x:
     mov ax, [si+SPRITE_X]     ; x
     add ax, [si+SPRITE_VX]     ; vx
     mov [si+SPRITE_X], ax
     shr ax, 1
     shr ax, 1
     mov [si+SPRITE_X_BYTE], ax
-    mov dx, [si+SPRITE_Y]     ; old y (used by linear_y)
+.x_ready:
+    mov dx, [si+SPRITE_Y]
+    ; Enemy slots, including the boss, move with the terrain. HUD and player
+    ; use screen coordinates. Apply scrolling even during a launch delay.
+    cmp si, sprites_list + (BOSS_SLOT_INDEX+1)*SPRITE_STRUCT_SIZE
+    jae .screen_relative
+    add dx, bp
+.screen_relative:
 
-    ; If movement mode byte is 1: cosine table drives X oscillation; Y drifts downward by 2.
+    ; If movement mode byte is 1: cosine table drives X oscillation; Y advances relative to terrain.
     cmp byte [si+SPRITE_MOVE_MODE], 1
     jne .linear_y
     mov ax, [si+SPRITE_VY]    ; VY = cosine phase index
@@ -1155,17 +1186,16 @@ update_sprites:
     shr ax, 1
     shr ax, 1
     mov [si+SPRITE_X_BYTE], ax
-    mov di, dx                ; di = old Y
-    add di, 2                 ; constant downward drift (2 px/frame)
-    mov [si+SPRITE_Y], di
+    mov di, dx
+    inc di                    ; one extra pixel per frame
     jmp .y_updated
 
 .linear_y:
     mov di, dx
     add di, [si+SPRITE_VY]     ; new y
-    mov [si+SPRITE_Y], di
 
 .y_updated:
+    mov [si+SPRITE_Y], di
     ; Out-of-bounds check on full sprite rectangle.
     mov ax, [si+SPRITE_X]
     test ax, 8000h
@@ -1533,6 +1563,28 @@ restore_int9:
     ret
 
 ; -----------------------------
+; Update held keys during gameplay and pause. AL = raw event or zero.
+read_key_event:
+    call get_scancode
+    test al, al
+    jz .done
+    cmp al, SC_PREFIX_E0
+    je read_key_event
+    cmp al, SC_PREFIX_E1
+    je read_key_event
+
+    ; Set 1 uses bit 7 for releases. Keep AL intact for Space and Esc.
+    mov bl, al
+    and bx, SC_CODE_MASK
+    mov ah, 1
+    test al, SC_RELEASE_BIT
+    jz .store_key
+    dec ah
+.store_key:
+    mov [key_down+bx], ah
+.done:
+    ret
+
 ; get next scancode from buffer, or 0 if empty. Return in AL.
 get_scancode:
     cli
@@ -1708,6 +1760,7 @@ section .data align=16
 
 ; -----------------------------
 seed  dw 0
+scroll_counter db 0
 terrain_ptr dw terrain_data
 terrain_tile_ptr dw terrain_lunar_tile
 terrain_line times HSIZE/4 db 0
@@ -1727,6 +1780,7 @@ title_line_2 db "PRESS SPACE TO PLAY",0
 game_over_text db "GAME OVER",0
 victory_text db "VICTORY!",0
 scratch_string times 256 db 0
+stats_pending db 0
 
 ; ----------------------------- Keyboard buffer (ring of 16 bytes)
 sc_head        db 0

@@ -80,6 +80,27 @@ align 2
 ; Bytes following the first three words represent the sprite pixel data, interlaced.
 ;
 
+; Horizontal missiles, even scanlines followed by odd scanlines.
+missile_right dw 16,8,4
+db 000h,0A0h,000h,000h
+db 008h,07Fh,0FFh,0A0h
+db 02Fh,055h,055h,06Ah
+db 000h,0A8h,000h,000h
+db 000h,0A8h,000h,000h
+db 0AFh,07Fh,0FFh,0EAh
+db 008h,055h,055h,0A0h
+db 000h,0A0h,000h,000h
+
+missile_left dw 16,8,4
+db 000h,000h,00Ah,000h
+db 00Ah,0FFh,0FDh,020h
+db 0A9h,055h,055h,0F8h
+db 000h,000h,02Ah,000h
+db 000h,000h,02Ah,000h
+db 0ABh,0FFh,0FDh,0FAh
+db 00Ah,055h,055h,020h
+db 000h,000h,00Ah,000h
+
 alien_ship dw 16,8,4
 db 00h,020h,00h,080h
 db 00h,0AAh,0AAh,0A0h
@@ -100,14 +121,14 @@ db 07h,034h
 db 03Dh,01Fh
 db 08h,08h
 asteroid dw 8,8,2
-db 01h,050h
-db 011h,011h
-db 044h,011h
-db 04h,014h
-db 04h,044h
-db 051h,04h
-db 010h,041h
-db 01h,040h
+db 00Fh,0E0h  ; ..YYYR..
+db 0EFh,05Eh  ; YRYYGGYR
+db 0F8h,00Eh  ; YYR...YR
+db 02Fh,0E8h  ; .RYYYRR.
+db 03Bh,0B8h  ; .YRYRYR.
+db 0B9h,00Eh  ; RYRG..YR
+db 02Ch,038h  ; .RY..YR.
+db 00Ah,040h  ; ..RRG...
 hatched_box dw 8,8,2
 db 099h,099h
 db 099h,099h

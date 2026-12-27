@@ -3,6 +3,82 @@
 ;
 ;
 
+; BIOS page zero ignores the scrolling CRTC offset. Save its seven cells,
+; render "SS TTTT", then move the pixels to the visible top row.
+debug_print_stats:
+    push si
+    push di
+    push word [ticks_elapsed]
+    call .swap_cells
+    xor bh, bh
+    mov dx, 0002h               ; row 1, column 3 (zero-based BIOS coordinates)
+    call set_cursor_pos_bios
+    xor ax, ax
+    xor cx, cx
+    mov cl, [sprites_count]
+    mov si, sprites_list
+    jcxz .print
+.count:
+    cmp byte [si+SPRITE_COLLIDE], 6
+    adc al, 0                   ; same active test as draw_sprites
+    add si, SPRITE_STRUCT_SIZE
+    loop .count
+.print:
+    call print_hex8_bios
+    mov ax, 0E20h
+    mov bx, 0003h
+    int 10h
+    pop ax
+    call print_hex16_bios
+    call .swap_cells            ; restore page zero, capture BIOS output
+
+    cld
+    mov si, scratch_string
+    xor bx, bx
+.row:
+    mov di, [start_addr]
+    shl di, 1
+    add di, [y_base+bx]
+    add di, 4                   ; two character cells
+    and di, 1FFFh
+    test bl, 2
+    jz .even
+    or di, 2000h
+.even:
+    mov cx, 7
+.word:
+    movsw
+    test di, 1FFFh
+    jnz .next
+    sub di, 2000h
+.next:
+    loop .word
+    add bx, 2
+    cmp bx, 16
+    jb .row
+    pop di
+    pop si
+    ret
+
+.swap_cells:
+    xor bx, bx
+    mov si, scratch_string
+.save_row:
+    mov di, [y_base+bx]
+    add di, 4
+    mov cx, 7
+.cell:
+    mov ax, [si]
+    xchg ax, [es:di]
+    mov [si], ax
+    add si, 2
+    add di, 2
+    loop .cell
+    add bx, 2
+    cmp bx, 16
+    jb .save_row
+    ret
+
 %ifdef DEBUG_TICKS
 
 ; records the tickes elapsed in an array for profiling reasons

@@ -279,20 +279,13 @@ runbook_get_rt_ptr_in_bx:
 
 ; AL = wave kind. Returns AL = 1 on successful spawn, 0 otherwise.
 runbook_spawn_kind:
-    cmp al, RUNBOOK_WAVE_COUNT
-    jae .fail
+    ; All kinds before STOP have a spawn profile.
     cmp al, WAVE_KIND_STOP
+    ja .fail
     je .stop_all
     cmp al, WAVE_KIND_BOSS
-    jne .kind_ok
+    jne .spawn_sprite
     cmp byte [boss_active], 0
-    jne .fail
-.kind_ok:
-    cmp al, WAVE_KIND_BOSS
-    je .spawn_sprite
-    cmp al, WAVE_KIND_ALIEN
-    je .spawn_sprite
-    cmp al, WAVE_KIND_ASTEROID
     jne .fail
 
 .spawn_sprite:

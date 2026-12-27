@@ -20,13 +20,13 @@ terrain_data:
     db 088h, 07Fh, 07Fh, 0AEh
     db 088h, 07Fh, 07Fh, 0AEh
     db 088h, 07Fh, 07Fh, 004h, 0AAh
-    db 088h, 07Fh, 07Fh, 007h, 0A7h
-    db 088h, 07Fh, 07Fh, 017h, 097h
-    db 088h, 07Fh, 07Fh, 087h, 011h, 096h
-    db 089h, 07Fh, 07Dh, 08Ch, 011h, 092h
-    db 08Ch, 07Fh, 077h, 097h, 00Ch, 08Fh
-    db 08Dh, 07Fh, 076h, 09Ah, 00Ah, 08Eh
-    db 090h, 07Fh, 072h, 09Ch, 008h, 08Fh
+    db 088h, 07Fh, 07Fh, 005h, 0A9h
+    db 088h, 07Fh, 07Fh, 005h, 0A9h
+    db 088h, 07Fh, 07Fh, 0AEh
+    db 089h, 07Fh, 07Dh, 0AFh
+    db 08Ch, 07Fh, 077h, 0B2h
+    db 08Dh, 07Fh, 076h, 0B2h
+    db 090h, 07Fh, 072h, 0B3h
     db 095h, 07Fh, 06Ah, 0B6h
     db 09Dh, 07Fh, 061h, 0B7h
     db 0A0h, 07Fh, 05Bh, 0BAh
@@ -80,40 +80,40 @@ terrain_data:
     db 094h, 07Fh, 07Fh, 014h, 08Eh
     db 095h, 07Fh, 07Fh, 016h, 08Bh
     db 098h, 07Fh, 07Fh, 014h, 08Ah
-    db 09Dh, 07Fh, 07Fh, 012h, 087h
-    db 0A5h, 07Fh, 07Fh, 00Bh, 086h
-    db 0ADh, 07Fh, 07Fh, 006h, 083h
-    db 0B5h, 07Fh, 07Eh, 082h
-    db 0BDh, 07Fh, 078h
-    db 0C9h, 07Fh, 06Ch
-    db 0D9h, 07Fh, 05Ch
-    db 0E5h, 07Fh, 050h
-    db 0E8h, 07Fh, 04Dh
-    db 0ECh, 07Fh, 049h
-    db 0F0h, 07Fh, 045h
-    db 0F0h, 07Fh, 045h
-    db 0F0h, 07Fh, 045h
-    db 0EDh, 07Fh, 048h
-    db 0E1h, 07Fh, 054h
-    db 0DCh, 07Fh, 059h
-    db 0D8h, 07Fh, 05Dh
-    db 0D4h, 07Fh, 061h
-    db 0D1h, 07Fh, 064h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D1h, 07Fh, 062h, 082h
-    db 0D4h, 07Fh, 05Eh, 083h
+    db 09Dh, 07Fh, 07Fh, 011h, 088h
+    db 0A5h, 07Fh, 07Fh, 009h, 088h
+    db 0ADh, 07Fh, 07Fh, 089h
+    db 0B5h, 07Fh, 077h, 089h
+    db 0BDh, 07Fh, 06Fh, 089h
+    db 0C9h, 07Fh, 063h, 089h
+    db 0D9h, 07Fh, 052h, 08Ah
+    db 0E5h, 07Fh, 046h, 08Ah
+    db 0E8h, 07Fh, 043h, 08Ah
+    db 0ECh, 07Fh, 03Fh, 08Ah
+    db 0F0h, 07Fh, 03Bh, 08Ah
+    db 0F0h, 07Fh, 03Bh, 08Ah
+    db 0F0h, 07Fh, 03Bh, 08Ah
+    db 0EDh, 07Fh, 03Eh, 08Ah
+    db 0E1h, 07Fh, 04Ah, 08Ah
+    db 0DCh, 07Fh, 04Fh, 08Ah
+    db 0D8h, 07Fh, 053h, 08Ah
+    db 0D4h, 07Fh, 057h, 08Ah
+    db 0D1h, 07Fh, 05Ah, 08Ah
+    db 0D0h, 07Fh, 05Ch, 089h
+    db 0D0h, 07Fh, 05Ch, 089h
+    db 0D0h, 07Fh, 05Ch, 089h
+    db 0D0h, 07Fh, 05Ch, 089h
+    db 0D0h, 07Fh, 05Ch, 089h
+    db 0D0h, 07Fh, 05Ch, 089h
+    db 0D0h, 07Fh, 05Ch, 089h
+    db 0D0h, 07Fh, 05Ch, 089h
+    db 0D0h, 07Fh, 05Ch, 089h
+    db 0D0h, 07Fh, 05Eh, 087h
+    db 0D0h, 07Fh, 05Eh, 087h
+    db 0D0h, 07Fh, 05Eh, 087h
+    db 0D0h, 07Fh, 05Fh, 086h
+    db 0D1h, 07Fh, 05Eh, 086h
+    db 0D4h, 07Fh, 05Ch, 085h
     db 0D8h, 07Fh, 057h, 086h
     db 0D9h, 07Fh, 056h, 086h
     db 0DCh, 07Fh, 052h, 087h
@@ -137,245 +137,245 @@ terrain_data:
     db 0DCh, 07Fh, 04Bh, 08Eh
     db 0DCh, 07Fh, 04Bh, 08Eh
     db 0DCh, 07Fh, 04Fh, 08Ah
-    db 0DCh, 07Fh, 053h, 086h
-    db 0DDh, 07Fh, 056h, 082h
-    db 0E0h, 07Fh, 055h
-    db 0E0h, 07Fh, 055h
-    db 0E1h, 07Fh, 054h
-    db 0E4h, 07Fh, 051h
-    db 0E5h, 07Fh, 050h
-    db 0E8h, 07Fh, 04Dh
-    db 0ECh, 07Fh, 047h, 082h
-    db 0EDh, 07Fh, 046h, 082h
-    db 0F0h, 07Fh, 043h, 082h
-    db 0F0h, 07Fh, 043h, 082h
-    db 0F1h, 07Fh, 041h, 083h
-    db 0F4h, 07Fh, 03Bh, 086h
-    db 0F4h, 07Fh, 03Bh, 086h
-    db 0F4h, 07Fh, 03Bh, 086h
-    db 0F5h, 07Fh, 03Ah, 086h
-    db 0F8h, 07Fh, 037h, 086h
-    db 0F8h, 07Fh, 037h, 086h
-    db 0F8h, 07Fh, 037h, 086h
-    db 0F9h, 07Fh, 036h, 086h
-    db 0FCh, 07Fh, 033h, 086h
-    db 0FCh, 07Fh, 033h, 086h
-    db 0FCh, 07Fh, 033h, 086h
-    db 0FCh, 07Fh, 033h, 086h
-    db 0FCh, 07Fh, 033h, 086h
-    db 0FCh, 07Fh, 033h, 086h
-    db 0FCh, 07Fh, 036h, 083h
-    db 0F9h, 07Fh, 03Ah, 082h
-    db 0EDh, 07Fh, 046h, 082h
-    db 0ECh, 07Fh, 049h
-    db 0E9h, 07Fh, 04Ch
-    db 0E8h, 07Fh, 04Dh
-    db 0E8h, 07Fh, 04Dh
-    db 0E8h, 07Fh, 04Dh
-    db 0E8h, 07Fh, 04Dh
-    db 0E8h, 07Fh, 04Dh
-    db 0E8h, 07Fh, 04Dh
-    db 0E9h, 07Fh, 04Ch
-    db 0ECh, 07Fh, 049h
-    db 0EDh, 07Fh, 048h
-    db 0F0h, 07Fh, 045h
-    db 0F1h, 07Fh, 044h
-    db 0F4h, 07Fh, 041h
-    db 0F8h, 07Fh, 03Dh
-    db 0F9h, 07Fh, 03Ch
-    db 0F9h, 07Fh, 03Ch
-    db 0FAh, 07Fh, 03Bh
-    db 0FBh, 07Fh, 03Ah
-    db 0FCh, 07Fh, 039h
-    db 0F9h, 07Fh, 039h, 083h
-    db 0F1h, 07Fh, 03Eh, 086h
-    db 0EDh, 07Fh, 03Eh, 08Ah
-    db 0ECh, 07Fh, 03Bh, 08Eh
-    db 0E9h, 07Fh, 03Eh, 08Eh
-    db 0E8h, 07Fh, 03Fh, 08Eh
-    db 0E5h, 07Fh, 042h, 08Eh
-    db 0E4h, 07Fh, 043h, 08Eh
-    db 0E4h, 07Fh, 043h, 08Eh
-    db 0E4h, 07Fh, 043h, 08Eh
-    db 0E4h, 07Fh, 043h, 08Eh
-    db 0E4h, 07Fh, 043h, 08Eh
-    db 0E4h, 07Fh, 043h, 08Eh
-    db 0E4h, 07Fh, 043h, 08Eh
-    db 0E4h, 07Fh, 043h, 08Eh
-    db 0E4h, 07Fh, 047h, 08Ah
-    db 0E1h, 07Fh, 04Eh, 086h
-    db 0D5h, 07Fh, 05Dh, 083h
-    db 0D1h, 07Fh, 064h
-    db 0C5h, 07Fh, 070h
-    db 0C0h, 07Fh, 075h
-    db 0BCh, 07Fh, 079h
-    db 0B8h, 07Fh, 07Bh, 082h
-    db 0B4h, 07Fh, 07Eh, 083h
-    db 0B1h, 07Fh, 07Eh, 086h
-    db 0B0h, 07Fh, 07Fh, 086h
-    db 0B1h, 07Fh, 07Eh, 086h
-    db 0B4h, 07Fh, 07Ah, 087h
-    db 0B4h, 07Fh, 077h, 08Ah
-    db 0B4h, 07Fh, 073h, 08Eh
-    db 0B4h, 07Fh, 073h, 08Eh
-    db 0B1h, 07Fh, 076h, 08Eh
-    db 0A9h, 07Fh, 07Eh, 08Eh
-    db 0A8h, 07Fh, 07Fh, 08Eh
-    db 0A8h, 07Fh, 07Fh, 08Eh
-    db 0A8h, 07Fh, 07Fh, 003h, 08Bh
-    db 0A8h, 07Fh, 07Fh, 004h, 08Ah
-    db 0A8h, 07Fh, 07Fh, 004h, 08Ah
-    db 0A8h, 07Fh, 07Fh, 007h, 087h
-    db 0A8h, 07Fh, 07Fh, 008h, 086h
-    db 0A8h, 07Fh, 07Fh, 00Bh, 083h
-    db 0A5h, 07Fh, 07Fh, 00Fh, 082h
-    db 0A4h, 07Fh, 07Fh, 010h, 082h
-    db 0A4h, 07Fh, 07Fh, 010h, 082h
-    db 0A5h, 07Fh, 07Fh, 00Fh, 082h
-    db 0ADh, 07Fh, 07Fh, 007h, 082h
-    db 0B0h, 07Fh, 07Fh, 004h, 082h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0ADh, 07Fh, 07Fh, 009h
-    db 0A5h, 07Fh, 07Fh, 011h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 099h, 07Fh, 07Fh, 01Dh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 094h, 07Fh, 07Fh, 022h
-    db 090h, 07Fh, 07Fh, 026h
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 085h, 07Fh, 07Fh, 031h
-    db 09Dh, 07Fh, 07Fh, 019h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 014h, 082h
-    db 0A0h, 07Fh, 07Fh, 014h, 082h
-    db 0A0h, 07Fh, 07Fh, 014h, 082h
-    db 09Ch, 07Fh, 07Fh, 018h, 082h
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 095h, 07Fh, 07Fh, 021h
-    db 094h, 07Fh, 07Fh, 022h
-    db 094h, 07Fh, 07Fh, 022h
-    db 091h, 07Fh, 07Fh, 025h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 026h
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 089h, 07Fh, 07Fh, 02Dh
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 090h, 07Fh, 07Fh, 026h
-    db 094h, 07Fh, 07Fh, 022h
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 099h, 07Fh, 07Fh, 01Dh
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A1h, 07Fh, 07Fh, 015h
-    db 099h, 07Fh, 07Fh, 01Dh
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 094h, 07Fh, 07Fh, 022h
-    db 091h, 07Fh, 07Fh, 025h
-    db 0A9h, 07Fh, 07Fh, 00Dh
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0A9h, 07Fh, 07Fh, 00Dh
-    db 0A1h, 07Fh, 07Fh, 015h
-    db 099h, 07Fh, 07Fh, 01Dh
-    db 095h, 07Fh, 07Fh, 021h
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 095h, 07Fh, 07Fh, 021h
-    db 094h, 07Fh, 07Fh, 022h
-    db 094h, 07Fh, 07Fh, 022h
-    db 094h, 07Fh, 07Fh, 022h
-    db 090h, 07Fh, 07Fh, 026h
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 090h, 07Fh, 07Fh, 024h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 091h, 07Fh, 07Fh, 023h, 082h
-    db 089h, 07Fh, 07Fh, 02Bh, 082h
-    db 08Ch, 07Fh, 07Fh, 028h, 082h
-    db 090h, 07Fh, 07Fh, 024h, 082h
-    db 094h, 07Fh, 07Fh, 01Fh, 083h
+    db 0DCh, 07Fh, 050h, 089h
+    db 0DDh, 07Fh, 04Fh, 089h
+    db 0E0h, 07Fh, 04Ch, 089h
+    db 0E0h, 07Fh, 04Ch, 089h
+    db 0E1h, 07Fh, 04Bh, 089h
+    db 0E4h, 07Fh, 048h, 089h
+    db 0E5h, 07Fh, 047h, 089h
+    db 0E8h, 07Fh, 043h, 08Ah
+    db 0ECh, 07Fh, 03Eh, 08Bh
+    db 0EDh, 07Fh, 03Dh, 08Bh
+    db 0F0h, 07Fh, 039h, 08Ch
+    db 0F0h, 07Fh, 039h, 08Ch
+    db 0F1h, 07Fh, 038h, 08Ch
+    db 0F4h, 07Fh, 034h, 08Dh
+    db 0F4h, 07Fh, 034h, 08Dh
+    db 0F4h, 07Fh, 034h, 08Dh
+    db 0F5h, 07Fh, 033h, 08Dh
+    db 0F8h, 07Fh, 030h, 08Dh
+    db 0F8h, 07Fh, 030h, 08Dh
+    db 0F8h, 07Fh, 030h, 08Dh
+    db 0F9h, 07Fh, 02Fh, 08Dh
+    db 0FCh, 07Fh, 02Bh, 08Eh
+    db 0FCh, 07Fh, 02Bh, 08Eh
+    db 0FCh, 07Fh, 02Bh, 08Eh
+    db 0FCh, 07Fh, 02Ah, 08Fh
+    db 0FCh, 07Fh, 02Ah, 08Fh
+    db 0FCh, 07Fh, 02Ah, 08Fh
+    db 0FCh, 07Fh, 02Ah, 08Fh
+    db 0F9h, 07Fh, 02Dh, 08Fh
+    db 0EDh, 07Fh, 039h, 08Fh
+    db 0ECh, 07Fh, 039h, 090h
+    db 0E9h, 07Fh, 03Bh, 091h
+    db 0E8h, 07Fh, 03Bh, 092h
+    db 0E8h, 07Fh, 03Ah, 093h
+    db 0E8h, 07Fh, 03Ah, 093h
+    db 0E8h, 07Fh, 03Ah, 093h
+    db 0E8h, 07Fh, 03Ah, 093h
+    db 0E8h, 07Fh, 03Ah, 093h
+    db 0E9h, 07Fh, 039h, 093h
+    db 0ECh, 07Fh, 036h, 093h
+    db 0EDh, 07Fh, 035h, 093h
+    db 0F0h, 07Fh, 032h, 093h
+    db 0F1h, 07Fh, 031h, 093h
+    db 0F4h, 07Fh, 02Fh, 092h
+    db 0F8h, 07Fh, 02Bh, 092h
+    db 0F9h, 07Fh, 02Ah, 092h
+    db 0F9h, 07Fh, 02Bh, 091h
+    db 0FAh, 07Fh, 02Ah, 091h
+    db 0FBh, 07Fh, 029h, 091h
+    db 0FCh, 07Fh, 028h, 091h
+    db 0F9h, 07Fh, 02Bh, 091h
+    db 0F1h, 07Fh, 033h, 091h
+    db 0EDh, 07Fh, 037h, 091h
+    db 0ECh, 07Fh, 038h, 091h
+    db 0E9h, 07Fh, 03Bh, 091h
+    db 0E8h, 07Fh, 03Ch, 091h
+    db 0E5h, 07Fh, 03Fh, 091h
+    db 0E4h, 07Fh, 040h, 091h
+    db 0E4h, 07Fh, 03Fh, 092h
+    db 0E4h, 07Fh, 03Eh, 093h
+    db 0E4h, 07Fh, 03Eh, 093h
+    db 0E4h, 07Fh, 03Eh, 093h
+    db 0E4h, 07Fh, 03Eh, 093h
+    db 0E4h, 07Fh, 03Eh, 093h
+    db 0E4h, 07Fh, 03Eh, 093h
+    db 0E4h, 07Fh, 03Eh, 093h
+    db 0E1h, 07Fh, 043h, 091h
+    db 0D5h, 07Fh, 050h, 090h
+    db 0D1h, 07Fh, 054h, 090h
+    db 0C5h, 07Fh, 060h, 090h
+    db 0C0h, 07Fh, 065h, 090h
+    db 0BCh, 07Fh, 069h, 090h
+    db 0B8h, 07Fh, 06Dh, 090h
+    db 0B4h, 07Fh, 071h, 090h
+    db 0B1h, 07Fh, 074h, 090h
+    db 0B0h, 07Fh, 075h, 090h
+    db 0B1h, 07Fh, 074h, 090h
+    db 0B4h, 07Fh, 071h, 090h
+    db 0B4h, 07Fh, 072h, 08Fh
+    db 0B4h, 07Fh, 071h, 090h
+    db 0B4h, 07Fh, 06Fh, 092h
+    db 0B1h, 07Fh, 071h, 093h
+    db 0A9h, 07Fh, 078h, 094h
+    db 0A8h, 07Fh, 078h, 095h
+    db 0A8h, 07Fh, 077h, 096h
+    db 0A8h, 07Fh, 075h, 098h
+    db 0A8h, 07Fh, 079h, 094h
+    db 0A8h, 07Fh, 078h, 095h
+    db 0A8h, 07Fh, 077h, 096h
+    db 0A8h, 07Fh, 076h, 097h
+    db 0A8h, 07Fh, 075h, 098h
+    db 0A5h, 07Fh, 076h, 09Ah
+    db 0A4h, 07Fh, 07Fh, 003h, 08Fh
+    db 0A4h, 07Fh, 07Fh, 003h, 08Fh
+    db 0A5h, 07Fh, 07Fh, 002h, 08Fh
+    db 0ADh, 07Fh, 07Ah, 08Eh
+    db 0B0h, 07Fh, 077h, 08Eh
+    db 0B0h, 07Fh, 077h, 08Eh
+    db 0B0h, 07Fh, 077h, 08Eh
+    db 0B0h, 07Fh, 078h, 08Dh
+    db 0ADh, 07Fh, 07Ah, 08Eh
+    db 0A5h, 07Fh, 07Fh, 002h, 08Fh
+    db 0A0h, 07Fh, 07Fh, 006h, 090h
+    db 09Ch, 07Fh, 07Fh, 009h, 091h
+    db 099h, 07Fh, 07Fh, 00Bh, 092h
+    db 098h, 07Fh, 07Fh, 00Bh, 093h
+    db 098h, 07Fh, 07Fh, 009h, 095h
+    db 098h, 07Fh, 07Fh, 008h, 096h
+    db 094h, 07Fh, 07Fh, 00Bh, 097h
+    db 090h, 07Fh, 07Fh, 00Eh, 098h
+    db 08Fh, 07Fh, 07Fh, 00Eh, 099h
+    db 08Fh, 07Fh, 07Fh, 00Ch, 09Bh
+    db 09Dh, 07Fh, 07Fh, 00Ah, 08Fh
+    db 0A0h, 07Fh, 07Fh, 007h, 08Fh
+    db 0A0h, 07Fh, 07Fh, 007h, 08Fh
+    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
+    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
+    db 09Ch, 07Fh, 07Fh, 00Ch, 08Eh
+    db 098h, 07Fh, 07Fh, 010h, 08Eh
+    db 095h, 07Fh, 07Fh, 014h, 08Dh
+    db 094h, 07Fh, 07Fh, 014h, 08Eh
+    db 094h, 07Fh, 07Fh, 013h, 08Fh
+    db 091h, 07Fh, 07Fh, 012h, 082h, 001h, 090h
+    db 090h, 07Fh, 07Fh, 013h, 093h
+    db 090h, 07Fh, 07Fh, 013h, 093h
+    db 090h, 07Fh, 07Fh, 013h, 093h
+    db 090h, 07Fh, 07Fh, 011h, 095h
+    db 090h, 07Fh, 07Fh, 010h, 096h
+    db 090h, 07Fh, 07Fh, 00Fh, 097h
+    db 090h, 07Fh, 07Fh, 00Eh, 098h
+    db 090h, 07Fh, 07Fh, 00Dh, 099h
+    db 090h, 07Fh, 07Fh, 00Bh, 09Bh
+    db 090h, 07Fh, 07Fh, 015h, 091h
+    db 090h, 07Fh, 07Fh, 016h, 090h
+    db 090h, 07Fh, 07Fh, 016h, 090h
+    db 090h, 07Fh, 07Fh, 016h, 090h
+    db 090h, 07Fh, 07Fh, 016h, 090h
+    db 08Fh, 07Fh, 07Fh, 018h, 08Fh
+    db 08Fh, 07Fh, 07Fh, 017h, 090h
+    db 08Fh, 07Fh, 07Fh, 016h, 091h
+    db 08Eh, 07Fh, 07Fh, 016h, 092h
+    db 08Eh, 07Fh, 07Fh, 015h, 093h
+    db 08Eh, 07Fh, 07Fh, 014h, 094h
+    db 08Eh, 07Fh, 07Fh, 013h, 095h
+    db 08Eh, 07Fh, 07Fh, 011h, 097h
+    db 090h, 07Fh, 07Fh, 00Eh, 098h
+    db 094h, 07Fh, 07Fh, 009h, 099h
+    db 098h, 07Fh, 07Fh, 004h, 09Ah
+    db 099h, 07Fh, 07Fh, 09Dh
+    db 09Ch, 07Fh, 07Ch, 09Dh
+    db 0A0h, 07Fh, 078h, 09Dh
+    db 0A4h, 07Fh, 074h, 09Dh
+    db 0A4h, 07Fh, 074h, 09Dh
+    db 0A4h, 07Fh, 076h, 09Bh
+    db 0A4h, 07Fh, 076h, 09Bh
+    db 0A1h, 07Fh, 079h, 09Bh
+    db 099h, 07Fh, 07Fh, 003h, 09Ah
+    db 098h, 07Fh, 07Fh, 005h, 099h
+    db 098h, 07Fh, 07Fh, 006h, 098h
+    db 098h, 07Fh, 07Fh, 006h, 098h
+    db 098h, 07Fh, 07Fh, 006h, 098h
+    db 098h, 07Fh, 07Fh, 006h, 098h
+    db 098h, 07Fh, 07Fh, 007h, 097h
+    db 098h, 07Fh, 07Fh, 007h, 097h
+    db 098h, 07Fh, 07Fh, 007h, 097h
+    db 098h, 07Fh, 07Fh, 006h, 098h
+    db 098h, 07Fh, 07Fh, 005h, 099h
+    db 098h, 07Fh, 07Fh, 005h, 099h
+    db 098h, 07Fh, 07Fh, 005h, 099h
+    db 098h, 07Fh, 07Fh, 005h, 099h
+    db 096h, 07Fh, 07Fh, 007h, 099h
+    db 096h, 07Fh, 07Fh, 007h, 099h
+    db 0A9h, 07Fh, 072h, 09Ah
+    db 0ACh, 07Fh, 06Fh, 09Ah
+    db 0ACh, 07Fh, 06Fh, 09Ah
+    db 0ACh, 07Fh, 06Dh, 09Ch
+    db 0ACh, 07Fh, 06Ch, 09Dh
+    db 0A9h, 07Fh, 06Fh, 09Dh
+    db 0A1h, 07Fh, 077h, 09Dh
+    db 099h, 07Fh, 07Fh, 09Dh
+    db 095h, 07Fh, 07Fh, 004h, 09Dh
+    db 098h, 07Fh, 07Fh, 001h, 09Dh
+    db 098h, 07Fh, 07Fh, 001h, 09Dh
+    db 098h, 07Fh, 07Fh, 001h, 09Dh
+    db 098h, 07Fh, 07Fh, 002h, 09Ch
+    db 095h, 07Fh, 07Fh, 007h, 09Ah
+    db 094h, 07Fh, 07Fh, 009h, 099h
+    db 094h, 07Fh, 07Fh, 009h, 099h
+    db 094h, 07Fh, 07Fh, 007h, 09Bh
+    db 091h, 07Fh, 07Fh, 013h, 092h
+    db 091h, 07Fh, 07Fh, 014h, 091h
+    db 091h, 07Fh, 07Fh, 015h, 090h
+    db 090h, 07Fh, 07Fh, 016h, 090h
+    db 094h, 07Fh, 07Fh, 012h, 090h
+    db 094h, 07Fh, 07Fh, 013h, 08Fh
+    db 094h, 07Fh, 07Fh, 014h, 08Eh
+    db 094h, 07Fh, 07Fh, 016h, 08Ch
+    db 094h, 07Fh, 07Fh, 017h, 08Bh
+    db 094h, 07Fh, 07Fh, 018h, 08Ah
+    db 091h, 07Fh, 07Fh, 01Ch, 089h
+    db 08Fh, 07Fh, 07Fh, 01Eh, 089h
+    db 08Fh, 07Fh, 07Fh, 01Fh, 088h
+    db 090h, 07Fh, 07Fh, 01Fh, 087h
+    db 094h, 07Fh, 07Fh, 01Ch, 086h
     db 094h, 07Fh, 07Fh, 01Ch, 086h
     db 094h, 07Fh, 07Fh, 018h, 08Ah
     db 094h, 07Fh, 07Fh, 014h, 08Eh
     db 091h, 07Fh, 07Fh, 016h, 08Fh
     db 090h, 07Fh, 07Fh, 014h, 092h
+    db 08Eh, 07Fh, 07Fh, 016h, 092h
+    db 08Eh, 07Fh, 07Fh, 016h, 092h
+    db 08Eh, 07Fh, 07Fh, 016h, 092h
+    db 08Eh, 07Fh, 07Fh, 016h, 092h
     db 08Dh, 07Fh, 07Fh, 017h, 092h
-    db 085h, 07Fh, 07Fh, 01Fh, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 02Bh, 08Bh
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 084h, 07Fh, 07Fh, 028h, 08Ah
-    db 088h, 07Fh, 07Fh, 028h, 086h
-    db 08Ch, 07Fh, 07Fh, 027h, 083h
-    db 08Dh, 07Fh, 07Fh, 027h, 082h
-    db 090h, 07Fh, 07Fh, 024h, 082h
-    db 091h, 07Fh, 07Fh, 023h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 091h, 07Fh, 07Fh, 023h, 082h
-    db 089h, 07Fh, 07Fh, 02Bh, 082h
-    db 084h, 07Fh, 07Fh, 030h, 082h
-    db 081h, 07Fh, 07Fh, 033h, 082h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 036h
-    db 081h, 07Fh, 07Fh, 035h
-    db 084h, 07Fh, 07Fh, 030h, 082h
-    db 085h, 07Fh, 07Fh, 02Eh, 083h
-    db 088h, 07Fh, 07Fh, 028h, 086h
-    db 089h, 07Fh, 07Fh, 023h, 08Ah
+    db 08Dh, 07Fh, 07Fh, 01Bh, 08Eh
+    db 08Dh, 07Fh, 07Fh, 01Eh, 08Bh
+    db 08Dh, 07Fh, 07Fh, 01Fh, 08Ah
+    db 08Dh, 07Fh, 07Fh, 01Fh, 08Ah
+    db 08Dh, 07Fh, 07Fh, 022h, 087h
+    db 08Dh, 07Fh, 07Fh, 021h, 088h
+    db 08Dh, 07Fh, 07Fh, 021h, 088h
+    db 090h, 07Fh, 07Fh, 01Eh, 088h
+    db 091h, 07Fh, 07Fh, 01Dh, 088h
+    db 094h, 07Fh, 07Fh, 01Ah, 088h
+    db 094h, 07Fh, 07Fh, 01Ah, 088h
+    db 094h, 07Fh, 07Fh, 01Ah, 088h
+    db 094h, 07Fh, 07Fh, 01Ah, 088h
+    db 091h, 07Fh, 07Fh, 01Dh, 088h
+    db 089h, 07Fh, 07Fh, 025h, 088h
+    db 086h, 07Fh, 07Fh, 024h, 08Ch
+    db 086h, 07Fh, 07Fh, 024h, 08Ch
+    db 086h, 07Fh, 07Fh, 024h, 08Ch
+    db 086h, 07Fh, 07Fh, 024h, 08Ch
+    db 086h, 07Fh, 07Fh, 024h, 08Ch
+    db 086h, 07Fh, 07Fh, 024h, 08Ch
+    db 086h, 07Fh, 07Fh, 024h, 08Ch
+    db 086h, 07Fh, 07Fh, 024h, 08Ch
+    db 088h, 07Fh, 07Fh, 022h, 08Ch
+    db 089h, 07Fh, 07Fh, 021h, 08Ch
     db 08Ch, 07Fh, 07Fh, 01Ch, 08Eh
     db 08Ch, 07Fh, 07Fh, 01Bh, 08Fh
     db 08Ch, 07Fh, 07Fh, 018h, 092h
@@ -386,71 +386,71 @@ terrain_data:
     db 08Ch, 07Fh, 07Fh, 010h, 09Ah
     db 08Ch, 07Fh, 07Fh, 010h, 09Ah
     db 089h, 07Fh, 07Fh, 013h, 09Ah
-    db 081h, 07Fh, 07Fh, 01Bh, 09Ah
-    db 084h, 07Fh, 07Fh, 018h, 09Ah
-    db 084h, 07Fh, 07Fh, 01Ch, 096h
-    db 084h, 07Fh, 07Fh, 01Fh, 093h
-    db 081h, 07Fh, 07Fh, 02Eh, 087h
-    db 0A9h, 07Fh, 07Fh, 00Dh
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0A9h, 07Fh, 07Fh, 00Dh
-    db 0A1h, 07Fh, 07Fh, 015h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 095h, 07Fh, 07Fh, 021h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 090h, 07Fh, 07Fh, 024h, 082h
-    db 08Dh, 07Fh, 07Fh, 027h, 082h
-    db 08Ch, 07Fh, 07Fh, 028h, 082h
-    db 08Ch, 07Fh, 07Fh, 027h, 083h
-    db 089h, 07Fh, 07Fh, 027h, 086h
-    db 088h, 07Fh, 07Fh, 024h, 08Ah
-    db 088h, 07Fh, 07Fh, 020h, 08Eh
-    db 088h, 07Fh, 07Fh, 01Ch, 092h
-    db 088h, 07Fh, 07Fh, 01Ch, 092h
-    db 088h, 07Fh, 07Fh, 01Bh, 093h
-    db 088h, 07Fh, 07Fh, 018h, 096h
-    db 088h, 07Fh, 07Fh, 018h, 096h
+    db 088h, 07Fh, 07Fh, 014h, 09Ah
+    db 088h, 07Fh, 07Fh, 014h, 09Ah
     db 089h, 07Fh, 07Fh, 017h, 096h
+    db 089h, 07Fh, 07Fh, 01Ah, 093h
+    db 089h, 07Fh, 07Fh, 01Bh, 092h
+    db 0A9h, 07Fh, 07Ah, 090h, 002h
+    db 0ACh, 07Fh, 077h, 090h, 002h
+    db 0ACh, 07Fh, 078h, 08Fh, 002h
+    db 0ACh, 07Fh, 078h, 08Fh, 002h
+    db 0A9h, 07Fh, 07Bh, 091h
+    db 0A1h, 07Fh, 07Fh, 004h, 091h
+    db 0A0h, 07Fh, 07Fh, 005h, 091h
+    db 09Ch, 07Fh, 07Fh, 00Ah, 090h
+    db 098h, 07Fh, 07Fh, 00Eh, 090h
+    db 095h, 07Fh, 07Fh, 011h, 090h
+    db 094h, 07Fh, 07Fh, 012h, 090h
+    db 090h, 07Fh, 07Fh, 016h, 090h
+    db 08Dh, 07Fh, 07Fh, 019h, 090h
+    db 08Ch, 07Fh, 07Fh, 01Ah, 090h
+    db 08Ch, 07Fh, 07Fh, 01Ah, 090h
+    db 08Bh, 07Fh, 07Fh, 01Bh, 090h
+    db 08Bh, 07Fh, 07Fh, 01Bh, 090h
+    db 08Bh, 07Fh, 07Fh, 01Bh, 090h
+    db 08Bh, 07Fh, 07Fh, 019h, 092h
+    db 08Bh, 07Fh, 07Fh, 019h, 092h
+    db 08Bh, 07Fh, 07Fh, 018h, 093h
+    db 08Bh, 07Fh, 07Fh, 015h, 096h
+    db 08Bh, 07Fh, 07Fh, 015h, 096h
+    db 08Bh, 07Fh, 07Fh, 015h, 096h
     db 08Ch, 07Fh, 07Fh, 014h, 096h
     db 08Ch, 07Fh, 07Fh, 018h, 092h
     db 08Dh, 07Fh, 07Fh, 01Ah, 08Fh
-    db 090h, 07Fh, 07Fh, 026h
-    db 090h, 07Fh, 07Fh, 023h, 083h
-    db 090h, 07Fh, 07Fh, 020h, 086h
-    db 091h, 07Fh, 07Fh, 01Fh, 086h
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 094h, 07Fh, 07Fh, 01Fh, 083h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 091h, 07Fh, 07Fh, 023h, 082h
-    db 085h, 07Fh, 07Fh, 02Fh, 082h
-    db 07Fh, 07Fh, 033h, 083h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 027h, 08Fh
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 085h, 07Fh, 07Fh, 01Fh, 092h
+    db 090h, 07Fh, 07Fh, 018h, 08Eh
+    db 090h, 07Fh, 07Fh, 018h, 08Eh
+    db 090h, 07Fh, 07Fh, 018h, 08Eh
+    db 091h, 07Fh, 07Fh, 017h, 08Eh
+    db 094h, 07Fh, 07Fh, 014h, 08Eh
+    db 094h, 07Fh, 07Fh, 014h, 08Eh
+    db 094h, 07Fh, 07Fh, 014h, 08Eh
+    db 094h, 07Fh, 07Fh, 015h, 08Dh
+    db 094h, 07Fh, 07Fh, 015h, 08Dh
+    db 094h, 07Fh, 07Fh, 015h, 08Dh
+    db 094h, 07Fh, 07Fh, 016h, 08Ch
+    db 094h, 07Fh, 07Fh, 016h, 08Ch
+    db 094h, 07Fh, 07Fh, 016h, 08Ch
+    db 094h, 07Fh, 07Fh, 017h, 08Bh
+    db 094h, 07Fh, 07Fh, 017h, 08Bh
+    db 091h, 07Fh, 07Fh, 01Ah, 08Bh
+    db 089h, 07Fh, 07Fh, 023h, 08Ah
+    db 089h, 07Fh, 07Fh, 023h, 08Ah
+    db 089h, 07Fh, 07Fh, 023h, 08Ah
+    db 089h, 07Fh, 07Fh, 023h, 08Ah
+    db 089h, 07Fh, 07Fh, 01Fh, 08Eh
+    db 089h, 07Fh, 07Fh, 01Eh, 08Fh
+    db 089h, 07Fh, 07Fh, 01Bh, 092h
+    db 089h, 07Fh, 07Fh, 01Bh, 092h
+    db 088h, 07Fh, 07Fh, 01Ch, 092h
+    db 088h, 07Fh, 07Fh, 01Ch, 092h
+    db 088h, 07Fh, 07Fh, 01Ch, 092h
+    db 088h, 07Fh, 07Fh, 01Ch, 092h
+    db 088h, 07Fh, 07Fh, 01Ch, 092h
+    db 088h, 07Fh, 07Fh, 01Ch, 092h
+    db 087h, 07Fh, 07Fh, 01Dh, 092h
+    db 087h, 07Fh, 07Fh, 01Dh, 092h
+    db 086h, 07Fh, 07Fh, 01Eh, 092h
     db 08Dh, 07Fh, 07Fh, 017h, 092h
     db 095h, 07Fh, 07Fh, 00Fh, 092h
     db 098h, 07Fh, 07Fh, 00Ch, 092h
@@ -470,38 +470,38 @@ terrain_data:
     db 0B5h, 07Fh, 072h, 08Eh
     db 0ADh, 07Fh, 07Dh, 08Bh
     db 0A8h, 07Fh, 07Fh, 004h, 08Ah
-    db 0A4h, 07Fh, 07Fh, 00Bh, 087h
-    db 0A1h, 07Fh, 07Fh, 00Fh, 086h
-    db 099h, 07Fh, 07Fh, 01Bh, 082h
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 089h, 07Fh, 07Fh, 02Dh
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 085h, 07Fh, 07Fh, 031h
-    db 084h, 07Fh, 07Fh, 032h
-    db 084h, 07Fh, 07Fh, 032h
-    db 085h, 07Fh, 07Fh, 031h
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 089h, 07Fh, 07Fh, 02Dh
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 090h, 07Fh, 07Fh, 026h
-    db 094h, 07Fh, 07Fh, 022h
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A1h, 07Fh, 07Fh, 015h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 010h, 082h
-    db 0A4h, 07Fh, 07Fh, 00Ch, 086h
-    db 0A4h, 07Fh, 07Fh, 00Bh, 087h
     db 0A4h, 07Fh, 07Fh, 008h, 08Ah
+    db 0A1h, 07Fh, 07Fh, 00Bh, 08Ah
+    db 099h, 07Fh, 07Fh, 013h, 08Ah
+    db 08Dh, 07Fh, 07Fh, 01Eh, 08Bh
+    db 089h, 07Fh, 07Fh, 022h, 08Bh
+    db 088h, 07Fh, 07Fh, 023h, 08Bh
+    db 085h, 07Fh, 07Fh, 026h, 08Bh
+    db 084h, 07Fh, 07Fh, 027h, 08Bh
+    db 084h, 07Fh, 07Fh, 027h, 08Bh
+    db 085h, 07Fh, 07Fh, 026h, 08Bh
+    db 088h, 07Fh, 07Fh, 023h, 08Bh
+    db 089h, 07Fh, 07Fh, 022h, 08Bh
+    db 08Ch, 07Fh, 07Fh, 01Fh, 08Bh
+    db 08Dh, 07Fh, 07Fh, 01Eh, 08Bh
+    db 090h, 07Fh, 07Fh, 01Bh, 08Bh
+    db 094h, 07Fh, 07Fh, 017h, 08Bh
+    db 098h, 07Fh, 07Fh, 013h, 08Bh
+    db 09Ch, 07Fh, 07Fh, 00Eh, 08Ch
+    db 0A0h, 07Fh, 07Fh, 00Ah, 08Ch
+    db 0A1h, 07Fh, 07Fh, 009h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
+    db 0A4h, 07Fh, 07Fh, 006h, 08Ch
     db 0A4h, 07Fh, 07Fh, 004h, 08Eh
     db 0A4h, 07Fh, 07Fh, 003h, 08Fh
     db 0A4h, 07Fh, 07Fh, 092h
@@ -563,18 +563,18 @@ terrain_data:
     db 090h, 07Fh, 055h, 0D0h
     db 090h, 07Fh, 055h, 0D0h
     db 090h, 07Fh, 05Eh, 0C7h
-    db 090h, 07Fh, 076h, 0AFh
-    db 090h, 07Fh, 077h, 0AEh
-    db 090h, 07Fh, 077h, 0AEh
-    db 090h, 07Fh, 077h, 0AEh
-    db 090h, 07Fh, 077h, 0AEh
-    db 08Dh, 07Fh, 07Ah, 0AEh
-    db 085h, 07Fh, 07Fh, 003h, 0AEh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 007h, 0AFh
-    db 081h, 07Fh, 07Fh, 003h, 0B2h
-    db 08Dh, 07Fh, 075h, 0B3h
+    db 090h, 07Fh, 067h, 0BEh
+    db 090h, 07Fh, 068h, 0BDh
+    db 090h, 07Fh, 068h, 0BDh
+    db 090h, 07Fh, 069h, 0BCh
+    db 090h, 07Fh, 06Ah, 0BBh
+    db 08Dh, 07Fh, 06Dh, 0BBh
+    db 08Ah, 07Fh, 071h, 0BAh
+    db 08Ah, 07Fh, 071h, 0BAh
+    db 08Bh, 07Fh, 072h, 0B8h
+    db 08Ch, 07Fh, 071h, 0B8h
+    db 08Ch, 07Fh, 072h, 0B7h
+    db 08Dh, 07Fh, 071h, 0B7h
     db 091h, 07Fh, 06Eh, 0B6h
     db 099h, 07Fh, 066h, 0B6h
     db 09Ch, 07Fh, 062h, 0B7h
@@ -588,189 +588,189 @@ terrain_data:
     db 0BCh, 07Fh, 047h, 0B2h
     db 0BCh, 07Fh, 048h, 0B1h
     db 0BDh, 07Fh, 048h, 0B0h
-    db 0C0h, 07Fh, 066h, 08Fh
-    db 0C0h, 07Fh, 067h, 08Eh
-    db 0C0h, 07Fh, 067h, 08Eh
-    db 0BDh, 07Fh, 06Ah, 08Eh
-    db 0BCh, 07Fh, 06Bh, 08Eh
-    db 0BCh, 07Fh, 06Bh, 08Eh
-    db 0BCh, 07Fh, 06Bh, 08Eh
-    db 0BCh, 07Fh, 06Bh, 08Eh
-    db 0B8h, 07Fh, 06Fh, 08Eh
-    db 0B5h, 07Fh, 072h, 08Eh
-    db 0B4h, 07Fh, 073h, 08Eh
-    db 0B0h, 07Fh, 077h, 08Eh
-    db 0ADh, 07Fh, 07Ah, 08Eh
-    db 0ACh, 07Fh, 07Bh, 08Eh
-    db 0A8h, 07Fh, 07Fh, 003h, 08Bh
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 099h, 07Fh, 07Fh, 01Dh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 095h, 07Fh, 07Fh, 021h
-    db 089h, 07Fh, 07Fh, 02Dh
-    db 089h, 07Fh, 02Ah, 094h, 06Eh
-    db 08Ch, 07Fh, 024h, 09Fh, 066h
-    db 08Ch, 07Fh, 024h, 0A2h, 063h
-    db 08Ch, 07Fh, 023h, 0A4h, 062h
-    db 08Ch, 07Fh, 017h, 0B3h, 05Fh
-    db 08Ch, 07Fh, 014h, 0B6h, 05Fh
-    db 08Dh, 07Fh, 013h, 0B6h, 05Fh
-    db 090h, 07Fh, 010h, 0B7h, 05Eh
-    db 090h, 07Fh, 010h, 0BAh, 05Bh
-    db 090h, 07Fh, 010h, 0BAh, 05Bh
-    db 091h, 07Fh, 00Fh, 0BAh, 05Bh
-    db 094h, 07Fh, 00Ch, 0BBh, 05Ah
-    db 094h, 07Fh, 00Ch, 0BEh, 057h
-    db 094h, 07Fh, 00Ch, 0BEh, 057h
-    db 095h, 07Fh, 00Bh, 0BEh, 057h
-    db 098h, 07Fh, 008h, 0BEh, 057h
-    db 098h, 07Fh, 008h, 0BEh, 057h
-    db 098h, 07Fh, 008h, 0BEh, 057h
-    db 098h, 07Fh, 008h, 0BEh, 057h
-    db 099h, 07Fh, 007h, 0BFh, 056h
-    db 09Ch, 07Fh, 004h, 0C2h, 053h
-    db 09Ch, 07Fh, 004h, 0C3h, 052h
-    db 09Ch, 07Fh, 004h, 0C6h, 04Fh
-    db 09Ch, 07Fh, 004h, 0C7h, 04Eh
-    db 09Ch, 07Fh, 004h, 0CAh, 04Bh
-    db 09Ch, 07Fh, 004h, 0CAh, 04Bh
-    db 09Ch, 07Fh, 007h, 0C7h, 04Bh
-    db 099h, 07Fh, 00Bh, 0C7h, 04Ah
-    db 09Ch, 07Fh, 007h, 0CBh, 047h
-    db 09Ch, 07Fh, 004h, 0CEh, 047h
-    db 09Dh, 07Fh, 003h, 0CEh, 047h
-    db 0A0h, 07Fh, 0CFh, 046h
-    db 0A4h, 07Bh, 0D2h, 043h
-    db 0A8h, 077h, 0D3h, 042h
-    db 0A8h, 076h, 0D7h, 03Fh
-    db 0A8h, 073h, 0DBh, 03Eh
-    db 0A8h, 072h, 0DFh, 03Bh
-    db 0A5h, 072h, 0E2h, 03Bh
-    db 09Dh, 07Ah, 0E2h, 03Bh
-    db 095h, 07Fh, 003h, 0E2h, 03Bh
-    db 094h, 07Fh, 004h, 0E2h, 039h, 082h
-    db 094h, 07Fh, 004h, 0E2h, 039h, 082h
-    db 094h, 07Fh, 004h, 0E2h, 039h, 082h
-    db 094h, 07Fh, 004h, 0E2h, 039h, 082h
-    db 094h, 07Fh, 004h, 0E2h, 039h, 082h
-    db 094h, 07Fh, 004h, 0E2h, 039h, 082h
-    db 095h, 07Fh, 003h, 0E2h, 03Bh
-    db 098h, 07Fh, 0E2h, 03Bh
-    db 09Ch, 07Bh, 0E2h, 03Bh
-    db 0A0h, 07Ah, 0DFh, 03Bh
-    db 0A1h, 07Ah, 0DBh, 03Eh
-    db 0A4h, 077h, 0DAh, 03Fh
-    db 0A8h, 076h, 0D3h, 043h
-    db 0A8h, 077h, 0CFh, 046h
-    db 0A8h, 077h, 0CEh, 047h
-    db 0A8h, 077h, 0CEh, 047h
-    db 0A5h, 07Dh, 0CBh, 047h
-    db 099h, 07Fh, 00Bh, 0CAh, 047h
-    db 095h, 07Fh, 00Fh, 0CAh, 047h
-    db 095h, 07Fh, 00Fh, 0CBh, 046h
-    db 098h, 07Fh, 00Ch, 0CEh, 043h
-    db 09Ch, 07Fh, 008h, 0CEh, 043h
-    db 09Ch, 07Fh, 008h, 0CEh, 043h
-    db 09Ch, 07Fh, 008h, 0CEh, 043h
-    db 09Ch, 07Fh, 00Bh, 0CBh, 043h
-    db 099h, 07Fh, 00Fh, 0CAh, 041h, 082h
-    db 099h, 07Fh, 00Fh, 0CAh, 041h, 082h
-    db 09Ch, 07Fh, 00Ch, 0CAh, 041h, 082h
-    db 0A0h, 07Fh, 008h, 0CAh, 041h, 082h
-    db 0A4h, 07Fh, 004h, 0CAh, 041h, 082h
-    db 0A4h, 07Fh, 004h, 0CAh, 041h, 082h
-    db 0A4h, 07Fh, 004h, 0CAh, 041h, 082h
-    db 0A4h, 07Fh, 004h, 0CAh, 041h, 082h
-    db 0A1h, 07Fh, 007h, 0CAh, 041h, 082h
-    db 099h, 07Fh, 00Fh, 0CAh, 041h, 082h
-    db 098h, 07Fh, 010h, 0CAh, 041h, 082h
-    db 098h, 07Fh, 010h, 0CAh, 041h, 082h
-    db 098h, 07Fh, 010h, 0CAh, 041h, 082h
-    db 098h, 07Fh, 010h, 0CAh, 041h, 082h
-    db 098h, 07Fh, 010h, 0CAh, 043h
-    db 098h, 07Fh, 010h, 0CAh, 043h
-    db 098h, 07Fh, 010h, 0CAh, 043h
-    db 098h, 07Fh, 010h, 0CAh, 043h
-    db 099h, 07Fh, 00Fh, 0CAh, 043h
-    db 09Ch, 07Fh, 00Ch, 0C7h, 046h
-    db 09Ch, 07Fh, 00Ch, 0C6h, 047h
-    db 09Ch, 07Fh, 00Ch, 0C6h, 047h
-    db 09Ch, 07Fh, 00Ch, 0C3h, 04Ah
-    db 09Ch, 07Fh, 010h, 0BEh, 04Bh
-    db 09Ch, 07Fh, 013h, 0B7h, 04Fh
-    db 099h, 07Fh, 017h, 0B2h, 053h
-    db 08Dh, 07Fh, 026h, 0ABh, 057h
-    db 0ADh, 07Fh, 00Eh, 0A0h, 05Ah
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0ADh, 07Fh, 07Fh, 009h
-    db 0A1h, 07Fh, 07Fh, 015h
-    db 091h, 07Fh, 07Fh, 025h
-    db 089h, 07Fh, 07Fh, 02Dh
-    db 081h, 07Fh, 07Fh, 035h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 081h, 07Fh, 07Fh, 035h
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 0A5h, 07Fh, 07Fh, 011h
-    db 0ADh, 07Fh, 07Fh, 009h
-    db 0B5h, 07Fh, 07Fh, 001h
-    db 0B8h, 07Fh, 07Dh
-    db 0B8h, 07Fh, 07Dh
-    db 0B8h, 07Fh, 07Dh
-    db 0B8h, 07Fh, 07Dh
-    db 0B5h, 07Fh, 07Fh, 001h
-    db 0A9h, 07Fh, 07Fh, 00Dh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Ch, 082h
-    db 0A8h, 07Fh, 07Fh, 00Ch, 082h
-    db 0A8h, 07Fh, 07Fh, 00Bh, 083h
-    db 0A8h, 07Fh, 07Fh, 008h, 086h
-    db 0A8h, 07Fh, 07Fh, 008h, 086h
-    db 0A8h, 07Fh, 07Fh, 008h, 086h
-    db 0A5h, 07Fh, 07Fh, 00Bh, 086h
-    db 099h, 07Fh, 07Fh, 017h, 086h
-    db 091h, 07Fh, 07Fh, 01Fh, 086h
-    db 08Dh, 07Fh, 07Fh, 023h, 086h
-    db 085h, 07Fh, 07Fh, 02Eh, 083h
-    db 081h, 07Fh, 07Fh, 033h, 082h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 081h, 07Fh, 07Fh, 035h
-    db 085h, 07Fh, 07Fh, 031h
-    db 0A1h, 07Fh, 07Fh, 015h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A1h, 07Fh, 07Fh, 015h
-    db 091h, 07Fh, 07Fh, 025h
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 090h, 07Fh, 07Fh, 026h
-    db 091h, 07Fh, 07Fh, 023h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 099h, 07Fh, 07Fh, 01Bh, 082h
-    db 0A1h, 07Fh, 07Fh, 012h, 083h
-    db 0A4h, 07Fh, 07Fh, 00Ch, 086h
-    db 0A8h, 07Fh, 07Fh, 008h, 086h
-    db 0ADh, 07Fh, 07Fh, 003h, 086h
-    db 0B5h, 07Fh, 079h, 087h
+    db 0C0h, 07Fh, 052h, 0A3h
+    db 0C0h, 07Fh, 052h, 0A3h
+    db 0C0h, 07Fh, 052h, 0A3h
+    db 0BDh, 07Fh, 055h, 0A3h
+    db 0BCh, 07Fh, 056h, 0A3h
+    db 0BCh, 07Fh, 056h, 0A3h
+    db 0BCh, 07Fh, 058h, 0A1h
+    db 0BCh, 07Fh, 065h, 094h
+    db 0B8h, 07Fh, 069h, 094h
+    db 0B5h, 07Fh, 06Dh, 093h
+    db 0B4h, 07Fh, 06Eh, 093h
+    db 0B0h, 07Fh, 073h, 092h
+    db 0ADh, 07Fh, 077h, 091h
+    db 0ACh, 07Fh, 079h, 090h
+    db 0A8h, 07Fh, 07Fh, 08Eh
+    db 0A4h, 07Fh, 07Fh, 005h, 08Dh
+    db 0A0h, 07Fh, 07Fh, 00Ah, 08Ch
+    db 09Ch, 07Fh, 07Fh, 00Fh, 08Bh
+    db 099h, 07Fh, 07Fh, 012h, 08Bh
+    db 098h, 07Fh, 07Fh, 013h, 08Bh
+    db 095h, 07Fh, 07Fh, 016h, 08Bh
+    db 089h, 07Fh, 07Fh, 022h, 08Bh
+    db 089h, 07Fh, 02Ah, 094h, 063h, 08Bh
+    db 08Ch, 07Fh, 024h, 09Fh, 05Bh, 08Bh
+    db 08Ch, 07Fh, 024h, 0A2h, 058h, 08Bh
+    db 08Ch, 07Fh, 023h, 0A4h, 057h, 08Bh
+    db 08Ch, 07Fh, 017h, 0B3h, 054h, 08Bh
+    db 08Ch, 07Fh, 014h, 0B6h, 054h, 08Bh
+    db 08Dh, 07Fh, 013h, 0B6h, 054h, 08Bh
+    db 090h, 07Fh, 010h, 0B7h, 053h, 08Bh
+    db 090h, 07Fh, 010h, 0BAh, 050h, 08Bh
+    db 090h, 07Fh, 010h, 0BAh, 050h, 08Bh
+    db 091h, 07Fh, 00Fh, 0BAh, 050h, 08Bh
+    db 094h, 07Fh, 00Ch, 0BBh, 04Eh, 08Ch
+    db 094h, 07Fh, 00Ch, 0BEh, 04Ah, 08Ch, 001h
+    db 094h, 07Fh, 00Ch, 0BEh, 04Ah, 08Ch, 001h
+    db 095h, 07Fh, 00Bh, 0BEh, 049h, 08Dh, 001h
+    db 098h, 07Fh, 008h, 0BEh, 049h, 08Dh, 001h
+    db 098h, 07Fh, 008h, 0BEh, 049h, 08Dh, 001h
+    db 098h, 07Fh, 008h, 0BEh, 047h, 08Fh, 001h
+    db 098h, 07Fh, 008h, 0BEh, 047h, 08Fh, 001h
+    db 099h, 07Fh, 007h, 0BFh, 045h, 090h, 001h
+    db 09Ch, 07Fh, 004h, 0C2h, 041h, 091h, 001h
+    db 09Ch, 07Fh, 004h, 0C3h, 03Fh, 092h, 001h
+    db 09Ch, 07Fh, 004h, 0C6h, 03Ch, 092h, 001h
+    db 09Ch, 07Fh, 004h, 0C7h, 03Bh, 092h, 001h
+    db 09Ch, 07Fh, 004h, 0CAh, 038h, 092h, 001h
+    db 09Ch, 07Fh, 004h, 0CAh, 038h, 092h, 001h
+    db 09Ch, 07Fh, 007h, 0C7h, 038h, 092h, 001h
+    db 099h, 07Fh, 00Bh, 0C7h, 037h, 092h, 001h
+    db 09Ch, 07Fh, 007h, 0CBh, 034h, 092h, 001h
+    db 09Ch, 07Fh, 004h, 0CEh, 035h, 091h, 001h
+    db 09Dh, 07Fh, 003h, 0CEh, 035h, 091h, 001h
+    db 0A0h, 07Fh, 0CFh, 034h, 091h, 001h
+    db 0A4h, 07Bh, 0D2h, 032h, 090h, 001h
+    db 0A8h, 077h, 0D3h, 031h, 090h, 001h
+    db 0A8h, 076h, 0D7h, 02Eh, 090h, 001h
+    db 0A8h, 073h, 0DBh, 02Eh, 08Fh, 001h
+    db 0A8h, 072h, 0DFh, 02Bh, 08Fh, 001h
+    db 0A5h, 072h, 0E2h, 02Bh, 08Fh, 001h
+    db 09Dh, 07Ah, 0E2h, 02Bh, 08Fh, 001h
+    db 095h, 07Fh, 003h, 0E2h, 02Bh, 08Fh, 001h
+    db 094h, 07Fh, 004h, 0E2h, 02Ch, 08Fh
+    db 094h, 07Fh, 004h, 0E2h, 02Ch, 08Fh
+    db 094h, 07Fh, 004h, 0E2h, 02Ch, 08Fh
+    db 094h, 07Fh, 004h, 0E2h, 02Ch, 08Fh
+    db 094h, 07Fh, 004h, 0E2h, 02Ch, 08Fh
+    db 094h, 07Fh, 004h, 0E2h, 02Dh, 08Eh
+    db 095h, 07Fh, 003h, 0E2h, 02Dh, 08Ch, 002h
+    db 098h, 07Fh, 0E2h, 02Dh, 08Ch, 002h
+    db 09Ch, 07Bh, 0E2h, 02Dh, 08Ch, 002h
+    db 0A0h, 07Ah, 0DFh, 02Dh, 08Dh, 001h
+    db 0A1h, 07Ah, 0DBh, 030h, 08Dh, 001h
+    db 0A4h, 077h, 0DAh, 031h, 08Dh, 001h
+    db 0A8h, 076h, 0D3h, 035h, 08Dh, 001h
+    db 0A8h, 077h, 0CFh, 038h, 08Dh, 001h
+    db 0A8h, 077h, 0CEh, 039h, 08Dh, 001h
+    db 0A8h, 077h, 0CEh, 039h, 08Dh, 001h
+    db 0A5h, 07Dh, 0CBh, 039h, 08Dh, 001h
+    db 099h, 07Fh, 00Bh, 0CAh, 039h, 08Eh
+    db 095h, 07Fh, 00Fh, 0CAh, 039h, 08Eh
+    db 095h, 07Fh, 00Fh, 0CBh, 038h, 08Eh
+    db 098h, 07Fh, 00Ch, 0CEh, 035h, 08Eh
+    db 09Ch, 07Fh, 008h, 0CEh, 035h, 08Eh
+    db 09Ch, 07Fh, 008h, 0CEh, 035h, 08Eh
+    db 09Ch, 07Fh, 008h, 0CEh, 037h, 08Ch
+    db 09Ch, 07Fh, 00Bh, 0CBh, 037h, 08Ch
+    db 099h, 07Fh, 00Bh, 0CEh, 038h, 08Bh
+    db 099h, 07Fh, 00Bh, 0CEh, 038h, 08Bh
+    db 09Ch, 07Fh, 008h, 0CEh, 038h, 08Bh
+    db 0A0h, 07Fh, 004h, 0CEh, 038h, 08Bh
+    db 0A4h, 07Fh, 0CEh, 038h, 08Bh
+    db 0A4h, 07Fh, 0CEh, 038h, 08Bh
+    db 0A4h, 07Fh, 0CEh, 039h, 08Ah
+    db 0A4h, 07Fh, 0CEh, 039h, 08Ah
+    db 0A1h, 07Fh, 003h, 0CEh, 039h, 08Ah
+    db 099h, 07Fh, 00Bh, 0CEh, 039h, 08Ah
+    db 098h, 07Fh, 00Ch, 0CEh, 039h, 08Ah
+    db 098h, 07Fh, 00Ch, 0CEh, 039h, 08Ah
+    db 098h, 07Fh, 00Ch, 0CEh, 03Ah, 089h
+    db 098h, 07Fh, 00Ch, 0CEh, 03Ah, 089h
+    db 098h, 07Fh, 00Dh, 0CDh, 03Ah, 088h, 001h
+    db 098h, 07Fh, 00Eh, 0CCh, 03Ah, 088h, 001h
+    db 098h, 07Fh, 00Fh, 0CBh, 03Ah, 088h, 001h
+    db 098h, 07Fh, 00Fh, 0CBh, 03Bh, 087h, 001h
+    db 099h, 07Fh, 00Fh, 0CAh, 03Bh, 087h, 001h
+    db 09Ch, 07Fh, 00Ch, 0C8h, 03Dh, 087h, 001h
+    db 09Ch, 07Fh, 00Ch, 0C8h, 03Dh, 087h, 001h
+    db 09Ch, 07Fh, 00Ch, 0C8h, 03Dh, 087h, 001h
+    db 09Ch, 07Fh, 00Ch, 0C8h, 03Dh, 087h, 001h
+    db 09Ch, 07Fh, 00Eh, 0C6h, 03Dh, 087h, 001h
+    db 09Ch, 07Fh, 00Fh, 0C5h, 03Ch, 088h, 001h
+    db 099h, 07Fh, 012h, 0C5h, 03Ch, 088h, 001h
+    db 08Dh, 07Fh, 01Eh, 0C5h, 03Bh, 089h, 001h
+    db 0ADh, 07Dh, 0C5h, 03Bh, 089h, 001h
+    db 0B0h, 07Ah, 0C4h, 03Ch, 089h, 001h
+    db 0B0h, 07Ah, 0C4h, 03Ch, 089h, 001h
+    db 0B0h, 07Ah, 0C4h, 03Ch, 089h, 001h
+    db 0ADh, 07Dh, 0C4h, 03Ch, 089h, 001h
+    db 0A1h, 07Fh, 00Ah, 0C3h, 03Dh, 089h, 001h
+    db 091h, 07Fh, 01Ah, 0C3h, 03Dh, 089h, 001h
+    db 089h, 07Fh, 022h, 0C2h, 03Eh, 089h, 001h
+    db 086h, 07Fh, 025h, 0C2h, 03Eh, 089h, 001h
+    db 085h, 07Fh, 026h, 0C2h, 03Eh, 089h, 001h
+    db 085h, 07Fh, 026h, 0C1h, 03Fh, 089h, 001h
+    db 084h, 07Fh, 026h, 0C1h, 040h, 089h, 001h
+    db 08Dh, 07Fh, 01Dh, 0C0h, 041h, 089h, 001h
+    db 0A5h, 07Fh, 005h, 0BFh, 042h, 089h, 001h
+    db 0ADh, 07Ch, 0BEh, 043h, 089h, 001h
+    db 0B5h, 074h, 0BDh, 044h, 089h, 001h
+    db 0B8h, 071h, 0BBh, 046h, 089h, 001h
+    db 0B8h, 070h, 0BAh, 048h, 089h, 001h
+    db 0B8h, 070h, 0B9h, 048h, 08Ah, 001h
+    db 0B8h, 06Fh, 0B9h, 049h, 08Ah, 001h
+    db 0B5h, 072h, 0B7h, 04Bh, 08Ah, 001h
+    db 0A9h, 07Eh, 0B6h, 04Ch, 08Bh
+    db 0A8h, 07Fh, 0B5h, 04Dh, 08Bh
+    db 0A8h, 07Fh, 0B4h, 04Eh, 08Bh
+    db 0A8h, 07Fh, 0B3h, 04Fh, 08Bh
+    db 0A8h, 07Fh, 0B2h, 050h, 08Bh
+    db 0A8h, 07Fh, 0B2h, 050h, 08Bh
+    db 0A8h, 07Eh, 0B2h, 051h, 08Bh
+    db 0A8h, 07Eh, 0B2h, 051h, 08Bh
+    db 0A8h, 07Eh, 0B2h, 051h, 08Bh
+    db 0A8h, 07Eh, 0B1h, 052h, 08Bh
+    db 0A8h, 07Eh, 0B1h, 052h, 08Bh
+    db 0A8h, 07Eh, 0B1h, 052h, 08Bh
+    db 0A8h, 07Eh, 0B1h, 052h, 08Bh
+    db 0A8h, 07Eh, 0B1h, 052h, 08Bh
+    db 0A8h, 07Eh, 0B0h, 053h, 08Bh
+    db 0A5h, 07Fh, 002h, 0B0h, 053h, 08Bh
+    db 099h, 07Fh, 00Eh, 0B0h, 053h, 08Bh
+    db 091h, 07Fh, 016h, 0B0h, 053h, 08Bh
+    db 08Dh, 07Fh, 01Ah, 0B0h, 053h, 08Bh
+    db 089h, 07Fh, 01Fh, 0AEh, 055h, 08Ah
+    db 089h, 07Fh, 01Fh, 0AEh, 055h, 08Ah
+    db 088h, 07Fh, 021h, 0ADh, 055h, 08Ah
+    db 088h, 07Fh, 022h, 0ACh, 055h, 08Ah
+    db 087h, 07Fh, 024h, 0AAh, 056h, 08Ah
+    db 088h, 07Fh, 023h, 0AAh, 056h, 08Ah
+    db 088h, 07Fh, 024h, 0A8h, 057h, 08Ah
+    db 088h, 07Fh, 025h, 0A7h, 057h, 08Ah
+    db 088h, 07Fh, 026h, 0A5h, 058h, 08Ah
+    db 089h, 07Fh, 026h, 0A3h, 059h, 08Ah
+    db 0A1h, 07Fh, 00Eh, 0A3h, 059h, 08Ah
+    db 0A4h, 07Fh, 00Bh, 09Eh, 05Eh, 08Ah
+    db 0A4h, 07Fh, 00Ch, 09Bh, 060h, 08Ah
+    db 0A4h, 07Fh, 00Ch, 099h, 062h, 08Ah
+    db 0A4h, 07Fh, 00Ch, 097h, 064h, 08Ah
+    db 0A1h, 07Fh, 00Fh, 096h, 065h, 08Ah
+    db 091h, 07Fh, 01Fh, 095h, 066h, 08Ah
+    db 08Dh, 07Fh, 023h, 094h, 067h, 08Ah
+    db 08Ch, 07Fh, 024h, 093h, 068h, 08Ah
+    db 08Dh, 07Fh, 023h, 092h, 068h, 08Bh
+    db 090h, 07Fh, 020h, 091h, 069h, 08Bh
+    db 091h, 07Fh, 01Fh, 090h, 06Ah, 08Bh
+    db 094h, 07Fh, 01Eh, 08Dh, 06Bh, 08Bh
+    db 099h, 07Fh, 01Bh, 08Ah, 06Ch, 08Bh
+    db 0A1h, 07Fh, 07Fh, 00Ah, 08Bh
+    db 0A4h, 07Fh, 07Fh, 007h, 08Bh
+    db 0A8h, 07Fh, 07Fh, 002h, 08Ch
+    db 0ADh, 07Fh, 07Ch, 08Ch
+    db 0B5h, 07Fh, 074h, 08Ch
     db 0B8h, 07Fh, 06Ah, 093h
     db 0BCh, 07Fh, 05Eh, 09Bh
     db 0BDh, 07Fh, 05Ah, 09Eh
@@ -874,50 +874,50 @@ terrain_data:
     db 0B8h, 07Fh, 06Bh, 092h
     db 0B4h, 07Fh, 06Fh, 092h
     db 0B1h, 07Fh, 072h, 092h
-    db 0A5h, 07Fh, 07Fh, 003h, 08Eh
-    db 0A4h, 07Fh, 07Fh, 007h, 08Bh
-    db 0A4h, 07Fh, 07Fh, 008h, 08Ah
-    db 0A5h, 07Fh, 07Fh, 00Bh, 086h
-    db 0A9h, 07Fh, 07Fh, 00Bh, 082h
-    db 0B1h, 07Fh, 07Fh, 005h
-    db 0B9h, 07Fh, 07Ch
-    db 0BCh, 07Fh, 079h
-    db 0C0h, 07Fh, 075h
-    db 0C4h, 07Fh, 071h
-    db 0C8h, 07Fh, 06Dh
-    db 0CCh, 07Fh, 069h
-    db 0CDh, 07Fh, 068h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 065h
-    db 0D0h, 07Fh, 063h, 082h
-    db 0D0h, 07Fh, 063h, 082h
-    db 0CCh, 07Fh, 067h, 082h
-    db 0C8h, 07Fh, 06Bh, 082h
-    db 0C4h, 07Fh, 071h
-    db 0C0h, 07Fh, 075h
-    db 0BCh, 07Fh, 079h
-    db 0B8h, 07Fh, 07Dh
-    db 0B4h, 07Fh, 07Fh, 002h
-    db 0B1h, 07Fh, 07Fh, 005h
-    db 0B1h, 07Fh, 07Fh, 005h
-    db 0B4h, 07Fh, 07Fh, 002h
-    db 0B4h, 07Fh, 07Fh, 002h
-    db 0B4h, 07Fh, 07Fh, 002h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0ADh, 07Fh, 07Fh, 009h
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0ADh, 07Fh, 07Fh, 009h
-    db 0B0h, 07Fh, 07Fh, 004h, 082h
-    db 0B0h, 07Fh, 07Fh, 004h, 082h
-    db 0B0h, 07Fh, 07Fh, 004h, 082h
-    db 0B0h, 07Fh, 07Fh, 004h, 082h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0B0h, 07Fh, 07Fh, 004h, 082h
-    db 0B0h, 07Fh, 07Fh, 086h
-    db 0B0h, 07Fh, 07Bh, 08Ah
+    db 0A5h, 07Fh, 07Eh, 092h
+    db 0A4h, 07Fh, 07Fh, 092h
+    db 0A4h, 07Fh, 07Fh, 092h
+    db 0A5h, 07Fh, 07Eh, 092h
+    db 0A9h, 07Fh, 07Ah, 092h
+    db 0B1h, 07Fh, 072h, 092h
+    db 0B9h, 07Fh, 06Ah, 092h
+    db 0BCh, 07Fh, 068h, 091h
+    db 0C0h, 07Fh, 064h, 091h
+    db 0C4h, 07Fh, 060h, 091h
+    db 0C8h, 07Fh, 05Ch, 091h
+    db 0CCh, 07Fh, 058h, 091h
+    db 0CDh, 07Fh, 057h, 091h
+    db 0D0h, 07Fh, 054h, 091h
+    db 0D0h, 07Fh, 054h, 091h
+    db 0D0h, 07Fh, 054h, 091h
+    db 0D0h, 07Fh, 054h, 091h
+    db 0D0h, 07Fh, 054h, 091h
+    db 0CCh, 07Fh, 059h, 090h
+    db 0C8h, 07Fh, 05Dh, 090h
+    db 0C4h, 07Fh, 063h, 08Eh
+    db 0C0h, 07Fh, 067h, 08Eh
+    db 0BCh, 07Fh, 06Bh, 08Eh
+    db 0B8h, 07Fh, 06Fh, 08Eh
+    db 0B4h, 07Fh, 073h, 08Eh
+    db 0B1h, 07Fh, 076h, 08Eh
+    db 0B1h, 07Fh, 076h, 08Eh
+    db 0B4h, 07Fh, 073h, 08Eh
+    db 0B4h, 07Fh, 073h, 08Eh
+    db 0B4h, 07Fh, 073h, 08Eh
+    db 0B0h, 07Fh, 077h, 08Eh
+    db 0ADh, 07Fh, 07Ah, 08Eh
+    db 0ACh, 07Fh, 07Bh, 08Eh
+    db 0ADh, 07Fh, 07Ah, 08Eh
+    db 0B0h, 07Fh, 077h, 08Eh
+    db 0B0h, 07Fh, 077h, 08Eh
+    db 0B0h, 07Fh, 078h, 08Dh
+    db 0B0h, 07Fh, 078h, 08Dh
+    db 0B0h, 07Fh, 079h, 08Ah, 002h
+    db 0B0h, 07Fh, 079h, 08Ah, 002h
+    db 0B0h, 07Fh, 079h, 08Ah, 002h
+    db 0B0h, 07Fh, 079h, 08Ch
+    db 0B0h, 07Fh, 079h, 08Ch
+    db 0B0h, 07Fh, 079h, 08Ch
     db 0B0h, 07Fh, 077h, 08Eh
     db 0B0h, 07Fh, 073h, 092h
     db 0B0h, 07Fh, 06Fh, 096h
@@ -992,26 +992,26 @@ terrain_data:
     db 0B8h, 07Fh, 063h, 09Ah
     db 0B8h, 07Fh, 066h, 097h
     db 0B8h, 07Fh, 067h, 096h
-    db 0B8h, 07Fh, 06Ah, 093h
-    db 0B8h, 07Fh, 067h, 096h
+    db 0B8h, 07Fh, 069h, 094h
+    db 0B8h, 07Fh, 066h, 097h
     db 0B8h, 07Fh, 063h, 09Ah
     db 0B8h, 07Fh, 05Fh, 09Eh
     db 0B8h, 07Fh, 05Fh, 09Eh
     db 0B8h, 07Fh, 05Fh, 09Eh
     db 0B8h, 07Fh, 062h, 09Bh
-    db 0B8h, 07Fh, 06Eh, 08Fh
-    db 0B8h, 07Fh, 07Ah, 083h
-    db 0B8h, 07Fh, 07Bh, 082h
-    db 0B8h, 07Fh, 07Bh, 082h
-    db 0B8h, 07Fh, 07Bh, 082h
-    db 0B8h, 07Fh, 07Bh, 082h
-    db 0B8h, 07Fh, 07Bh, 082h
-    db 0B5h, 07Fh, 07Eh, 082h
-    db 0B4h, 07Fh, 07Fh, 082h
-    db 0B4h, 07Fh, 07Eh, 083h
-    db 0B4h, 07Fh, 07Bh, 086h
-    db 0B4h, 07Fh, 076h, 08Bh
-    db 0B4h, 07Fh, 06Eh, 093h
+    db 0B8h, 07Fh, 067h, 096h
+    db 0B8h, 07Fh, 068h, 095h
+    db 0B8h, 07Fh, 068h, 095h
+    db 0B8h, 07Fh, 069h, 094h
+    db 0B8h, 07Fh, 069h, 094h
+    db 0B8h, 07Fh, 069h, 094h
+    db 0B8h, 07Fh, 069h, 094h
+    db 0B5h, 07Fh, 06Ch, 094h
+    db 0B4h, 07Fh, 06Dh, 094h
+    db 0B4h, 07Fh, 06Dh, 094h
+    db 0B4h, 07Fh, 06Dh, 094h
+    db 0B4h, 07Fh, 06Dh, 094h
+    db 0B4h, 07Fh, 06Dh, 094h
     db 0B4h, 07Fh, 06Bh, 096h
     db 0B4h, 07Fh, 06Ah, 097h
     db 0B4h, 07Fh, 067h, 09Ah
@@ -1063,13 +1063,13 @@ terrain_data:
     db 0A0h, 07Fh, 07Fh, 004h, 092h
     db 09Ch, 07Fh, 07Fh, 00Ch, 08Eh
     db 099h, 07Fh, 07Fh, 013h, 08Ah
-    db 098h, 07Fh, 07Fh, 018h, 086h
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 095h, 07Fh, 07Fh, 021h
-    db 094h, 07Fh, 07Fh, 022h
-    db 090h, 07Fh, 07Fh, 026h
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 08Ch, 07Fh, 07Fh, 023h, 087h
+    db 098h, 07Fh, 07Fh, 015h, 089h
+    db 098h, 07Fh, 07Fh, 015h, 089h
+    db 095h, 07Fh, 07Fh, 018h, 089h
+    db 094h, 07Fh, 07Fh, 019h, 089h
+    db 090h, 07Fh, 07Fh, 01Dh, 089h
+    db 08Dh, 07Fh, 07Fh, 021h, 088h
+    db 08Ch, 07Fh, 07Fh, 022h, 088h
     db 08Ch, 07Fh, 07Fh, 020h, 08Ah
     db 089h, 07Fh, 07Fh, 01Fh, 08Eh
     db 088h, 07Fh, 07Fh, 01Fh, 08Fh
@@ -1078,206 +1078,206 @@ terrain_data:
     db 088h, 07Fh, 07Fh, 018h, 096h
     db 088h, 07Fh, 07Fh, 017h, 097h
     db 088h, 07Fh, 07Fh, 014h, 09Ah
-    db 088h, 07Fh, 07Fh, 010h, 09Eh
-    db 088h, 07Fh, 07Fh, 00Ch, 0A2h
-    db 085h, 07Fh, 07Fh, 00Fh, 0A2h
-    db 084h, 07Fh, 07Fh, 010h, 0A2h
-    db 07Fh, 07Fh, 017h, 09Fh
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 01Bh, 09Bh
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 023h, 093h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 027h, 08Fh
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Fh, 087h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 033h, 083h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 033h, 083h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 024h, 092h
-    db 081h, 07Fh, 07Fh, 01Fh, 096h
-    db 084h, 07Fh, 07Fh, 01Ch, 096h
-    db 088h, 07Fh, 07Fh, 018h, 096h
+    db 089h, 07Fh, 07Fh, 00Fh, 09Eh
+    db 089h, 07Fh, 07Fh, 00Bh, 0A2h
+    db 089h, 07Fh, 07Fh, 00Bh, 0A2h
+    db 089h, 07Fh, 07Fh, 00Bh, 0A2h
+    db 089h, 07Fh, 07Fh, 00Eh, 09Fh
+    db 089h, 07Fh, 07Fh, 00Fh, 09Eh
+    db 089h, 07Fh, 07Fh, 00Fh, 09Eh
+    db 089h, 07Fh, 07Fh, 012h, 09Bh
+    db 089h, 07Fh, 07Fh, 013h, 09Ah
+    db 089h, 07Fh, 07Fh, 017h, 096h
+    db 089h, 07Fh, 07Fh, 01Ah, 093h
+    db 089h, 07Fh, 07Fh, 01Bh, 092h
+    db 089h, 07Fh, 07Fh, 01Bh, 092h
+    db 089h, 07Fh, 07Fh, 01Bh, 092h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 089h, 07Fh, 07Fh, 01Bh, 092h
+    db 089h, 07Fh, 07Fh, 017h, 096h
+    db 089h, 07Fh, 07Fh, 017h, 096h
+    db 089h, 07Fh, 07Fh, 017h, 096h
     db 08Ch, 07Fh, 07Fh, 017h, 093h
-    db 08Ch, 07Fh, 07Fh, 027h, 083h
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 089h, 07Fh, 07Fh, 02Dh
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 095h, 07Fh, 07Fh, 021h
-    db 09Dh, 07Fh, 07Fh, 019h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A5h, 07Fh, 07Fh, 011h
-    db 09Dh, 07Fh, 07Fh, 019h
-    db 09Ch, 07Fh, 07Fh, 018h, 082h
-    db 09Ch, 07Fh, 07Fh, 017h, 083h
-    db 09Ch, 07Fh, 07Fh, 014h, 086h
-    db 09Dh, 07Fh, 07Fh, 00Fh, 08Ah
-    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
-    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
-    db 0A1h, 07Fh, 07Fh, 007h, 08Eh
-    db 0A4h, 07Fh, 07Fh, 004h, 08Eh
+    db 08Ch, 07Fh, 07Fh, 019h, 091h
+    db 08Ch, 07Fh, 07Fh, 01Ah, 090h
+    db 089h, 07Fh, 07Fh, 01Dh, 090h
+    db 08Dh, 07Fh, 07Fh, 019h, 090h
+    db 095h, 07Fh, 07Fh, 011h, 090h
+    db 09Dh, 07Fh, 07Fh, 009h, 090h
+    db 0A0h, 07Fh, 07Fh, 006h, 090h
+    db 0A4h, 07Fh, 07Fh, 003h, 08Fh
+    db 0A8h, 07Fh, 07Eh, 08Fh
+    db 0A8h, 07Fh, 07Eh, 08Fh
+    db 0A8h, 07Fh, 07Eh, 08Fh
+    db 0A8h, 07Fh, 07Eh, 08Fh
     db 0A5h, 07Fh, 07Fh, 002h, 08Fh
-    db 0A8h, 07Fh, 07Bh, 092h
-    db 0A8h, 07Fh, 07Bh, 092h
-    db 0A8h, 07Fh, 07Ah, 093h
-    db 0A8h, 07Fh, 077h, 096h
-    db 0A8h, 07Fh, 076h, 097h
-    db 0A8h, 07Fh, 073h, 09Ah
-    db 0A8h, 07Fh, 073h, 09Ah
-    db 0A8h, 07Fh, 073h, 09Ah
-    db 0A8h, 07Fh, 077h, 096h
-    db 0A4h, 07Fh, 07Fh, 092h
-    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
-    db 09Ch, 07Fh, 07Fh, 00Fh, 08Bh
-    db 098h, 07Fh, 07Fh, 014h, 08Ah
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 090h, 07Fh, 07Fh, 023h, 083h
-    db 08Dh, 07Fh, 07Fh, 023h, 086h
-    db 085h, 07Fh, 07Fh, 02Ah, 087h
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Bh, 08Bh
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 081h, 07Fh, 07Fh, 023h, 092h
-    db 084h, 07Fh, 07Fh, 020h, 092h
-    db 084h, 07Fh, 07Fh, 020h, 092h
-    db 084h, 07Fh, 07Fh, 023h, 08Fh
-    db 084h, 07Fh, 07Fh, 02Bh, 087h
-    db 084h, 07Fh, 07Fh, 02Fh, 083h
-    db 084h, 07Fh, 07Fh, 030h, 082h
-    db 085h, 07Fh, 07Fh, 02Fh, 082h
-    db 089h, 07Fh, 07Fh, 02Bh, 082h
-    db 095h, 07Fh, 07Fh, 01Fh, 082h
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 099h, 07Fh, 07Fh, 01Dh
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Ch, 07Fh, 07Fh, 027h, 083h
-    db 08Ch, 07Fh, 07Fh, 01Bh, 08Fh
-    db 08Ch, 07Fh, 07Fh, 018h, 092h
-    db 08Ch, 07Fh, 07Fh, 018h, 092h
-    db 08Ch, 07Fh, 07Fh, 018h, 092h
-    db 089h, 07Fh, 07Fh, 01Bh, 092h
-    db 088h, 07Fh, 07Fh, 020h, 08Eh
-    db 088h, 07Fh, 07Fh, 023h, 08Bh
-    db 088h, 07Fh, 07Fh, 024h, 08Ah
-    db 084h, 07Fh, 07Fh, 028h, 08Ah
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Fh, 087h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 02Fh, 087h
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Bh, 08Bh
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 02Bh, 08Bh
-    db 081h, 07Fh, 07Fh, 032h, 083h
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 095h, 07Fh, 07Fh, 021h
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 098h, 07Fh, 07Fh, 018h, 086h
-    db 098h, 07Fh, 07Fh, 018h, 086h
-    db 095h, 07Fh, 07Fh, 01Bh, 086h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 022h
-    db 094h, 07Fh, 07Fh, 022h
-    db 094h, 07Fh, 07Fh, 022h
-    db 094h, 07Fh, 07Fh, 022h
-    db 094h, 07Fh, 07Fh, 022h
-    db 094h, 07Fh, 07Fh, 022h
-    db 094h, 07Fh, 07Fh, 022h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 01Fh, 083h
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 094h, 07Fh, 07Fh, 01Ch, 086h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 094h, 07Fh, 07Fh, 022h
-    db 090h, 07Fh, 07Fh, 024h, 082h
-    db 08Ch, 07Fh, 07Fh, 027h, 083h
-    db 089h, 07Fh, 07Fh, 027h, 086h
-    db 088h, 07Fh, 07Fh, 024h, 08Ah
-    db 088h, 07Fh, 07Fh, 020h, 08Eh
-    db 088h, 07Fh, 07Fh, 01Ch, 092h
-    db 089h, 07Fh, 07Fh, 01Bh, 092h
-    db 091h, 07Fh, 07Fh, 013h, 092h
-    db 094h, 07Fh, 07Fh, 013h, 08Fh
-    db 098h, 07Fh, 07Fh, 017h, 087h
-    db 099h, 07Fh, 07Fh, 01Dh
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 099h, 07Fh, 07Fh, 01Dh
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 084h, 07Fh, 07Fh, 032h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 00Fh, 0A0h, 07Fh, 005h, 082h
-    db 07Fh, 00Ch, 0ABh, 07Ch, 082h
-    db 07Fh, 00Ch, 0B3h, 074h, 082h
-    db 084h, 07Fh, 008h, 0B6h, 071h, 082h
-    db 085h, 07Fh, 007h, 0BAh, 06Fh
-    db 089h, 07Fh, 003h, 0BEh, 06Bh
-    db 091h, 07Ah, 0C2h, 067h
-    db 099h, 072h, 0C6h, 063h
-    db 09Ch, 06Fh, 0C6h, 063h
-    db 0A0h, 06Bh, 0C6h, 063h
-    db 0A4h, 067h, 0C6h, 063h
-    db 0A4h, 067h, 0C3h, 066h
-    db 0A4h, 067h, 0C2h, 067h
-    db 0A4h, 06Ah, 0BBh, 06Bh
-    db 0A4h, 06Bh, 0B7h, 06Eh
-    db 0A4h, 06Bh, 0BAh, 06Bh
-    db 0A4h, 06Eh, 0B7h, 06Bh
-    db 0A4h, 06Bh, 0BAh, 06Bh
-    db 0A4h, 067h, 0BEh, 06Bh
-    db 0A4h, 067h, 0BEh, 06Bh
-    db 0A4h, 067h, 0BEh, 06Bh
-    db 0A4h, 067h, 0BEh, 069h, 082h
-    db 0A4h, 067h, 0BEh, 065h, 086h
+    db 09Dh, 07Fh, 07Fh, 00Ah, 08Fh
+    db 09Ch, 07Fh, 07Fh, 00Bh, 08Fh
+    db 09Ch, 07Fh, 07Fh, 00Bh, 08Fh
+    db 09Ch, 07Fh, 01Ah, 089h, 068h, 08Eh
+    db 09Dh, 07Fh, 018h, 08Ch, 066h, 08Eh
+    db 0A0h, 07Fh, 014h, 08Eh, 065h, 08Eh
+    db 0A0h, 07Fh, 014h, 08Eh, 065h, 08Eh
+    db 0A1h, 07Fh, 012h, 090h, 064h, 08Eh
+    db 0A4h, 07Fh, 00Eh, 092h, 063h, 08Eh
+    db 0A5h, 07Fh, 00Ch, 094h, 061h, 08Fh
+    db 0A8h, 07Fh, 009h, 094h, 05Eh, 092h
+    db 0A8h, 07Fh, 008h, 095h, 05Eh, 092h
+    db 0A8h, 07Fh, 007h, 097h, 05Ch, 093h
+    db 0A8h, 07Fh, 006h, 098h, 059h, 096h
+    db 0A8h, 07Fh, 006h, 098h, 058h, 097h
+    db 0A8h, 07Fh, 005h, 09Ah, 054h, 09Ah
+    db 0A8h, 07Fh, 004h, 09Bh, 054h, 09Ah
+    db 0A8h, 07Fh, 003h, 09Ch, 054h, 09Ah
+    db 0A8h, 07Fh, 002h, 09Dh, 058h, 096h
+    db 0A4h, 07Fh, 005h, 09Eh, 05Ch, 092h
+    db 0A0h, 07Fh, 009h, 09Eh, 060h, 08Eh
+    db 09Ch, 07Fh, 00Ch, 09Fh, 062h, 08Ch
+    db 098h, 07Fh, 00Fh, 0A0h, 062h, 08Ch
+    db 094h, 07Fh, 012h, 0A1h, 063h, 08Bh
+    db 090h, 07Fh, 015h, 0A2h, 063h, 08Bh
+    db 08Dh, 07Fh, 018h, 0A1h, 064h, 08Bh
+    db 089h, 07Fh, 01Bh, 0A2h, 064h, 08Bh
+    db 089h, 07Fh, 01Ah, 0A3h, 064h, 08Bh
+    db 089h, 07Fh, 019h, 0A4h, 064h, 08Bh
+    db 089h, 07Fh, 018h, 0A5h, 061h, 08Eh
+    db 089h, 07Fh, 017h, 0A6h, 05Dh, 092h
+    db 089h, 07Fh, 016h, 0A7h, 05Dh, 092h
+    db 089h, 07Fh, 015h, 0A8h, 05Dh, 092h
+    db 089h, 07Fh, 014h, 0A8h, 05Eh, 092h
+    db 089h, 07Fh, 013h, 0A9h, 05Eh, 092h
+    db 089h, 07Fh, 012h, 0AAh, 05Eh, 092h
+    db 089h, 07Fh, 011h, 0ABh, 061h, 08Fh
+    db 089h, 07Fh, 010h, 0ACh, 064h, 08Ch
+    db 089h, 07Fh, 00Fh, 0ADh, 064h, 08Ch
+    db 089h, 07Fh, 00Eh, 0AEh, 064h, 08Ch
+    db 089h, 07Fh, 00Dh, 0AFh, 064h, 08Ch
+    db 089h, 07Fh, 00Ch, 0B0h, 064h, 08Ch
+    db 095h, 07Eh, 0B1h, 064h, 08Ch
+    db 098h, 07Ah, 0B3h, 063h, 08Ch
+    db 09Ch, 076h, 0B3h, 063h, 08Bh, 001h
+    db 09Ch, 075h, 0B4h, 063h, 08Bh, 001h
+    db 09Ch, 075h, 0B4h, 063h, 08Bh, 001h
+    db 099h, 077h, 0B6h, 063h, 08Ah, 001h
+    db 08Dh, 07Fh, 004h, 0B7h, 062h, 08Bh
+    db 08Ch, 07Fh, 005h, 0B8h, 061h, 08Bh
+    db 08Ch, 07Fh, 005h, 0B8h, 061h, 08Bh
+    db 08Ch, 07Fh, 005h, 0B8h, 05Dh, 08Fh
+    db 08Ch, 07Fh, 005h, 0B9h, 059h, 092h
+    db 08Ch, 07Fh, 005h, 0B9h, 059h, 092h
+    db 08Ch, 07Fh, 005h, 0B9h, 059h, 092h
+    db 089h, 07Fh, 008h, 0B9h, 059h, 092h
+    db 089h, 07Fh, 008h, 0B9h, 05Dh, 08Eh
+    db 088h, 07Fh, 009h, 0B9h, 060h, 08Bh
+    db 088h, 07Fh, 009h, 0B9h, 061h, 08Ah
+    db 086h, 07Fh, 00Bh, 0B9h, 061h, 08Ah
+    db 086h, 07Fh, 00Bh, 0B9h, 061h, 08Ah
+    db 086h, 07Fh, 00Bh, 0B9h, 061h, 08Ah
+    db 086h, 07Fh, 00Ch, 0B8h, 061h, 08Ah
+    db 086h, 07Fh, 00Ch, 0B8h, 061h, 08Ah
+    db 087h, 07Fh, 00Bh, 0B8h, 061h, 08Ah
+    db 087h, 07Fh, 00Bh, 0B8h, 061h, 08Ah
+    db 087h, 07Fh, 00Ch, 0B7h, 061h, 08Ah
+    db 087h, 07Fh, 00Ch, 0B7h, 062h, 089h
+    db 088h, 07Fh, 00Ch, 0B6h, 062h, 089h
+    db 088h, 07Fh, 00Ch, 0B6h, 062h, 089h
+    db 089h, 07Fh, 00Ch, 0B5h, 062h, 089h
+    db 089h, 07Fh, 00Ch, 0B5h, 062h, 089h
+    db 08Ah, 07Fh, 00Ch, 0B4h, 061h, 08Ah
+    db 08Ah, 07Fh, 00Ch, 0B4h, 060h, 08Bh
+    db 08Ah, 07Fh, 00Dh, 0B2h, 05Eh, 08Eh
+    db 08Bh, 07Fh, 00Ch, 0B2h, 05Eh, 08Eh
+    db 08Bh, 07Fh, 00Dh, 0B1h, 05Eh, 08Eh
+    db 08Ch, 07Fh, 00Dh, 0B0h, 060h, 08Ch
+    db 08Ch, 07Fh, 00Dh, 0B0h, 05Fh, 08Dh
+    db 08Dh, 07Fh, 00Dh, 0AFh, 05Fh, 08Dh
+    db 095h, 07Fh, 006h, 0ADh, 05Fh, 08Eh
+    db 098h, 07Fh, 003h, 0ADh, 05Fh, 08Eh
+    db 098h, 07Fh, 003h, 0ADh, 05Eh, 08Fh
+    db 098h, 07Fh, 004h, 0ACh, 05Eh, 08Fh
+    db 098h, 07Fh, 004h, 0ABh, 05Fh, 08Fh
+    db 098h, 07Fh, 004h, 0ABh, 05Eh, 090h
+    db 098h, 07Fh, 004h, 0ABh, 05Eh, 090h
+    db 098h, 07Fh, 005h, 0AAh, 05Eh, 090h
+    db 095h, 07Fh, 008h, 0AAh, 05Dh, 091h
+    db 094h, 07Fh, 009h, 0AAh, 05Dh, 091h
+    db 094h, 07Fh, 009h, 0AAh, 05Dh, 091h
+    db 094h, 07Fh, 008h, 0AAh, 05Eh, 091h
+    db 094h, 07Fh, 008h, 0AAh, 05Dh, 092h
+    db 094h, 07Fh, 008h, 0AAh, 05Dh, 092h
+    db 094h, 07Fh, 007h, 0ABh, 05Dh, 092h
+    db 094h, 07Fh, 007h, 0ABh, 05Ch, 093h
+    db 094h, 07Fh, 006h, 0ACh, 05Ch, 093h
+    db 094h, 07Fh, 006h, 0ACh, 05Bh, 094h
+    db 094h, 07Fh, 005h, 0ADh, 05Bh, 094h
+    db 094h, 07Fh, 004h, 0AEh, 05Bh, 094h
+    db 094h, 07Fh, 004h, 0AEh, 05Ah, 095h
+    db 094h, 07Fh, 003h, 0AFh, 05Ah, 095h
+    db 094h, 07Fh, 002h, 0B0h, 05Ah, 095h
+    db 094h, 07Fh, 002h, 0B1h, 059h, 095h
+    db 094h, 07Fh, 001h, 0B2h, 059h, 095h
+    db 090h, 07Fh, 004h, 0B3h, 059h, 095h
+    db 08Ch, 07Fh, 008h, 0B3h, 059h, 095h
+    db 089h, 07Fh, 00Ah, 0B5h, 059h, 094h
+    db 088h, 07Fh, 00Ah, 0B7h, 058h, 094h
+    db 088h, 07Fh, 00Ah, 0B7h, 058h, 094h
+    db 088h, 07Fh, 009h, 0B8h, 058h, 094h
+    db 089h, 07Fh, 008h, 0B8h, 058h, 094h
+    db 091h, 07Fh, 0B9h, 057h, 094h
+    db 094h, 07Bh, 0BBh, 056h, 094h
+    db 098h, 076h, 0BCh, 056h, 094h
+    db 099h, 075h, 0BCh, 057h, 093h
+    db 09Ch, 072h, 0BDh, 056h, 093h
+    db 0A0h, 06Eh, 0BDh, 057h, 092h
+    db 0A0h, 06Eh, 0BDh, 058h, 091h
+    db 0A0h, 06Eh, 0BDh, 058h, 091h
+    db 0A0h, 06Eh, 0BEh, 057h, 091h
+    db 0A0h, 06Eh, 0BEh, 058h, 090h
+    db 0A0h, 06Eh, 0BEh, 058h, 090h
+    db 09Ch, 072h, 0BFh, 058h, 08Fh
+    db 099h, 075h, 0BFh, 059h, 08Eh
+    db 08Dh, 07Fh, 002h, 0BFh, 059h, 08Eh
+    db 088h, 07Fh, 007h, 0C0h, 059h, 08Dh
+    db 087h, 07Fh, 008h, 0C0h, 059h, 08Dh
+    db 087h, 07Fh, 008h, 0C0h, 05Ah, 08Ch
+    db 087h, 07Fh, 008h, 0C0h, 05Ah, 08Ch
+    db 086h, 07Fh, 009h, 0C0h, 05Bh, 08Bh
+    db 086h, 07Fh, 009h, 0C0h, 05Bh, 08Bh
+    db 085h, 07Fh, 007h, 0C3h, 05Bh, 08Bh
+    db 085h, 07Fh, 007h, 0C3h, 05Bh, 08Bh
+    db 084h, 07Fh, 008h, 0C3h, 05Ch, 08Ah
+    db 085h, 07Fh, 007h, 0C3h, 05Ch, 08Ah
+    db 089h, 07Fh, 003h, 0C4h, 05Bh, 08Ah
+    db 091h, 07Ah, 0C4h, 05Bh, 08Ah
+    db 099h, 072h, 0C6h, 059h, 08Ah
+    db 09Ch, 06Fh, 0C6h, 059h, 08Ah
+    db 0A0h, 06Bh, 0C6h, 059h, 08Ah
+    db 0A4h, 067h, 0C6h, 059h, 08Ah
+    db 0A4h, 067h, 0C4h, 05Bh, 08Ah
+    db 0A4h, 067h, 0C2h, 05Dh, 08Ah
+    db 0A4h, 06Ah, 0BBh, 061h, 08Ah
+    db 0A4h, 06Bh, 0B7h, 064h, 08Ah
+    db 0A4h, 06Bh, 0BAh, 061h, 08Ah
+    db 0A4h, 06Eh, 0B7h, 061h, 08Ah
+    db 0A4h, 06Bh, 0BAh, 061h, 08Ah
+    db 0A4h, 067h, 0BEh, 061h, 08Ah
+    db 0A4h, 067h, 0BEh, 061h, 08Ah
+    db 0A4h, 067h, 0BEh, 061h, 08Ah
+    db 0A4h, 067h, 0BEh, 061h, 08Ah
+    db 0A4h, 067h, 0BEh, 061h, 08Ah
     db 0A4h, 067h, 0BEh, 061h, 08Ah
     db 0A0h, 06Ah, 0BFh, 060h, 08Bh
     db 09Dh, 06Ah, 0C2h, 05Dh, 08Eh
@@ -1287,66 +1287,66 @@ terrain_data:
     db 08Ch, 077h, 0C2h, 05Dh, 092h
     db 089h, 079h, 0C3h, 05Dh, 092h
     db 088h, 077h, 0C3h, 060h, 092h
-    db 085h, 076h, 0C6h, 061h, 092h
-    db 084h, 073h, 0CBh, 060h, 092h
-    db 084h, 06Fh, 0D2h, 05Dh, 092h
-    db 084h, 06Fh, 0D2h, 05Dh, 092h
-    db 084h, 06Fh, 0D2h, 05Dh, 092h
-    db 081h, 072h, 0D2h, 060h, 08Fh
-    db 073h, 0D2h, 060h, 08Fh
-    db 073h, 0D2h, 058h, 097h
-    db 076h, 0CCh, 058h, 09Ah
-    db 076h, 0C4h, 05Fh, 09Bh
-    db 06Eh, 0CFh, 059h, 09Eh
-    db 066h, 0DBh, 051h, 0A2h
-    db 063h, 0DEh, 04Dh, 0A6h
-    db 05Fh, 0E2h, 04Dh, 0A6h
-    db 05Fh, 0E2h, 04Dh, 0A6h
-    db 05Fh, 0E2h, 04Dh, 0A6h
-    db 05Fh, 0E2h, 04Dh, 0A6h
-    db 05Fh, 0E2h, 04Dh, 0A6h
-    db 05Fh, 0E2h, 051h, 0A2h
-    db 05Fh, 0E2h, 055h, 09Eh
-    db 05Fh, 0E2h, 059h, 09Ah
-    db 063h, 0DAh, 060h, 097h
-    db 066h, 0D4h, 064h, 096h
-    db 067h, 0D2h, 068h, 093h
-    db 06Bh, 0CBh, 073h, 08Bh
-    db 06Eh, 0C8h, 078h, 086h
-    db 06Fh, 0CAh, 078h, 083h
-    db 072h, 0CBh, 077h
-    db 085h, 06Eh, 0CAh, 077h
-    db 091h, 065h, 0C7h, 077h
-    db 094h, 063h, 0C6h, 077h
-    db 098h, 062h, 0C0h, 07Ah
-    db 09Ch, 05Fh, 0BEh, 07Bh
-    db 09Dh, 05Eh, 0BEh, 07Bh
-    db 0A0h, 05Bh, 0BEh, 07Bh
-    db 0A4h, 057h, 0BEh, 07Bh
-    db 0A5h, 056h, 0BEh, 07Bh
-    db 0A8h, 053h, 0BEh, 07Bh
-    db 0ACh, 04Fh, 0BEh, 07Bh
-    db 0B0h, 04Eh, 0B8h, 07Eh
-    db 0B1h, 04Eh, 0B6h, 07Dh, 082h
-    db 0B4h, 04Bh, 0B2h, 07Dh, 086h
-    db 0B4h, 04Eh, 0ABh, 07Fh, 002h, 086h
-    db 0B4h, 04Fh, 0A6h, 07Fh, 006h, 086h
-    db 0B4h, 052h, 0A0h, 07Fh, 009h, 086h
-    db 0B4h, 053h, 09Eh, 07Fh, 00Ah, 086h
-    db 0B4h, 056h, 098h, 07Fh, 00Dh, 086h
-    db 0B4h, 057h, 096h, 07Fh, 00Eh, 086h
-    db 0B0h, 05Eh, 090h, 07Fh, 014h, 083h
-    db 0ADh, 07Fh, 07Fh, 003h, 086h
-    db 0A5h, 07Fh, 07Fh, 007h, 08Ah
-    db 095h, 07Fh, 07Fh, 016h, 08Bh
+    db 086h, 075h, 0C6h, 061h, 092h
+    db 085h, 072h, 0CBh, 060h, 092h
+    db 085h, 06Eh, 0D2h, 05Dh, 092h
+    db 085h, 06Eh, 0D2h, 05Dh, 092h
+    db 085h, 06Eh, 0D2h, 05Dh, 092h
+    db 084h, 06Fh, 0D2h, 060h, 08Fh
+    db 084h, 06Fh, 0D2h, 060h, 08Fh
+    db 084h, 06Fh, 0D2h, 058h, 097h
+    db 084h, 072h, 0CCh, 058h, 09Ah
+    db 083h, 073h, 0C4h, 05Fh, 09Bh
+    db 083h, 06Bh, 0CFh, 059h, 09Eh
+    db 083h, 063h, 0DBh, 051h, 0A2h
+    db 083h, 060h, 0DEh, 04Dh, 0A6h
+    db 083h, 05Ch, 0E2h, 04Dh, 0A6h
+    db 083h, 05Ch, 0E2h, 04Dh, 0A6h
+    db 083h, 05Ch, 0E2h, 04Dh, 0A6h
+    db 083h, 05Ch, 0E2h, 04Dh, 0A6h
+    db 083h, 05Ch, 0E2h, 04Dh, 0A6h
+    db 083h, 05Ch, 0E2h, 051h, 0A2h
+    db 083h, 05Ch, 0E2h, 055h, 09Eh
+    db 083h, 05Ch, 0E2h, 059h, 09Ah
+    db 083h, 060h, 0DAh, 060h, 097h
+    db 084h, 062h, 0D4h, 064h, 096h
+    db 085h, 062h, 0D2h, 068h, 093h
+    db 086h, 065h, 0CBh, 072h, 08Ch
+    db 086h, 068h, 0C8h, 071h, 08Dh
+    db 087h, 068h, 0CAh, 06Eh, 08Dh
+    db 088h, 06Ah, 0CBh, 06Ah, 08Dh
+    db 089h, 06Ah, 0CAh, 06Ah, 08Dh
+    db 091h, 065h, 0C7h, 06Ah, 08Dh
+    db 094h, 063h, 0C6h, 06Ah, 08Dh
+    db 098h, 062h, 0C0h, 06Dh, 08Dh
+    db 09Ch, 05Fh, 0BEh, 06Eh, 08Dh
+    db 09Dh, 05Eh, 0BEh, 06Eh, 08Dh
+    db 0A0h, 05Bh, 0BEh, 06Eh, 08Dh
+    db 0A4h, 057h, 0BEh, 06Eh, 08Dh
+    db 0A5h, 056h, 0BEh, 06Eh, 08Dh
+    db 0A8h, 053h, 0BEh, 06Eh, 08Dh
+    db 0ACh, 04Fh, 0BEh, 06Eh, 08Dh
+    db 0B0h, 04Eh, 0B8h, 071h, 08Dh
+    db 0B1h, 04Eh, 0B6h, 072h, 08Dh
+    db 0B4h, 04Bh, 0B2h, 076h, 08Dh
+    db 0B4h, 04Eh, 0ABh, 078h, 08Fh
+    db 0B4h, 04Fh, 0A6h, 07Ch, 08Fh
+    db 0B4h, 052h, 0A0h, 07Fh, 08Fh
+    db 0B4h, 053h, 09Eh, 07Fh, 001h, 08Fh
+    db 0B4h, 056h, 098h, 07Fh, 004h, 08Fh
+    db 0B4h, 057h, 096h, 07Fh, 005h, 08Fh
+    db 0B0h, 05Eh, 090h, 07Fh, 009h, 08Eh
+    db 0ADh, 07Fh, 07Ah, 08Eh
+    db 0A5h, 07Fh, 07Fh, 003h, 08Eh
+    db 095h, 07Fh, 07Fh, 013h, 08Eh
     db 091h, 07Fh, 07Fh, 017h, 08Eh
     db 089h, 07Fh, 07Fh, 01Fh, 08Eh
     db 088h, 07Fh, 07Fh, 020h, 08Eh
     db 088h, 07Fh, 07Fh, 020h, 08Eh
+    db 088h, 07Fh, 07Fh, 022h, 08Ch
+    db 088h, 07Fh, 07Fh, 022h, 08Ch
     db 088h, 07Fh, 07Fh, 023h, 08Bh
-    db 088h, 07Fh, 07Fh, 024h, 08Ah
-    db 088h, 07Fh, 07Fh, 027h, 087h
-    db 088h, 07Fh, 07Fh, 024h, 08Ah
+    db 088h, 07Fh, 07Fh, 023h, 08Bh
     db 088h, 07Fh, 07Fh, 023h, 08Bh
     db 088h, 07Fh, 07Fh, 01Bh, 093h
     db 089h, 07Fh, 07Fh, 017h, 096h
@@ -1389,270 +1389,270 @@ terrain_data:
     db 090h, 07Fh, 077h, 0AEh
     db 090h, 07Fh, 077h, 0AEh
     db 08Dh, 07Fh, 07Ah, 0AEh
-    db 085h, 07Fh, 07Fh, 007h, 0AAh
-    db 07Fh, 07Fh, 010h, 0A6h
-    db 07Fh, 07Fh, 014h, 0A2h
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 01Bh, 09Bh
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 023h, 093h
-    db 07Fh, 07Fh, 033h, 083h
-    db 084h, 07Fh, 07Fh, 032h
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 08Ch, 07Fh, 07Fh, 028h, 082h
-    db 08Dh, 07Fh, 07Fh, 023h, 086h
-    db 090h, 07Fh, 07Fh, 020h, 086h
-    db 094h, 07Fh, 07Fh, 01Bh, 087h
-    db 095h, 07Fh, 07Fh, 017h, 08Ah
-    db 098h, 07Fh, 07Fh, 014h, 08Ah
-    db 098h, 07Fh, 07Fh, 014h, 08Ah
-    db 098h, 07Fh, 07Fh, 014h, 08Ah
-    db 098h, 07Fh, 07Fh, 018h, 086h
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 094h, 07Fh, 07Fh, 022h
-    db 090h, 07Fh, 07Fh, 026h
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 090h, 07Fh, 07Fh, 026h
-    db 091h, 07Fh, 07Fh, 025h
-    db 094h, 07Fh, 07Fh, 022h
-    db 095h, 07Fh, 07Fh, 021h
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 09Ch, 07Fh, 07Fh, 01Ah
-    db 098h, 07Fh, 07Fh, 01Eh
-    db 095h, 07Fh, 07Fh, 01Ah, 087h
-    db 094h, 07Fh, 07Fh, 00Bh, 097h
-    db 094h, 07Fh, 07Fh, 008h, 09Ah
-    db 094h, 07Fh, 07Fh, 004h, 09Eh
-    db 094h, 07Fh, 07Fh, 003h, 09Fh
-    db 091h, 07Fh, 07Fh, 003h, 0A2h
-    db 090h, 07Fh, 07Fh, 003h, 0A3h
-    db 090h, 07Fh, 07Fh, 0A6h
-    db 08Dh, 07Fh, 07Fh, 003h, 0A6h
-    db 08Ch, 07Fh, 07Fh, 004h, 0A6h
-    db 08Ch, 07Fh, 07Fh, 004h, 0A6h
-    db 08Ch, 07Fh, 07Fh, 004h, 0A6h
-    db 089h, 07Fh, 07Fh, 007h, 0A6h
-    db 088h, 07Fh, 07Fh, 008h, 0A6h
-    db 088h, 07Fh, 07Fh, 008h, 0A6h
-    db 088h, 07Fh, 07Fh, 008h, 0A6h
-    db 088h, 07Fh, 07Fh, 008h, 0A6h
-    db 088h, 07Fh, 07Fh, 008h, 0A6h
-    db 088h, 07Fh, 07Fh, 008h, 0A6h
-    db 088h, 07Fh, 07Fh, 007h, 0A7h
-    db 088h, 07Fh, 07Fh, 004h, 0AAh
-    db 088h, 07Fh, 07Fh, 004h, 0AAh
-    db 088h, 07Fh, 07Fh, 003h, 0ABh
-    db 088h, 07Fh, 07Fh, 0AEh
-    db 088h, 07Fh, 07Fh, 0AEh
-    db 088h, 07Fh, 07Eh, 0AFh
-    db 088h, 07Fh, 07Bh, 0B2h
-    db 088h, 07Fh, 07Bh, 0B2h
-    db 088h, 07Fh, 07Bh, 0B2h
-    db 089h, 07Fh, 079h, 0B3h
-    db 08Ch, 07Fh, 073h, 0B6h
-    db 08Ch, 07Fh, 072h, 0B7h
-    db 08Ch, 07Fh, 06Fh, 0BAh
-    db 08Ch, 07Fh, 06Fh, 0BAh
-    db 08Ch, 07Fh, 06Eh, 0BBh
-    db 089h, 07Fh, 06Eh, 0BEh
-    db 081h, 07Fh, 075h, 0BFh
-    db 07Fh, 073h, 0C2h
-    db 07Fh, 06Fh, 0C6h
-    db 07Fh, 06Fh, 0C6h
-    db 07Fh, 06Fh, 0C6h
-    db 07Fh, 06Fh, 0C6h
-    db 07Fh, 06Eh, 0C7h
-    db 07Fh, 06Bh, 0CAh
-    db 07Fh, 06Bh, 0CAh
-    db 07Fh, 06Bh, 0CAh
-    db 07Fh, 06Bh, 0CAh
-    db 07Fh, 06Bh, 0C7h, 003h
-    db 07Fh, 06Bh, 0C3h, 007h
-    db 07Fh, 06Bh, 0C2h, 008h
-    db 07Fh, 06Bh, 0C2h, 008h
-    db 07Fh, 06Ah, 0C3h, 008h
-    db 07Fh, 067h, 0C2h, 00Ch
-    db 07Fh, 066h, 0C0h, 00Fh
-    db 07Fh, 063h, 0C2h, 010h
-    db 07Fh, 05Fh, 0C3h, 013h
-    db 07Fh, 05Bh, 0C6h, 014h
-    db 07Fh, 057h, 0CAh, 014h
-    db 07Fh, 053h, 0CEh, 014h
-    db 07Fh, 052h, 0CFh, 014h
-    db 07Fh, 04Fh, 0CFh, 017h
-    db 07Fh, 04Eh, 0CFh, 018h
-    db 07Fh, 04Bh, 0D2h, 018h
-    db 07Fh, 04Bh, 0D2h, 018h
-    db 07Fh, 04Ah, 0D0h, 01Bh
-    db 07Fh, 047h, 0D2h, 01Ch
-    db 07Fh, 047h, 0D2h, 01Ch
-    db 085h, 07Fh, 042h, 0D2h, 01Ch
-    db 08Dh, 07Fh, 03Ah, 0CFh, 01Fh
-    db 090h, 07Fh, 037h, 0CEh, 020h
-    db 094h, 07Fh, 033h, 0CEh, 020h
-    db 094h, 07Fh, 033h, 0CEh, 020h
-    db 094h, 07Fh, 033h, 0CEh, 020h
-    db 094h, 07Fh, 033h, 0CEh, 020h
-    db 094h, 07Fh, 032h, 0CFh, 020h
-    db 094h, 07Fh, 02Fh, 0D2h, 020h
-    db 091h, 07Fh, 032h, 0D3h, 01Fh
-    db 090h, 07Fh, 033h, 0D6h, 01Ch
-    db 090h, 07Fh, 033h, 0DAh, 018h
-    db 090h, 07Fh, 032h, 0DBh, 018h
-    db 090h, 07Fh, 02Fh, 0DEh, 018h
-    db 090h, 07Fh, 02Bh, 0E2h, 018h
-    db 090h, 07Fh, 027h, 0E6h, 018h
-    db 091h, 07Fh, 022h, 0E7h, 01Bh
-    db 094h, 07Fh, 01Fh, 0E6h, 01Ch
-    db 098h, 07Fh, 01Ah, 0E7h, 01Ch
-    db 099h, 07Fh, 016h, 0E6h, 020h
-    db 09Ch, 07Fh, 012h, 0E3h, 024h
-    db 09Ch, 07Fh, 00Fh, 0E2h, 028h
-    db 09Ch, 07Fh, 00Fh, 0DEh, 02Ch
-    db 09Ch, 07Fh, 00Fh, 0DAh, 030h
-    db 09Ch, 07Fh, 00Eh, 0D7h, 034h
-    db 09Ch, 07Fh, 00Bh, 0D6h, 038h
-    db 09Ch, 07Fh, 00Ah, 0D4h, 03Bh
-    db 099h, 07Fh, 00Ah, 0D6h, 03Ch
-    db 098h, 07Fh, 007h, 0DAh, 03Ch
-    db 098h, 07Fh, 003h, 0DEh, 03Ch
-    db 098h, 07Fh, 002h, 0DFh, 03Ch
-    db 098h, 07Eh, 0E2h, 03Ch
-    db 094h, 07Fh, 002h, 0E3h, 03Ch
-    db 091h, 07Fh, 002h, 0E2h, 040h
-    db 090h, 07Fh, 003h, 0DEh, 044h
-    db 08Ch, 07Fh, 007h, 0DBh, 047h
-    db 089h, 07Fh, 00Ah, 0DAh, 048h
-    db 081h, 07Fh, 012h, 0D7h, 04Bh
-    db 07Fh, 013h, 0CFh, 053h
-    db 07Fh, 013h, 0CBh, 057h
-    db 07Fh, 013h, 0C3h, 05Fh
-    db 07Fh, 013h, 0BFh, 063h
-    db 07Fh, 013h, 0BEh, 064h
-    db 07Fh, 013h, 0BBh, 067h
-    db 07Fh, 013h, 0BAh, 068h
-    db 07Fh, 016h, 0B8h, 067h
-    db 07Fh, 017h, 0BAh, 064h
-    db 07Fh, 017h, 0BEh, 060h
-    db 07Fh, 01Ah, 0BCh, 05Fh
-    db 07Fh, 017h, 0C2h, 05Ch
-    db 07Fh, 017h, 0C3h, 05Bh
-    db 07Fh, 017h, 0C6h, 058h
-    db 07Fh, 017h, 0C6h, 058h
-    db 07Fh, 017h, 0C6h, 058h
-    db 07Fh, 017h, 0C7h, 057h
-    db 07Fh, 017h, 0CAh, 054h
-    db 07Fh, 017h, 0CAh, 054h
-    db 07Fh, 017h, 0CAh, 054h
-    db 07Fh, 017h, 0CBh, 053h
-    db 07Fh, 017h, 0CEh, 050h
-    db 07Fh, 017h, 0CEh, 050h
-    db 07Fh, 017h, 0CEh, 050h
-    db 07Fh, 019h, 0CCh, 050h
-    db 07Fh, 019h, 0CCh, 050h
-    db 07Fh, 019h, 0CCh, 050h
-    db 07Fh, 019h, 0CCh, 050h
-    db 07Fh, 019h, 0CBh, 051h
-    db 07Fh, 019h, 0C9h, 053h
-    db 07Fh, 019h, 0C8h, 054h
-    db 07Fh, 019h, 0C5h, 057h
-    db 07Fh, 019h, 0C5h, 057h
-    db 07Fh, 019h, 0C5h, 057h
-    db 07Fh, 019h, 0C5h, 057h
-    db 07Fh, 019h, 0C5h, 057h
-    db 07Fh, 019h, 0C5h, 057h
-    db 084h, 07Fh, 015h, 0C5h, 057h
-    db 088h, 07Fh, 011h, 0C5h, 057h
-    db 08Ch, 07Fh, 00Dh, 0C5h, 057h
-    db 090h, 07Fh, 009h, 0C5h, 057h
-    db 090h, 07Fh, 009h, 0C5h, 057h
-    db 090h, 07Fh, 009h, 0C5h, 057h
-    db 090h, 07Fh, 009h, 0C5h, 057h
-    db 090h, 07Fh, 009h, 0C5h, 057h
-    db 090h, 07Fh, 009h, 0C5h, 057h
-    db 090h, 07Fh, 009h, 0C5h, 057h
-    db 090h, 07Fh, 009h, 0C5h, 057h
-    db 090h, 07Fh, 009h, 0C5h, 057h
-    db 090h, 07Fh, 009h, 0C5h, 057h
-    db 08Dh, 07Fh, 00Ch, 0C5h, 057h
-    db 08Ch, 07Fh, 00Dh, 0C5h, 057h
-    db 08Ch, 07Fh, 00Dh, 0C5h, 057h
-    db 08Ch, 07Fh, 00Dh, 0C4h, 058h
-    db 08Ch, 07Fh, 00Dh, 0C4h, 058h
-    db 08Ch, 07Fh, 00Dh, 0C3h, 059h
-    db 08Ch, 07Fh, 00Dh, 0C3h, 059h
-    db 08Ch, 07Fh, 00Dh, 0C2h, 05Ah
-    db 08Ch, 07Fh, 00Eh, 0C1h, 05Ah
-    db 08Dh, 07Fh, 00Dh, 0C0h, 05Bh
-    db 090h, 07Fh, 00Ah, 0C0h, 05Bh
-    db 095h, 07Fh, 006h, 0BEh, 05Ch
-    db 09Dh, 07Dh, 0BEh, 05Ah, 082h
-    db 0A0h, 07Ah, 0BDh, 05Bh, 082h
-    db 0A4h, 076h, 0BDh, 05Bh, 082h
-    db 0A4h, 077h, 0BBh, 05Ch, 082h
-    db 0A4h, 077h, 0BBh, 05Ch, 082h
-    db 0A4h, 078h, 0B9h, 05Dh, 082h
-    db 0A4h, 078h, 0B8h, 060h
-    db 0A4h, 079h, 0B7h, 060h
-    db 0A4h, 079h, 0B8h, 05Fh
-    db 0A4h, 079h, 0B8h, 05Fh
-    db 0A4h, 07Ah, 0B7h, 05Fh
-    db 0A4h, 07Ah, 0B8h, 05Eh
-    db 0A4h, 07Bh, 0B7h, 05Eh
-    db 0A4h, 07Bh, 0B8h, 05Dh
-    db 0A4h, 07Ch, 0B7h, 05Dh
-    db 0A4h, 07Ch, 0B7h, 05Dh
-    db 0A4h, 07Dh, 0B6h, 05Dh
-    db 0A1h, 07Fh, 001h, 0B7h, 05Ch
-    db 0A0h, 07Fh, 003h, 0B6h, 05Ch
-    db 09Dh, 07Fh, 006h, 0B7h, 05Bh
-    db 095h, 07Fh, 00Fh, 0B6h, 05Bh
-    db 090h, 07Fh, 014h, 0B7h, 05Ah
-    db 08Ch, 07Fh, 019h, 0B6h, 058h, 082h
-    db 088h, 07Fh, 01Dh, 0B6h, 054h, 086h
-    db 084h, 07Fh, 022h, 0B6h, 04Fh, 08Ah
-    db 081h, 07Fh, 025h, 0B6h, 04Bh, 08Eh
-    db 07Fh, 027h, 0B5h, 047h, 092h
-    db 07Fh, 027h, 0B5h, 043h, 096h
-    db 07Fh, 027h, 0B5h, 042h, 097h
-    db 07Fh, 028h, 0B4h, 03Fh, 09Ah
-    db 07Fh, 028h, 0B4h, 03Bh, 09Eh
-    db 07Fh, 029h, 0B3h, 03Bh, 09Eh
-    db 081h, 07Fh, 028h, 0B3h, 03Bh, 09Eh
+    db 08Ah, 07Fh, 07Fh, 002h, 0AAh
+    db 08Ah, 07Fh, 07Fh, 006h, 0A6h
+    db 08Ah, 07Fh, 07Fh, 00Ah, 0A2h
+    db 08Ah, 07Fh, 07Fh, 00Eh, 09Eh
+    db 08Ah, 07Fh, 07Fh, 011h, 09Bh
+    db 08Ah, 07Fh, 07Fh, 012h, 09Ah
+    db 089h, 07Fh, 07Fh, 013h, 09Ah
+    db 089h, 07Fh, 07Fh, 013h, 09Ah
+    db 089h, 07Fh, 07Fh, 013h, 09Ah
+    db 089h, 07Fh, 07Fh, 013h, 09Ah
+    db 088h, 07Fh, 07Fh, 014h, 09Ah
+    db 088h, 07Fh, 07Fh, 014h, 09Ah
+    db 088h, 07Fh, 07Fh, 014h, 09Ah
+    db 088h, 07Fh, 07Fh, 014h, 09Ah
+    db 088h, 07Fh, 07Fh, 014h, 09Ah
+    db 087h, 07Fh, 07Fh, 015h, 09Ah
+    db 087h, 07Fh, 07Fh, 015h, 09Ah
+    db 087h, 07Fh, 07Fh, 015h, 09Ah
+    db 088h, 07Fh, 07Fh, 014h, 09Ah
+    db 088h, 07Fh, 07Fh, 014h, 09Ah
+    db 088h, 07Fh, 07Fh, 014h, 09Ah
+    db 089h, 07Fh, 07Fh, 013h, 09Ah
+    db 089h, 07Fh, 07Fh, 013h, 09Ah
+    db 08Ah, 07Fh, 07Fh, 015h, 097h
+    db 08Ah, 07Fh, 07Fh, 016h, 096h
+    db 08Ah, 07Fh, 07Fh, 017h, 095h
+    db 08Ah, 07Fh, 07Fh, 017h, 095h
+    db 08Ah, 07Fh, 07Fh, 018h, 094h
+    db 08Ch, 07Fh, 07Fh, 016h, 094h
+    db 08Dh, 07Fh, 07Fh, 016h, 093h
+    db 090h, 07Fh, 07Fh, 013h, 093h
+    db 094h, 07Fh, 07Fh, 00Fh, 093h
+    db 095h, 07Fh, 07Fh, 00Eh, 093h
+    db 098h, 07Fh, 07Fh, 00Ch, 092h
+    db 098h, 07Fh, 07Fh, 00Ch, 092h
+    db 098h, 07Fh, 07Fh, 00Ch, 092h
+    db 098h, 07Fh, 07Fh, 00Ch, 092h
+    db 098h, 07Fh, 07Fh, 00Ch, 092h
+    db 098h, 07Fh, 07Fh, 00Ch, 092h
+    db 094h, 07Fh, 07Fh, 010h, 092h
+    db 090h, 07Fh, 07Fh, 014h, 092h
+    db 08Dh, 07Fh, 07Fh, 017h, 092h
+    db 08Ch, 07Fh, 07Fh, 018h, 092h
+    db 08Ch, 07Fh, 07Fh, 018h, 092h
+    db 08Ch, 07Fh, 07Fh, 019h, 091h
+    db 08Ch, 07Fh, 07Fh, 019h, 091h
+    db 08Dh, 07Fh, 07Fh, 018h, 091h
+    db 090h, 07Fh, 07Fh, 015h, 091h
+    db 091h, 07Fh, 07Fh, 015h, 090h
+    db 094h, 07Fh, 07Fh, 012h, 090h
+    db 095h, 07Fh, 07Fh, 012h, 08Fh
+    db 098h, 07Fh, 07Fh, 00Fh, 08Fh
+    db 09Ch, 07Fh, 07Fh, 00Bh, 08Fh
+    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
+    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
+    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
+    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
+    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
+    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
+    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
+    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
+    db 0A0h, 07Fh, 07Fh, 008h, 08Eh
+    db 09Ch, 07Fh, 07Fh, 00Ch, 08Eh
+    db 098h, 07Fh, 07Fh, 010h, 08Eh
+    db 095h, 07Fh, 07Fh, 013h, 08Eh
+    db 094h, 07Fh, 07Fh, 014h, 08Eh
+    db 094h, 07Fh, 07Fh, 014h, 08Eh
+    db 094h, 07Fh, 07Fh, 014h, 08Eh
+    db 094h, 07Fh, 07Fh, 014h, 08Eh
+    db 091h, 07Fh, 07Fh, 017h, 08Eh
+    db 090h, 07Fh, 07Fh, 018h, 08Eh
+    db 090h, 07Fh, 07Fh, 018h, 08Eh
+    db 08Dh, 07Fh, 07Fh, 01Bh, 08Eh
+    db 08Ch, 07Fh, 07Fh, 01Ch, 08Eh
+    db 08Ch, 07Fh, 07Fh, 01Bh, 08Fh
+    db 08Ch, 07Fh, 07Fh, 01Bh, 08Fh
+    db 089h, 07Fh, 07Fh, 01Eh, 08Fh
+    db 088h, 07Fh, 07Fh, 01Fh, 08Fh
+    db 088h, 07Fh, 07Fh, 01Eh, 090h
+    db 088h, 07Fh, 07Fh, 01Eh, 090h
+    db 088h, 07Fh, 07Fh, 01Eh, 090h
+    db 088h, 07Fh, 07Fh, 01Eh, 090h
+    db 088h, 07Fh, 07Fh, 01Eh, 090h
+    db 088h, 07Fh, 07Fh, 01Eh, 090h
+    db 088h, 07Fh, 07Fh, 01Eh, 090h
+    db 088h, 07Fh, 07Fh, 01Dh, 091h
+    db 088h, 07Fh, 07Fh, 01Dh, 091h
+    db 088h, 07Fh, 07Fh, 01Dh, 091h
+    db 088h, 07Fh, 07Fh, 01Dh, 091h
+    db 088h, 07Fh, 07Fh, 01Dh, 091h
+    db 088h, 07Fh, 07Fh, 01Dh, 091h
+    db 088h, 07Fh, 07Fh, 01Dh, 091h
+    db 088h, 07Fh, 07Fh, 01Dh, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 08Ch, 07Fh, 07Fh, 019h, 091h
+    db 08Ch, 07Fh, 07Fh, 019h, 091h
+    db 08Ch, 07Fh, 07Fh, 019h, 091h
+    db 08Ch, 07Fh, 07Fh, 019h, 091h
+    db 08Ch, 07Fh, 07Fh, 019h, 091h
+    db 089h, 07Fh, 07Fh, 01Ch, 091h
+    db 088h, 07Fh, 07Fh, 01Eh, 090h
+    db 087h, 07Fh, 07Fh, 01Fh, 090h
+    db 087h, 07Fh, 07Fh, 01Fh, 090h
+    db 086h, 07Fh, 07Fh, 020h, 090h
+    db 086h, 07Fh, 07Fh, 021h, 08Fh
+    db 086h, 07Fh, 07Fh, 021h, 08Fh
+    db 085h, 07Fh, 07Fh, 022h, 08Fh
+    db 085h, 07Fh, 07Fh, 022h, 08Fh
+    db 085h, 07Fh, 07Fh, 023h, 08Eh
+    db 085h, 07Fh, 07Fh, 023h, 08Eh
+    db 085h, 07Fh, 07Fh, 023h, 08Eh
+    db 085h, 07Fh, 07Fh, 023h, 08Eh
+    db 085h, 07Fh, 07Fh, 023h, 08Eh
+    db 085h, 07Fh, 07Fh, 023h, 08Eh
+    db 085h, 07Fh, 07Fh, 023h, 08Eh
+    db 085h, 07Fh, 07Fh, 023h, 08Eh
+    db 085h, 07Fh, 07Fh, 023h, 08Eh
+    db 085h, 07Fh, 07Fh, 023h, 08Eh
+    db 085h, 07Fh, 07Fh, 024h, 08Dh
+    db 085h, 07Fh, 07Fh, 024h, 08Dh
+    db 085h, 07Fh, 07Fh, 024h, 08Dh
+    db 085h, 07Fh, 07Fh, 024h, 08Dh
+    db 085h, 07Fh, 07Fh, 024h, 08Dh
+    db 086h, 07Fh, 07Fh, 023h, 08Dh
+    db 086h, 07Fh, 07Fh, 023h, 08Dh
+    db 086h, 07Fh, 07Fh, 023h, 08Dh
+    db 086h, 07Fh, 07Fh, 023h, 08Dh
+    db 086h, 07Fh, 07Fh, 023h, 08Dh
+    db 087h, 07Fh, 07Fh, 022h, 08Dh
+    db 087h, 07Fh, 07Fh, 022h, 08Dh
+    db 087h, 07Fh, 07Fh, 022h, 08Dh
+    db 087h, 07Fh, 07Fh, 022h, 08Dh
+    db 08Dh, 07Fh, 07Fh, 01Ch, 08Dh
+    db 090h, 07Fh, 07Fh, 019h, 08Dh
+    db 094h, 07Fh, 07Fh, 015h, 08Dh
+    db 094h, 07Fh, 07Fh, 015h, 08Dh
+    db 094h, 07Fh, 07Fh, 015h, 08Dh
+    db 094h, 07Fh, 07Fh, 015h, 08Dh
+    db 094h, 07Fh, 07Fh, 015h, 08Dh
+    db 094h, 07Fh, 07Fh, 014h, 08Eh
+    db 091h, 07Fh, 07Fh, 017h, 08Eh
+    db 090h, 07Fh, 07Fh, 017h, 08Fh
+    db 090h, 07Fh, 07Fh, 017h, 08Fh
+    db 090h, 07Fh, 07Fh, 016h, 090h
+    db 090h, 07Fh, 07Fh, 016h, 090h
+    db 090h, 07Fh, 07Fh, 016h, 090h
+    db 090h, 07Fh, 07Fh, 015h, 091h
+    db 091h, 07Fh, 07Fh, 014h, 091h
+    db 094h, 07Fh, 07Fh, 011h, 091h
+    db 098h, 07Fh, 07Fh, 00Dh, 091h
+    db 099h, 07Fh, 07Fh, 00Ch, 091h
+    db 09Ch, 07Fh, 07Fh, 009h, 091h
+    db 09Ch, 07Fh, 07Fh, 009h, 091h
+    db 09Ch, 07Fh, 07Fh, 009h, 091h
+    db 09Ch, 07Fh, 07Fh, 009h, 091h
+    db 09Ch, 07Fh, 07Fh, 009h, 091h
+    db 09Ch, 07Fh, 07Fh, 009h, 091h
+    db 09Ch, 07Fh, 07Fh, 009h, 091h
+    db 099h, 07Fh, 07Fh, 00Ch, 091h
+    db 098h, 07Fh, 07Fh, 00Dh, 091h
+    db 098h, 07Fh, 07Fh, 00Dh, 091h
+    db 098h, 07Fh, 07Fh, 00Dh, 091h
+    db 098h, 07Fh, 07Fh, 00Dh, 091h
+    db 094h, 07Fh, 07Fh, 011h, 091h
+    db 091h, 07Fh, 002h, 09Bh, 076h, 091h
+    db 090h, 07Fh, 003h, 09Fh, 072h, 091h
+    db 08Ch, 07Fh, 007h, 0A1h, 070h, 091h
+    db 089h, 07Fh, 00Ah, 0A2h, 070h, 090h
+    db 085h, 07Fh, 00Eh, 0A5h, 06Dh, 090h
+    db 085h, 07Fh, 00Eh, 0A7h, 06Bh, 090h
+    db 085h, 07Fh, 00Eh, 0A9h, 06Ah, 08Fh
+    db 085h, 07Fh, 00Eh, 0ABh, 068h, 08Fh
+    db 084h, 07Fh, 00Fh, 0ADh, 066h, 08Fh
+    db 084h, 07Fh, 00Fh, 0B1h, 062h, 08Fh
+    db 084h, 07Fh, 00Fh, 0B2h, 062h, 08Eh
+    db 084h, 07Fh, 00Fh, 0B5h, 05Fh, 08Eh
+    db 083h, 07Fh, 013h, 0B7h, 05Ah, 08Eh
+    db 083h, 07Fh, 014h, 0B7h, 059h, 08Eh
+    db 083h, 07Fh, 014h, 0B9h, 057h, 08Eh
+    db 083h, 07Fh, 017h, 0BAh, 054h, 08Dh
+    db 083h, 07Fh, 014h, 0C0h, 051h, 08Dh
+    db 083h, 07Fh, 014h, 0C1h, 050h, 08Dh
+    db 083h, 07Fh, 014h, 0C6h, 04Bh, 08Dh
+    db 083h, 07Fh, 014h, 0C6h, 04Bh, 08Dh
+    db 083h, 07Fh, 014h, 0C6h, 04Bh, 08Dh
+    db 083h, 07Fh, 014h, 0C7h, 04Ah, 08Dh
+    db 083h, 07Fh, 014h, 0CAh, 047h, 08Dh
+    db 083h, 07Fh, 014h, 0CAh, 047h, 08Dh
+    db 083h, 07Fh, 014h, 0CAh, 047h, 08Dh
+    db 083h, 07Fh, 014h, 0CBh, 046h, 08Dh
+    db 083h, 07Fh, 014h, 0CEh, 043h, 08Dh
+    db 083h, 07Fh, 014h, 0CEh, 043h, 08Dh
+    db 083h, 07Fh, 014h, 0CEh, 043h, 08Dh
+    db 083h, 07Fh, 016h, 0CCh, 042h, 08Eh
+    db 083h, 07Fh, 016h, 0CCh, 042h, 08Eh
+    db 083h, 07Fh, 016h, 0CCh, 042h, 08Eh
+    db 083h, 07Fh, 016h, 0CCh, 042h, 08Eh
+    db 083h, 07Fh, 016h, 0CBh, 042h, 08Fh
+    db 084h, 07Fh, 015h, 0C9h, 044h, 08Fh
+    db 084h, 07Fh, 015h, 0C8h, 045h, 08Fh
+    db 085h, 07Fh, 014h, 0C5h, 048h, 08Fh
+    db 086h, 07Fh, 013h, 0C5h, 047h, 090h
+    db 086h, 07Fh, 013h, 0C5h, 047h, 090h
+    db 087h, 07Fh, 012h, 0C5h, 047h, 090h
+    db 087h, 07Fh, 012h, 0C5h, 047h, 090h
+    db 088h, 07Fh, 011h, 0C5h, 047h, 090h
+    db 089h, 07Fh, 010h, 0C5h, 047h, 090h
+    db 08Ah, 07Fh, 00Fh, 0C5h, 047h, 090h
+    db 08Ch, 07Fh, 00Dh, 0C5h, 047h, 090h
+    db 090h, 07Fh, 009h, 0C5h, 047h, 090h
+    db 090h, 07Fh, 009h, 0C5h, 047h, 090h
+    db 090h, 07Fh, 009h, 0C5h, 047h, 090h
+    db 090h, 07Fh, 009h, 0C5h, 047h, 090h
+    db 090h, 07Fh, 009h, 0C5h, 047h, 090h
+    db 090h, 07Fh, 009h, 0C5h, 047h, 090h
+    db 090h, 07Fh, 009h, 0C5h, 047h, 090h
+    db 090h, 07Fh, 009h, 0C5h, 047h, 090h
+    db 090h, 07Fh, 009h, 0C5h, 047h, 090h
+    db 090h, 07Fh, 009h, 0C5h, 048h, 08Fh
+    db 08Dh, 07Fh, 00Ch, 0C5h, 048h, 08Fh
+    db 08Ch, 07Fh, 00Dh, 0C5h, 049h, 08Eh
+    db 08Ch, 07Fh, 00Dh, 0C5h, 049h, 08Eh
+    db 08Ch, 07Fh, 00Dh, 0C4h, 04Ah, 08Eh
+    db 08Ch, 07Fh, 00Dh, 0C4h, 04Bh, 08Dh
+    db 08Ch, 07Fh, 00Dh, 0C3h, 04Ch, 08Dh
+    db 08Ch, 07Fh, 00Dh, 0C3h, 04Ch, 08Dh
+    db 08Ch, 07Fh, 00Dh, 0C2h, 04Dh, 08Dh
+    db 08Ch, 07Fh, 00Eh, 0C1h, 04Eh, 08Ch
+    db 08Dh, 07Fh, 00Dh, 0C0h, 04Fh, 08Ch
+    db 090h, 07Fh, 00Ah, 0C0h, 050h, 08Bh
+    db 095h, 07Fh, 006h, 0BEh, 051h, 08Bh
+    db 09Dh, 07Dh, 0BEh, 052h, 08Ah
+    db 0A0h, 07Ah, 0BDh, 053h, 08Ah
+    db 0A4h, 076h, 0BDh, 053h, 08Ah
+    db 0A4h, 077h, 0BBh, 054h, 08Ah
+    db 0A4h, 077h, 0BBh, 054h, 08Ah
+    db 0A4h, 078h, 0B9h, 055h, 08Ah
+    db 0A4h, 078h, 0B8h, 056h, 08Ah
+    db 0A4h, 079h, 0B7h, 055h, 08Bh
+    db 0A4h, 079h, 0B8h, 054h, 08Bh
+    db 0A4h, 079h, 0B8h, 054h, 08Bh
+    db 0A4h, 07Ah, 0B7h, 053h, 08Ch
+    db 0A4h, 07Ah, 0B8h, 052h, 08Ch
+    db 0A4h, 07Bh, 0B7h, 052h, 08Ch
+    db 0A4h, 07Bh, 0B8h, 050h, 08Dh
+    db 0A4h, 07Ch, 0B7h, 050h, 08Dh
+    db 0A4h, 07Ch, 0B7h, 050h, 08Dh
+    db 0A4h, 07Dh, 0B6h, 04Fh, 08Eh
+    db 0A1h, 07Fh, 001h, 0B7h, 04Eh, 08Eh
+    db 0A0h, 07Fh, 003h, 0B6h, 04Eh, 08Eh
+    db 09Dh, 07Fh, 006h, 0B7h, 04Dh, 08Eh
+    db 096h, 07Fh, 00Eh, 0B6h, 04Dh, 08Eh
+    db 093h, 07Fh, 011h, 0B7h, 04Ch, 08Eh
+    db 08Dh, 07Fh, 018h, 0B6h, 04Bh, 08Fh
+    db 08Ch, 07Fh, 019h, 0B6h, 04Bh, 08Fh
+    db 08Bh, 07Fh, 01Bh, 0B6h, 049h, 090h
+    db 08Bh, 07Fh, 01Bh, 0B6h, 049h, 090h
+    db 08Ah, 07Fh, 01Dh, 0B5h, 047h, 092h
+    db 08Ah, 07Fh, 01Dh, 0B5h, 043h, 096h
+    db 08Ah, 07Fh, 01Dh, 0B5h, 042h, 097h
+    db 089h, 07Fh, 01Fh, 0B4h, 03Fh, 09Ah
+    db 088h, 07Fh, 020h, 0B4h, 03Bh, 09Eh
+    db 088h, 07Fh, 021h, 0B3h, 03Bh, 09Eh
+    db 087h, 07Fh, 022h, 0B3h, 03Bh, 09Eh
     db 084h, 07Fh, 025h, 0B3h, 03Bh, 09Eh
     db 084h, 07Fh, 026h, 0B2h, 03Bh, 09Eh
     db 084h, 07Fh, 026h, 0B2h, 03Bh, 09Eh
@@ -1663,18 +1663,18 @@ terrain_data:
     db 084h, 07Fh, 027h, 0B1h, 03Bh, 09Eh
     db 084h, 07Fh, 027h, 0B1h, 03Bh, 09Eh
     db 084h, 07Fh, 027h, 0B1h, 03Bh, 09Eh
-    db 081h, 07Fh, 02Bh, 0B0h, 03Bh, 09Eh
-    db 07Fh, 02Ch, 0B0h, 03Bh, 09Eh
-    db 07Fh, 02Ch, 0AFh, 03Ch, 09Eh
-    db 07Fh, 02Ch, 0AFh, 03Ch, 09Eh
-    db 07Fh, 02Ch, 0AEh, 03Dh, 09Eh
-    db 07Fh, 02Ch, 0AEh, 03Dh, 09Eh
-    db 07Fh, 02Ch, 0ADh, 03Eh, 09Eh
-    db 07Fh, 02Ch, 0ADh, 03Eh, 09Eh
-    db 07Fh, 02Ch, 0ACh, 03Fh, 09Eh
-    db 07Fh, 02Ch, 0ABh, 040h, 09Eh
-    db 081h, 07Fh, 02Bh, 0ABh, 043h, 09Bh
-    db 085h, 07Fh, 027h, 0AAh, 045h, 09Ah
+    db 083h, 07Fh, 029h, 0B0h, 03Bh, 09Eh
+    db 083h, 07Fh, 029h, 0B0h, 03Bh, 09Eh
+    db 083h, 07Fh, 029h, 0AFh, 03Ch, 09Eh
+    db 082h, 07Fh, 02Ah, 0AFh, 03Ch, 09Eh
+    db 082h, 07Fh, 02Ah, 0AEh, 03Dh, 09Eh
+    db 081h, 07Fh, 02Bh, 0AEh, 03Dh, 09Eh
+    db 081h, 07Fh, 02Bh, 0ADh, 03Eh, 09Eh
+    db 082h, 07Fh, 02Ah, 0ADh, 03Eh, 09Eh
+    db 082h, 07Fh, 02Ah, 0ACh, 03Fh, 09Eh
+    db 083h, 07Fh, 029h, 0ABh, 040h, 09Eh
+    db 084h, 07Fh, 028h, 0ABh, 043h, 09Bh
+    db 086h, 07Fh, 026h, 0AAh, 045h, 09Ah
     db 091h, 07Fh, 01Bh, 0AAh, 045h, 09Ah
     db 099h, 07Fh, 013h, 0A9h, 046h, 09Ah
     db 0A1h, 07Fh, 00Bh, 0A9h, 046h, 09Ah
@@ -1743,16 +1743,16 @@ terrain_data:
     db 0B8h, 070h, 0A6h, 04Fh, 097h
     db 0B8h, 070h, 0A6h, 050h, 096h
     db 0B8h, 070h, 0A6h, 054h, 092h
-    db 0B8h, 071h, 0A4h, 058h, 08Fh
+    db 0B8h, 071h, 0A4h, 057h, 090h
+    db 0B8h, 071h, 0A4h, 057h, 090h
     db 0B8h, 071h, 0A4h, 059h, 08Eh
-    db 0B8h, 071h, 0A4h, 05Dh, 08Ah
-    db 0B8h, 071h, 0A3h, 061h, 087h
-    db 0B8h, 071h, 0A3h, 062h, 086h
-    db 0B8h, 071h, 0A3h, 062h, 086h
-    db 0B5h, 074h, 0A3h, 061h, 087h
-    db 0ADh, 07Ch, 0A2h, 05Fh, 08Ah
-    db 0B0h, 079h, 0A2h, 05Fh, 08Ah
-    db 0B4h, 075h, 0A2h, 05Eh, 08Bh
+    db 0B8h, 071h, 0A3h, 05Ah, 085h, 002h, 087h
+    db 0B8h, 071h, 0A3h, 05Ah, 087h, 001h, 086h
+    db 0B8h, 071h, 0A3h, 05Ah, 087h, 001h, 086h
+    db 0B5h, 074h, 0A3h, 05Ah, 08Eh
+    db 0ADh, 07Ch, 0A2h, 05Bh, 08Eh
+    db 0B0h, 079h, 0A2h, 05Bh, 08Eh
+    db 0B4h, 075h, 0A2h, 05Ch, 08Dh
     db 0B5h, 074h, 0A2h, 05Bh, 08Eh
     db 0B8h, 071h, 0A2h, 05Ah, 08Fh
     db 0B8h, 071h, 0A2h, 057h, 092h
@@ -1772,219 +1772,219 @@ terrain_data:
     db 0ADh, 079h, 0A1h, 05Fh, 08Eh
     db 0A5h, 07Fh, 002h, 0A0h, 060h, 08Eh
     db 0A1h, 07Fh, 006h, 0A0h, 060h, 08Eh
-    db 0A0h, 07Fh, 007h, 0A0h, 060h, 08Eh
-    db 0A0h, 07Fh, 006h, 0A0h, 061h, 08Eh
-    db 09Ch, 07Fh, 00Ah, 0A0h, 061h, 08Eh
-    db 099h, 07Fh, 00Dh, 0A0h, 061h, 08Eh
-    db 091h, 07Fh, 015h, 0A0h, 064h, 08Bh
-    db 094h, 07Fh, 012h, 09Fh, 066h, 08Ah
-    db 098h, 07Fh, 00Dh, 0A0h, 06Ah, 086h
-    db 09Ch, 07Fh, 009h, 0A0h, 06Eh, 082h
-    db 0A0h, 07Fh, 005h, 0A0h, 070h
-    db 0A4h, 07Fh, 0A1h, 070h
-    db 0A8h, 07Bh, 0A1h, 070h
-    db 0A8h, 07Bh, 0A1h, 070h
-    db 0A8h, 07Bh, 0A1h, 070h
-    db 0A8h, 07Bh, 0A1h, 070h
-    db 0A8h, 07Bh, 0A1h, 070h
-    db 0A4h, 07Fh, 0A2h, 06Fh
-    db 0A1h, 07Fh, 002h, 0A5h, 066h, 087h
-    db 0A4h, 07Eh, 0A5h, 063h, 08Ah
-    db 0A4h, 07Eh, 0A6h, 062h, 08Ah
-    db 0A4h, 07Eh, 0A7h, 061h, 08Ah
-    db 0A4h, 07Eh, 0A8h, 060h, 08Ah
-    db 0A4h, 07Eh, 0A9h, 062h, 087h
-    db 0A1h, 07Fh, 002h, 0AAh, 062h, 086h
-    db 0A0h, 07Fh, 003h, 0ABh, 065h, 082h
-    db 0A0h, 07Fh, 003h, 0ACh, 066h
-    db 0A0h, 07Fh, 004h, 0ACh, 065h
-    db 09Dh, 07Fh, 008h, 0ABh, 065h
-    db 095h, 07Fh, 010h, 0ACh, 064h
-    db 090h, 07Fh, 015h, 0ACh, 064h
-    db 08Ch, 07Fh, 019h, 0ADh, 063h
-    db 089h, 07Fh, 01Ch, 0ADh, 063h
-    db 088h, 07Fh, 01Ch, 0AEh, 063h
-    db 084h, 07Fh, 01Fh, 0AFh, 063h
-    db 07Fh, 022h, 0B0h, 063h
-    db 07Fh, 021h, 0B1h, 063h
-    db 07Fh, 020h, 0B1h, 064h
-    db 07Fh, 01Fh, 0B2h, 064h
-    db 07Fh, 01Eh, 0B3h, 064h
-    db 07Fh, 01Dh, 0B4h, 062h, 082h
-    db 07Fh, 01Ch, 0B4h, 063h, 082h
-    db 07Fh, 01Ch, 0B4h, 062h, 083h
-    db 07Fh, 01Ah, 0B6h, 05Fh, 086h
-    db 07Fh, 01Ah, 0B5h, 060h, 086h
-    db 085h, 07Fh, 015h, 0B5h, 060h, 086h
-    db 088h, 07Fh, 012h, 0B4h, 061h, 086h
-    db 08Ch, 07Fh, 00Eh, 0B3h, 062h, 086h
-    db 090h, 07Fh, 00Ah, 0B3h, 062h, 086h
-    db 091h, 07Fh, 009h, 0B2h, 063h, 086h
-    db 095h, 07Fh, 07Fh, 01Bh, 086h
-    db 0A5h, 07Fh, 07Fh, 00Eh, 083h
-    db 0A8h, 07Fh, 07Fh, 00Ch, 082h
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0ADh, 07Fh, 07Fh, 009h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0B1h, 07Fh, 07Fh, 003h, 082h
-    db 0B4h, 07Fh, 07Fh, 082h
-    db 0B5h, 07Fh, 07Eh, 082h
-    db 0B8h, 07Fh, 07Bh, 082h
-    db 0BCh, 07Fh, 077h, 082h
-    db 0BCh, 07Fh, 077h, 082h
-    db 0B5h, 07Fh, 07Eh, 082h
-    db 0B4h, 07Fh, 07Fh, 002h
-    db 0B4h, 07Fh, 07Fh, 002h
-    db 0B1h, 07Fh, 07Fh, 005h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0A9h, 07Fh, 07Fh, 00Dh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Ch, 082h
-    db 0A8h, 07Fh, 07Fh, 00Ch, 082h
-    db 0A8h, 07Fh, 07Fh, 00Bh, 083h
-    db 0A8h, 07Fh, 07Fh, 008h, 086h
-    db 0A9h, 07Fh, 07Fh, 006h, 087h
-    db 0ACh, 07Fh, 07Fh, 08Ah
-    db 0ACh, 07Fh, 07Eh, 08Bh
-    db 0ADh, 07Fh, 07Ah, 08Eh
-    db 0B4h, 07Fh, 072h, 08Fh
-    db 0B5h, 07Fh, 06Eh, 092h
-    db 0BDh, 07Fh, 066h, 092h
-    db 0C4h, 07Fh, 05Eh, 093h
-    db 0BDh, 07Fh, 062h, 096h
-    db 0B8h, 07Fh, 067h, 096h
-    db 0B5h, 07Fh, 06Ah, 096h
-    db 0ADh, 07Fh, 072h, 096h
-    db 0ACh, 07Fh, 073h, 096h
-    db 0ACh, 07Fh, 073h, 096h
-    db 0A8h, 07Fh, 07Ah, 093h
-    db 0A4h, 07Fh, 07Fh, 092h
-    db 0A0h, 07Fh, 07Fh, 007h, 08Fh
-    db 09Ch, 07Fh, 07Fh, 00Ch, 08Eh
-    db 098h, 07Fh, 07Fh, 013h, 08Bh
-    db 094h, 07Fh, 07Fh, 018h, 08Ah
-    db 091h, 07Fh, 07Fh, 01Bh, 08Ah
-    db 090h, 07Fh, 07Fh, 01Bh, 08Bh
-    db 090h, 07Fh, 07Fh, 018h, 08Eh
-    db 090h, 07Fh, 07Fh, 017h, 08Fh
-    db 091h, 07Fh, 07Fh, 013h, 092h
-    db 094h, 07Fh, 07Fh, 010h, 092h
-    db 094h, 07Fh, 07Fh, 010h, 092h
-    db 095h, 07Fh, 07Fh, 00Fh, 092h
-    db 098h, 07Fh, 07Fh, 00Ch, 092h
-    db 098h, 07Fh, 07Fh, 010h, 08Eh
-    db 098h, 07Fh, 07Fh, 014h, 08Ah
-    db 098h, 07Fh, 07Fh, 017h, 087h
-    db 098h, 07Fh, 07Fh, 018h, 086h
-    db 098h, 07Fh, 07Fh, 01Bh, 083h
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 098h, 07Fh, 07Fh, 01Bh, 083h
-    db 098h, 07Fh, 07Fh, 018h, 086h
-    db 098h, 07Fh, 07Fh, 014h, 08Ah
-    db 098h, 07Fh, 07Fh, 010h, 08Eh
-    db 098h, 07Fh, 07Fh, 00Ch, 092h
-    db 098h, 07Fh, 07Fh, 008h, 096h
-    db 098h, 07Fh, 07Fh, 004h, 09Ah
-    db 098h, 07Fh, 07Fh, 09Eh
-    db 098h, 07Fh, 07Bh, 0A2h
-    db 098h, 07Fh, 07Bh, 0A2h
-    db 098h, 07Fh, 07Bh, 0A2h
-    db 095h, 07Fh, 07Eh, 0A2h
-    db 094h, 07Fh, 07Fh, 004h, 09Eh
-    db 094h, 07Fh, 07Fh, 008h, 09Ah
-    db 094h, 07Fh, 07Fh, 00Bh, 097h
-    db 090h, 07Fh, 07Fh, 010h, 096h
-    db 08Dh, 07Fh, 07Fh, 017h, 092h
-    db 085h, 07Fh, 07Fh, 022h, 08Fh
-    db 081h, 07Fh, 07Fh, 027h, 08Eh
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 033h, 083h
-    db 081h, 07Fh, 07Fh, 033h, 082h
-    db 084h, 07Fh, 07Fh, 030h, 082h
-    db 085h, 07Fh, 07Fh, 02Fh, 082h
-    db 088h, 07Fh, 07Fh, 02Ch, 082h
-    db 08Dh, 07Fh, 07Fh, 027h, 082h
-    db 099h, 07Fh, 07Fh, 01Bh, 082h
-    db 0A1h, 07Fh, 07Fh, 013h, 082h
-    db 0A4h, 07Fh, 07Fh, 010h, 082h
-    db 0A8h, 07Fh, 07Fh, 00Ch, 082h
-    db 0A8h, 07Fh, 07Fh, 00Ch, 082h
-    db 0A8h, 07Fh, 07Fh, 00Bh, 083h
-    db 0A8h, 07Fh, 07Fh, 007h, 087h
-    db 0A8h, 07Fh, 07Eh, 08Fh
-    db 0A8h, 07Fh, 076h, 097h
-    db 0A8h, 07Fh, 06Eh, 09Fh
-    db 0A8h, 07Fh, 062h, 0ABh
-    db 0A8h, 07Fh, 052h, 0BBh
-    db 0A8h, 07Fh, 047h, 0C6h
-    db 0A8h, 07Fh, 046h, 0C7h
-    db 0A8h, 07Fh, 044h, 0C9h
-    db 0A8h, 07Fh, 043h, 0CAh
-    db 0A8h, 07Fh, 041h, 0CCh
-    db 0A5h, 07Fh, 041h, 0CFh
-    db 0A4h, 07Fh, 03Fh, 0D2h
-    db 0A4h, 07Fh, 03Ah, 0D7h
-    db 0A4h, 07Fh, 038h, 0D9h
-    db 0A4h, 07Fh, 037h, 0DAh
-    db 0A1h, 07Fh, 039h, 0DBh
-    db 0A0h, 07Fh, 03Ah, 0DBh
-    db 09Dh, 07Fh, 03Dh, 0DBh
-    db 091h, 07Fh, 049h, 0DBh
-    db 089h, 07Fh, 051h, 0DBh
-    db 088h, 07Fh, 052h, 0DBh
-    db 085h, 07Fh, 055h, 0DBh
-    db 084h, 07Fh, 056h, 0DBh
-    db 084h, 07Fh, 055h, 0DCh
-    db 084h, 07Fh, 055h, 0DCh
-    db 084h, 07Fh, 055h, 0DCh
-    db 084h, 07Fh, 054h, 0DDh
-    db 084h, 07Fh, 054h, 0DDh
-    db 081h, 07Fh, 057h, 0DDh
-    db 07Fh, 057h, 0DEh
-    db 07Fh, 057h, 0DEh
-    db 07Fh, 056h, 0DFh
-    db 07Fh, 055h, 0E0h
-    db 07Fh, 055h, 0E0h
-    db 07Fh, 054h, 0E1h
-    db 07Fh, 053h, 0E2h
-    db 07Fh, 052h, 0E3h
-    db 07Fh, 051h, 0E4h
-    db 07Fh, 050h, 0E5h
-    db 07Fh, 04Fh, 0E6h
-    db 07Fh, 04Eh, 0E7h
-    db 07Fh, 04Ch, 0E9h
-    db 07Fh, 04Bh, 0EAh
-    db 07Fh, 049h, 0ECh
-    db 07Fh, 048h, 0EDh
-    db 07Fh, 047h, 0EEh
-    db 07Fh, 046h, 0EFh
-    db 07Fh, 046h, 0EFh
-    db 07Fh, 045h, 0F0h
-    db 07Fh, 044h, 0F1h
-    db 07Fh, 043h, 0F2h
-    db 07Fh, 042h, 0F3h
-    db 07Fh, 041h, 0F4h
-    db 07Fh, 041h, 0F4h
-    db 07Fh, 042h, 0F3h
-    db 084h, 07Fh, 03Fh, 0F2h
-    db 084h, 07Fh, 042h, 0EFh
-    db 084h, 07Fh, 043h, 0EEh
-    db 084h, 07Fh, 047h, 0EAh
-    db 084h, 07Fh, 04Bh, 0E6h
-    db 084h, 07Fh, 04Fh, 0E2h
-    db 084h, 07Fh, 053h, 0DEh
-    db 084h, 07Fh, 056h, 0DBh
-    db 084h, 07Fh, 066h, 0CBh
-    db 081h, 07Fh, 06Ah, 0CAh
-    db 07Fh, 06Bh, 0CAh
-    db 07Fh, 06Bh, 0CAh
-    db 07Fh, 06Bh, 0CAh
-    db 07Fh, 06Bh, 0CAh
-    db 07Fh, 06Bh, 0CAh
-    db 081h, 07Fh, 06Ah, 0CAh
-    db 085h, 07Fh, 066h, 0CAh
+    db 0A0h, 07Fh, 007h, 0A0h, 05Fh, 08Fh
+    db 0A0h, 07Fh, 006h, 0A0h, 060h, 08Fh
+    db 09Ch, 07Fh, 00Ah, 0A0h, 060h, 08Fh
+    db 099h, 07Fh, 00Dh, 0A0h, 060h, 08Fh
+    db 091h, 07Fh, 015h, 0A0h, 060h, 08Fh
+    db 094h, 07Fh, 012h, 09Fh, 061h, 08Fh
+    db 098h, 07Fh, 00Dh, 0A0h, 060h, 090h
+    db 09Ch, 07Fh, 009h, 0A0h, 060h, 090h
+    db 0A0h, 07Fh, 005h, 0A0h, 060h, 08Fh, 001h
+    db 0A4h, 07Fh, 0A1h, 060h, 08Fh, 001h
+    db 0A8h, 07Bh, 0A1h, 060h, 090h
+    db 0A8h, 07Bh, 0A1h, 060h, 090h
+    db 0A8h, 07Bh, 0A1h, 05Fh, 091h
+    db 0A8h, 07Bh, 0A1h, 05Fh, 091h
+    db 0A8h, 07Bh, 0A1h, 05Fh, 091h
+    db 0A4h, 07Fh, 0A2h, 05Eh, 091h
+    db 0A1h, 07Fh, 002h, 0A5h, 05Ch, 091h
+    db 0A4h, 07Eh, 0A5h, 05Ch, 091h
+    db 0A4h, 07Eh, 0A6h, 05Bh, 091h
+    db 0A4h, 07Eh, 0A7h, 05Ah, 091h
+    db 0A4h, 07Eh, 0A8h, 059h, 091h
+    db 0A4h, 07Eh, 0A9h, 058h, 091h
+    db 0A1h, 07Fh, 002h, 0AAh, 058h, 090h
+    db 0A0h, 07Fh, 003h, 0ABh, 058h, 08Fh
+    db 0A0h, 07Fh, 003h, 0ACh, 057h, 08Fh
+    db 0A0h, 07Fh, 004h, 0ACh, 056h, 08Fh
+    db 09Dh, 07Fh, 008h, 0ABh, 057h, 08Eh
+    db 095h, 07Fh, 010h, 0ACh, 056h, 08Eh
+    db 090h, 07Fh, 015h, 0ACh, 056h, 08Eh
+    db 08Ch, 07Fh, 019h, 0ADh, 055h, 08Eh
+    db 089h, 07Fh, 01Ch, 0ADh, 055h, 08Eh
+    db 088h, 07Fh, 01Ch, 0AEh, 056h, 08Dh
+    db 084h, 07Fh, 01Fh, 0AFh, 056h, 08Dh
+    db 083h, 07Fh, 01Fh, 0B0h, 056h, 08Dh
+    db 083h, 07Fh, 01Eh, 0B1h, 056h, 08Dh
+    db 083h, 07Fh, 01Dh, 0B1h, 057h, 08Dh
+    db 083h, 07Fh, 01Ch, 0B2h, 057h, 08Dh
+    db 083h, 07Fh, 01Bh, 0B3h, 057h, 08Dh
+    db 083h, 07Fh, 01Ah, 0B4h, 057h, 08Dh
+    db 083h, 07Fh, 019h, 0B4h, 058h, 08Dh
+    db 083h, 07Fh, 019h, 0B4h, 059h, 08Ch
+    db 083h, 07Fh, 017h, 0B6h, 059h, 08Ch
+    db 083h, 07Fh, 017h, 0B6h, 059h, 08Ch
+    db 085h, 07Fh, 015h, 0B7h, 058h, 08Ch
+    db 088h, 07Fh, 012h, 0B7h, 058h, 08Ch
+    db 08Ch, 07Fh, 00Eh, 0B7h, 058h, 08Ch
+    db 090h, 07Fh, 00Ah, 0B8h, 057h, 08Ch
+    db 091h, 07Fh, 009h, 0B8h, 057h, 085h, 001h, 086h
+    db 095h, 07Fh, 005h, 0B9h, 056h, 085h, 001h, 086h
+    db 0A5h, 074h, 0B9h, 056h, 085h, 001h, 086h
+    db 0A8h, 071h, 0B9h, 056h, 085h, 002h, 085h
+    db 0ACh, 06Dh, 0B9h, 056h, 085h, 002h, 085h
+    db 0ADh, 06Ch, 0B9h, 056h, 085h, 002h, 085h
+    db 0B0h, 069h, 0B9h, 056h, 085h, 003h, 084h
+    db 0B1h, 068h, 0B9h, 055h, 086h, 003h, 084h
+    db 0B4h, 065h, 0B9h, 055h, 086h, 003h, 084h
+    db 0B5h, 064h, 0B9h, 055h, 08Dh
+    db 0B8h, 061h, 0B9h, 055h, 085h, 001h, 087h
+    db 0BCh, 05Dh, 0B8h, 056h, 085h, 001h, 087h
+    db 0BCh, 05Dh, 0B8h, 056h, 085h, 001h, 087h
+    db 0B5h, 064h, 0B8h, 056h, 085h, 001h, 087h
+    db 0B4h, 065h, 0B8h, 056h, 085h, 001h, 087h
+    db 0B4h, 065h, 0B7h, 057h, 085h, 001h, 087h
+    db 0B1h, 068h, 0B7h, 057h, 085h, 002h, 086h
+    db 0B0h, 069h, 0B7h, 057h, 085h, 003h, 085h
+    db 0ACh, 06Dh, 0B7h, 057h, 085h, 003h, 085h
+    db 0A9h, 070h, 0B7h, 057h, 085h, 004h, 084h
+    db 0A8h, 071h, 0B7h, 057h, 085h, 004h, 084h
+    db 0A8h, 071h, 0B8h, 056h, 085h, 004h, 084h
+    db 0A8h, 071h, 0B8h, 055h, 086h, 005h, 083h
+    db 0A8h, 071h, 0B8h, 054h, 087h, 005h, 083h
+    db 0A8h, 072h, 0B7h, 054h, 087h, 002h, 086h
+    db 0A9h, 071h, 0B7h, 054h, 087h, 001h, 087h
+    db 0ACh, 06Eh, 0B7h, 053h, 090h
+    db 0ACh, 06Eh, 0B8h, 052h, 090h
+    db 0ADh, 06Eh, 0B7h, 052h, 090h
+    db 0B4h, 067h, 0B7h, 052h, 090h
+    db 0B5h, 066h, 0B7h, 050h, 092h
+    db 0BDh, 05Eh, 0B8h, 04Fh, 092h
+    db 0C4h, 057h, 0B8h, 04Eh, 093h
+    db 0BDh, 05Fh, 0B7h, 04Bh, 096h
+    db 0B8h, 064h, 0B8h, 04Ah, 096h
+    db 0B5h, 067h, 0B8h, 04Ah, 096h
+    db 0ADh, 06Fh, 0B8h, 04Ah, 096h
+    db 0ACh, 071h, 0B8h, 049h, 096h
+    db 0ACh, 071h, 0B8h, 049h, 096h
+    db 0A8h, 075h, 0B9h, 04Bh, 093h
+    db 0A4h, 079h, 0B9h, 04Bh, 093h
+    db 0A0h, 07Eh, 0B8h, 04Bh, 093h
+    db 09Ch, 07Fh, 003h, 0B8h, 04Bh, 093h
+    db 098h, 07Fh, 007h, 0B9h, 04Bh, 092h
+    db 094h, 07Fh, 00Bh, 0B9h, 04Ch, 091h
+    db 091h, 07Fh, 00Fh, 0B8h, 04Ch, 091h
+    db 090h, 07Fh, 010h, 0B9h, 04Ch, 090h
+    db 090h, 07Fh, 010h, 0B9h, 04Ch, 090h
+    db 090h, 07Fh, 011h, 0B8h, 04Ch, 090h
+    db 091h, 07Fh, 010h, 0B8h, 04Ah, 092h
+    db 094h, 07Fh, 00Dh, 0B8h, 04Ah, 092h
+    db 094h, 07Fh, 00Eh, 0B7h, 04Ah, 092h
+    db 095h, 07Fh, 00Dh, 0B8h, 049h, 092h
+    db 098h, 07Fh, 00Ah, 0B8h, 049h, 092h
+    db 098h, 07Fh, 00Bh, 0B7h, 04Ch, 08Fh
+    db 098h, 07Fh, 00Bh, 0B7h, 04Ch, 08Fh
+    db 098h, 07Fh, 00Bh, 0B7h, 04Ch, 087h, 001h, 087h
+    db 098h, 07Fh, 00Bh, 0B7h, 04Ch, 087h, 002h, 086h
+    db 098h, 07Fh, 00Ch, 0B6h, 04Ch, 087h, 005h, 083h
+    db 098h, 07Fh, 00Ch, 0B6h, 04Ch, 087h, 006h, 082h
+    db 098h, 07Fh, 00Ch, 0B6h, 04Ch, 087h, 005h, 083h
+    db 098h, 07Fh, 00Ch, 0B6h, 04Ch, 087h, 002h, 086h
+    db 098h, 07Fh, 00Dh, 0B5h, 04Dh, 08Eh
+    db 098h, 07Fh, 00Dh, 0B5h, 04Dh, 08Eh
+    db 098h, 07Fh, 00Dh, 0B5h, 049h, 092h
+    db 098h, 07Fh, 00Dh, 0B6h, 044h, 096h
+    db 098h, 07Fh, 00Eh, 0B5h, 040h, 09Ah
+    db 098h, 07Fh, 00Eh, 0B5h, 03Ch, 09Eh
+    db 098h, 07Fh, 00Eh, 0B5h, 038h, 0A2h
+    db 098h, 07Fh, 00Eh, 0B5h, 038h, 0A2h
+    db 098h, 07Fh, 00Fh, 0B4h, 038h, 0A2h
+    db 095h, 07Fh, 012h, 0B4h, 038h, 0A2h
+    db 094h, 07Fh, 013h, 0B5h, 03Bh, 09Eh
+    db 094h, 07Fh, 014h, 0B4h, 03Fh, 09Ah
+    db 094h, 07Fh, 014h, 0B4h, 042h, 097h
+    db 090h, 07Fh, 018h, 0B5h, 042h, 096h
+    db 08Dh, 07Fh, 01Bh, 0B5h, 046h, 092h
+    db 087h, 07Fh, 021h, 0B5h, 049h, 08Fh
+    db 088h, 07Fh, 021h, 0B4h, 04Ah, 08Eh
+    db 088h, 07Fh, 021h, 0B5h, 04Bh, 08Ch
+    db 088h, 07Fh, 021h, 0B5h, 04Bh, 085h, 001h, 086h
+    db 089h, 07Fh, 021h, 0B4h, 04Bh, 085h, 004h, 083h
+    db 089h, 07Fh, 021h, 0B4h, 04Bh, 085h, 005h, 082h
+    db 089h, 07Fh, 021h, 0B5h, 04Ah, 085h, 005h, 082h
+    db 089h, 07Fh, 022h, 0B4h, 04Ah, 085h, 005h, 082h
+    db 089h, 07Fh, 022h, 0B5h, 049h, 085h, 005h, 082h
+    db 08Dh, 07Fh, 01Fh, 0B4h, 049h, 085h, 005h, 082h
+    db 099h, 07Fh, 013h, 0B4h, 049h, 085h, 005h, 082h
+    db 0A1h, 07Fh, 00Ch, 0B3h, 049h, 085h, 005h, 082h
+    db 0A4h, 07Fh, 009h, 0B4h, 046h, 087h, 005h, 082h
+    db 0A8h, 07Fh, 006h, 0B3h, 045h, 088h, 005h, 082h
+    db 0A8h, 07Fh, 006h, 0B3h, 044h, 089h, 005h, 082h
+    db 0A8h, 07Fh, 007h, 0B2h, 043h, 08Ah, 004h, 083h
+    db 0A8h, 07Fh, 007h, 0B3h, 041h, 092h
+    db 0A8h, 07Fh, 007h, 0B3h, 040h, 093h
+    db 0A8h, 07Fh, 007h, 0B3h, 03Ch, 097h
+    db 0A8h, 07Fh, 007h, 0B4h, 033h, 09Fh
+    db 0A8h, 07Fh, 008h, 0B3h, 027h, 0ABh
+    db 0A8h, 07Fh, 008h, 0B3h, 017h, 0BBh
+    db 0A8h, 07Fh, 008h, 0B4h, 00Bh, 0C6h
+    db 0A8h, 07Fh, 008h, 0B4h, 00Ah, 0C7h
+    db 0A8h, 07Fh, 008h, 0B5h, 007h, 0C9h
+    db 0A8h, 07Fh, 008h, 0B5h, 006h, 0CAh
+    db 0A8h, 07Fh, 008h, 0B6h, 003h, 0CCh
+    db 0A5h, 07Fh, 00Bh, 0FFh, 086h
+    db 0A4h, 07Fh, 00Ch, 0FFh, 086h
+    db 0A4h, 07Fh, 00Ch, 0FFh, 086h
+    db 0A4h, 07Fh, 00Ch, 0FFh, 086h
+    db 0A4h, 07Fh, 00Ch, 0FFh, 086h
+    db 0A1h, 07Fh, 00Eh, 0FFh, 087h
+    db 0A0h, 07Fh, 00Fh, 0FFh, 087h
+    db 09Dh, 07Fh, 012h, 0FFh, 087h
+    db 091h, 07Fh, 01Eh, 0FFh, 087h
+    db 089h, 07Fh, 026h, 0FFh, 087h
+    db 088h, 07Fh, 027h, 0FFh, 087h
+    db 085h, 07Fh, 02Ah, 0FFh, 087h
+    db 084h, 07Fh, 02Bh, 0FFh, 087h
+    db 084h, 07Fh, 02Bh, 0FFh, 087h
+    db 087h, 07Fh, 028h, 0FFh, 087h
+    db 087h, 07Fh, 028h, 0FFh, 087h
+    db 089h, 07Fh, 026h, 0FFh, 087h
+    db 089h, 07Fh, 026h, 0FFh, 087h
+    db 08Ah, 07Fh, 026h, 0FFh, 086h
+    db 08Bh, 07Fh, 025h, 0FFh, 086h
+    db 08Ch, 07Fh, 024h, 0FFh, 086h
+    db 08Ch, 07Fh, 025h, 0FFh, 085h
+    db 08Ch, 07Fh, 026h, 0FFh, 084h
+    db 08Ch, 07Fh, 027h, 0FFh, 083h
+    db 08Ch, 07Fh, 027h, 0FFh, 083h
+    db 08Ch, 07Fh, 028h, 0FFh, 082h
+    db 08Bh, 07Fh, 029h, 0FFh, 082h
+    db 08Bh, 07Fh, 02Ah, 0FFh, 081h
+    db 08Bh, 07Fh, 02Ah, 0FFh, 081h
+    db 08Ah, 07Fh, 02Ch, 0FFh
+    db 08Ah, 07Fh, 02Dh, 0FEh
+    db 089h, 07Fh, 02Eh, 0FEh
+    db 089h, 07Fh, 02Fh, 0FDh
+    db 089h, 07Fh, 02Fh, 0FDh
+    db 088h, 07Fh, 031h, 0FCh
+    db 088h, 07Fh, 031h, 0FCh
+    db 088h, 07Fh, 032h, 0FBh
+    db 088h, 07Fh, 032h, 0FBh
+    db 087h, 07Fh, 034h, 0FAh
+    db 087h, 07Fh, 034h, 0FAh
+    db 087h, 07Fh, 034h, 0FAh
+    db 087h, 07Fh, 034h, 0FAh
+    db 087h, 07Fh, 035h, 0F9h
+    db 087h, 07Fh, 035h, 0F9h
+    db 086h, 07Fh, 037h, 0F8h
+    db 086h, 07Fh, 037h, 0F8h
+    db 086h, 07Fh, 038h, 085h, 003h, 0EFh
+    db 085h, 07Fh, 042h, 0EEh
+    db 085h, 07Fh, 046h, 0EAh
+    db 085h, 07Fh, 04Ah, 0E6h
+    db 085h, 07Fh, 04Eh, 0E2h
+    db 085h, 07Fh, 052h, 0DEh
+    db 086h, 07Fh, 054h, 0DBh
+    db 086h, 07Fh, 064h, 0CBh
+    db 087h, 07Fh, 064h, 0CAh
+    db 087h, 07Fh, 064h, 0CAh
+    db 088h, 07Fh, 063h, 0CAh
+    db 088h, 07Fh, 063h, 0CAh
+    db 089h, 07Fh, 062h, 0CAh
+    db 08Ah, 07Fh, 061h, 0CAh
+    db 08Bh, 07Fh, 060h, 0CAh
+    db 08Ch, 07Fh, 05Fh, 0CAh
     db 08Dh, 07Fh, 05Eh, 0CAh
     db 095h, 07Fh, 056h, 0CAh
     db 09Dh, 07Fh, 04Eh, 0CAh
@@ -2296,107 +2296,107 @@ terrain_data:
     db 0B5h, 07Fh, 072h, 08Eh
     db 0B4h, 07Fh, 076h, 08Bh
     db 0B0h, 07Fh, 07Bh, 08Ah
-    db 0ADh, 07Fh, 07Fh, 002h, 087h
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0A9h, 07Fh, 07Fh, 00Dh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A5h, 07Fh, 07Fh, 011h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A0h, 07Fh, 07Fh, 016h
-    db 09Dh, 07Fh, 07Fh, 019h
-    db 095h, 07Fh, 07Fh, 021h
-    db 08Dh, 07Fh, 07Fh, 029h
-    db 085h, 07Fh, 07Fh, 031h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 084h, 07Fh, 07Fh, 032h
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 085h, 07Fh, 07Fh, 031h
-    db 084h, 07Fh, 07Fh, 032h
-    db 084h, 07Fh, 07Fh, 032h
-    db 084h, 07Fh, 07Fh, 032h
-    db 085h, 07Fh, 07Fh, 031h
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 089h, 07Fh, 07Fh, 02Dh
-    db 08Ch, 07Fh, 07Fh, 02Ah
-    db 090h, 07Fh, 07Fh, 024h, 082h
-    db 094h, 07Fh, 07Fh, 020h, 082h
-    db 098h, 07Fh, 07Fh, 01Ch, 082h
-    db 09Ch, 07Fh, 07Fh, 018h, 082h
-    db 0A0h, 07Fh, 07Fh, 014h, 082h
-    db 0A4h, 07Fh, 07Fh, 010h, 082h
-    db 0A8h, 07Fh, 07Fh, 00Ch, 082h
-    db 0ACh, 07Fh, 07Fh, 008h, 082h
-    db 0B0h, 07Fh, 07Fh, 004h, 082h
-    db 0B4h, 07Fh, 07Fh, 082h
-    db 0B8h, 07Fh, 07Bh, 082h
-    db 0BCh, 07Fh, 077h, 082h
-    db 0BDh, 07Fh, 076h, 082h
-    db 0C0h, 07Fh, 073h, 082h
-    db 0C1h, 07Fh, 072h, 082h
-    db 0C4h, 07Fh, 071h
-    db 0C4h, 07Fh, 071h
-    db 0C4h, 07Fh, 071h
-    db 0C1h, 07Fh, 074h
-    db 0C0h, 07Fh, 075h
-    db 0C0h, 07Fh, 075h
-    db 0C0h, 07Fh, 075h
-    db 0BCh, 07Fh, 079h
-    db 0B8h, 07Fh, 07Dh
-    db 0B5h, 07Fh, 07Fh, 001h
-    db 0B4h, 07Fh, 07Fh, 002h
-    db 0B1h, 07Fh, 07Fh, 005h
-    db 0B0h, 07Fh, 07Fh, 006h
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0A9h, 07Fh, 07Fh, 00Dh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A5h, 07Fh, 07Fh, 011h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A1h, 07Fh, 07Fh, 015h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A4h, 07Fh, 07Fh, 012h
-    db 0A5h, 07Fh, 07Fh, 011h
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A8h, 07Fh, 07Fh, 00Eh
-    db 0A9h, 07Fh, 07Fh, 00Dh
-    db 0ACh, 07Fh, 07Fh, 00Ah
-    db 0B1h, 07Fh, 07Fh, 005h
-    db 0B9h, 07Fh, 07Ch
-    db 0BCh, 07Fh, 079h
-    db 0C0h, 07Fh, 075h
-    db 0C4h, 07Fh, 071h
-    db 0C5h, 07Fh, 070h
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Dh
-    db 0C8h, 07Fh, 06Bh, 082h
-    db 0C8h, 07Fh, 067h, 086h
-    db 0C8h, 07Fh, 066h, 087h
+    db 0ADh, 07Fh, 07Fh, 089h
+    db 0ACh, 07Fh, 07Fh, 001h, 089h
+    db 0A9h, 07Fh, 07Fh, 004h, 089h
+    db 0A8h, 07Fh, 07Fh, 006h, 088h
+    db 0A5h, 07Fh, 07Fh, 009h, 088h
+    db 0A4h, 07Fh, 07Fh, 00Ah, 088h
+    db 0A4h, 07Fh, 07Fh, 00Ah, 088h
+    db 0A0h, 07Fh, 07Fh, 00Eh, 088h
+    db 09Dh, 07Fh, 07Fh, 011h, 088h
+    db 095h, 07Fh, 07Fh, 019h, 088h
+    db 08Dh, 07Fh, 07Fh, 022h, 087h
+    db 08Ah, 07Fh, 07Fh, 025h, 087h
+    db 089h, 07Fh, 07Fh, 026h, 087h
+    db 089h, 07Fh, 07Fh, 026h, 087h
+    db 089h, 07Fh, 07Fh, 026h, 087h
+    db 088h, 07Fh, 07Fh, 027h, 087h
+    db 088h, 07Fh, 07Fh, 027h, 087h
+    db 088h, 07Fh, 07Fh, 027h, 087h
+    db 088h, 07Fh, 07Fh, 027h, 087h
+    db 088h, 07Fh, 07Fh, 027h, 087h
+    db 088h, 07Fh, 07Fh, 027h, 087h
+    db 088h, 07Fh, 07Fh, 028h, 086h
+    db 088h, 07Fh, 07Fh, 028h, 086h
+    db 089h, 07Fh, 07Fh, 027h, 086h
+    db 089h, 07Fh, 07Fh, 027h, 086h
+    db 08Ah, 07Fh, 07Fh, 026h, 086h
+    db 08Bh, 07Fh, 07Fh, 025h, 086h
+    db 08Ch, 07Fh, 07Fh, 024h, 086h
+    db 08Dh, 07Fh, 07Fh, 023h, 086h
+    db 08Eh, 07Fh, 07Fh, 022h, 086h
+    db 08Fh, 07Fh, 07Fh, 021h, 086h
+    db 08Fh, 07Fh, 07Fh, 021h, 086h
+    db 090h, 07Fh, 07Fh, 020h, 086h
+    db 094h, 07Fh, 07Fh, 01Ch, 086h
+    db 098h, 07Fh, 07Fh, 018h, 086h
+    db 09Ch, 07Fh, 07Fh, 014h, 086h
+    db 0A0h, 07Fh, 07Fh, 010h, 086h
+    db 0A4h, 07Fh, 07Fh, 00Ch, 086h
+    db 0A8h, 07Fh, 07Fh, 008h, 086h
+    db 0ACh, 07Fh, 07Fh, 005h, 085h
+    db 0B0h, 07Fh, 07Fh, 001h, 085h
+    db 0B4h, 07Fh, 07Ch, 085h
+    db 0B8h, 07Fh, 078h, 085h
+    db 0BCh, 07Fh, 074h, 085h
+    db 0BDh, 07Fh, 073h, 085h
+    db 0C0h, 07Fh, 070h, 085h
+    db 0C1h, 07Fh, 06Fh, 085h
+    db 0C4h, 07Fh, 06Ch, 085h
+    db 0C4h, 07Fh, 06Ch, 085h
+    db 0C4h, 07Fh, 06Ch, 085h
+    db 0C1h, 07Fh, 06Fh, 085h
+    db 0C0h, 07Fh, 070h, 085h
+    db 0C0h, 07Fh, 070h, 085h
+    db 0C0h, 07Fh, 070h, 085h
+    db 0BCh, 07Fh, 074h, 085h
+    db 0B8h, 07Fh, 078h, 085h
+    db 0B5h, 07Fh, 07Bh, 085h
+    db 0B4h, 07Fh, 07Ch, 085h
+    db 0B1h, 07Fh, 07Fh, 085h
+    db 0B0h, 07Fh, 07Fh, 001h, 085h
+    db 0ACh, 07Fh, 07Fh, 005h, 085h
+    db 0A9h, 07Fh, 07Fh, 008h, 085h
+    db 0A8h, 07Fh, 07Fh, 009h, 085h
+    db 0A8h, 07Fh, 07Fh, 008h, 086h
+    db 0A5h, 07Fh, 07Fh, 00Bh, 086h
+    db 0A4h, 07Fh, 07Fh, 00Ch, 086h
+    db 0A4h, 07Fh, 07Fh, 00Ch, 086h
+    db 0A4h, 07Fh, 07Fh, 00Ch, 086h
+    db 0A1h, 07Fh, 07Fh, 00Fh, 086h
+    db 0A4h, 07Fh, 07Fh, 00Bh, 087h
+    db 0A4h, 07Fh, 07Fh, 00Bh, 087h
+    db 0A5h, 07Fh, 07Fh, 00Ah, 087h
+    db 0A8h, 07Fh, 07Fh, 007h, 087h
+    db 0A8h, 07Fh, 07Fh, 007h, 087h
+    db 0A8h, 07Fh, 07Fh, 007h, 087h
+    db 0A8h, 07Fh, 07Fh, 006h, 088h
+    db 0A9h, 07Fh, 07Fh, 005h, 088h
+    db 0ACh, 07Fh, 07Fh, 002h, 088h
+    db 0B1h, 07Fh, 07Ch, 088h
+    db 0B9h, 07Fh, 073h, 089h
+    db 0BCh, 07Fh, 070h, 089h
+    db 0C0h, 07Fh, 06Ch, 089h
     db 0C4h, 07Fh, 067h, 08Ah
-    db 0C0h, 07Fh, 066h, 08Fh
+    db 0C5h, 07Fh, 066h, 08Ah
+    db 0C8h, 07Fh, 063h, 08Ah
+    db 0C8h, 07Fh, 063h, 08Ah
+    db 0C8h, 07Fh, 062h, 08Bh
+    db 0C8h, 07Fh, 062h, 08Bh
+    db 0C8h, 07Fh, 062h, 08Bh
+    db 0C8h, 07Fh, 061h, 08Ch
+    db 0C8h, 07Fh, 060h, 08Dh
+    db 0C8h, 07Fh, 060h, 08Dh
+    db 0C8h, 07Fh, 05Fh, 08Eh
+    db 0C8h, 07Fh, 05Eh, 08Fh
+    db 0C8h, 07Fh, 05Dh, 090h
+    db 0C8h, 07Fh, 05Dh, 090h
+    db 0C8h, 07Fh, 05Ch, 091h
+    db 0C8h, 07Fh, 05Bh, 092h
+    db 0C8h, 07Fh, 05Ah, 093h
+    db 0C4h, 07Fh, 05Eh, 093h
+    db 0C0h, 07Fh, 061h, 094h
     db 0BDh, 07Fh, 061h, 097h
     db 0BCh, 07Fh, 05Ah, 09Fh
     db 0B8h, 07Fh, 056h, 0A7h
@@ -2425,96 +2425,96 @@ terrain_data:
     db 0A0h, 07Fh, 073h, 0A2h
     db 09Dh, 07Fh, 07Ah, 09Eh
     db 095h, 07Fh, 07Fh, 006h, 09Bh
-    db 090h, 07Fh, 07Fh, 00Ch, 09Ah
-    db 08Ch, 07Fh, 07Fh, 013h, 097h
-    db 088h, 07Fh, 07Fh, 018h, 096h
-    db 084h, 07Fh, 07Fh, 01Ch, 096h
-    db 081h, 07Fh, 07Fh, 022h, 093h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 027h, 08Fh
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 02Bh, 08Bh
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Fh, 087h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 081h, 07Fh, 07Fh, 035h
-    db 089h, 07Fh, 07Fh, 02Dh
-    db 095h, 07Fh, 07Fh, 021h
-    db 0B5h, 07Fh, 07Fh, 001h
-    db 0BDh, 07Fh, 078h
-    db 0C0h, 07Fh, 075h
-    db 0C4h, 07Fh, 071h
-    db 0C8h, 07Fh, 06Dh
-    db 0CCh, 07Fh, 069h
-    db 0D1h, 07Fh, 064h
-    db 0D9h, 07Fh, 05Ch
-    db 0E5h, 07Fh, 050h
-    db 0F1h, 07Fh, 044h
-    db 0F4h, 07Fh, 041h
-    db 0F8h, 07Fh, 03Dh
-    db 0FCh, 07Fh, 039h
-    db 0FFh, 081h, 07Fh, 035h
-    db 0FFh, 081h, 07Fh, 035h
-    db 0FFh, 081h, 07Fh, 035h
-    db 0FFh, 081h, 07Fh, 035h
-    db 0FDh, 07Fh, 038h
-    db 0FCh, 07Fh, 039h
-    db 0FCh, 07Fh, 039h
-    db 0FCh, 07Fh, 039h
-    db 0FCh, 07Fh, 039h
-    db 0F9h, 07Fh, 03Ch
-    db 0F8h, 07Fh, 03Dh
-    db 0F8h, 07Fh, 03Dh
-    db 0F5h, 07Fh, 040h
-    db 0F4h, 07Fh, 041h
-    db 0F0h, 07Fh, 045h
-    db 0EDh, 07Fh, 048h
-    db 0ECh, 07Fh, 049h
-    db 0ECh, 07Fh, 049h
-    db 0ECh, 07Fh, 049h
-    db 0EDh, 07Fh, 048h
-    db 0F0h, 07Fh, 045h
-    db 0F1h, 07Fh, 044h
-    db 0F4h, 07Fh, 041h
-    db 0F8h, 07Fh, 03Dh
-    db 0F8h, 07Fh, 03Dh
-    db 0F8h, 07Fh, 03Dh
-    db 0F8h, 07Fh, 03Dh
-    db 0F8h, 07Fh, 03Dh
-    db 0F8h, 07Fh, 03Dh
-    db 0F4h, 07Fh, 041h
-    db 0F1h, 07Fh, 044h
-    db 0E9h, 07Fh, 04Ch
-    db 0E4h, 07Fh, 051h
-    db 0E0h, 07Fh, 055h
-    db 0DCh, 07Fh, 059h
-    db 0D8h, 07Fh, 05Dh
-    db 0D4h, 07Fh, 061h
-    db 0D0h, 07Fh, 065h
-    db 0CDh, 07Fh, 068h
-    db 0CCh, 07Fh, 069h
-    db 0CCh, 07Fh, 069h
-    db 0CCh, 07Fh, 069h
-    db 0CCh, 07Fh, 069h
-    db 0C9h, 07Fh, 06Ch
-    db 0CCh, 07Fh, 069h
-    db 0CCh, 07Fh, 067h, 082h
-    db 0CCh, 07Fh, 067h, 082h
-    db 0CCh, 07Fh, 067h, 082h
-    db 0CCh, 07Fh, 066h, 083h
-    db 0CCh, 07Fh, 063h, 086h
-    db 0CCh, 07Fh, 063h, 086h
-    db 0CCh, 07Fh, 062h, 087h
+    db 091h, 07Fh, 07Fh, 00Bh, 09Ah
+    db 090h, 07Fh, 07Fh, 00Fh, 097h
+    db 090h, 07Fh, 07Fh, 010h, 096h
+    db 08Fh, 07Fh, 07Fh, 011h, 096h
+    db 08Fh, 07Fh, 07Fh, 013h, 094h
+    db 08Fh, 07Fh, 07Fh, 013h, 094h
+    db 08Eh, 07Fh, 07Fh, 014h, 094h
+    db 08Eh, 07Fh, 07Fh, 015h, 093h
+    db 08Dh, 07Fh, 07Fh, 017h, 092h
+    db 08Dh, 07Fh, 07Fh, 017h, 092h
+    db 08Dh, 07Fh, 07Fh, 017h, 092h
+    db 08Eh, 07Fh, 07Fh, 017h, 091h
+    db 08Eh, 07Fh, 07Fh, 017h, 091h
+    db 08Fh, 07Fh, 07Fh, 017h, 090h
+    db 08Fh, 07Fh, 07Fh, 017h, 090h
+    db 090h, 07Fh, 07Fh, 016h, 090h
+    db 091h, 07Fh, 07Fh, 016h, 08Fh
+    db 092h, 07Fh, 07Fh, 015h, 08Fh
+    db 093h, 07Fh, 07Fh, 015h, 08Eh
+    db 094h, 07Fh, 07Fh, 014h, 08Eh
+    db 095h, 07Fh, 07Fh, 013h, 08Eh
+    db 097h, 07Fh, 07Fh, 012h, 08Dh
+    db 099h, 07Fh, 07Fh, 010h, 08Dh
+    db 0A2h, 07Fh, 07Fh, 007h, 08Dh
+    db 0B5h, 07Fh, 074h, 08Ch
+    db 0BDh, 07Fh, 06Ch, 08Ch
+    db 0C0h, 07Fh, 069h, 08Ch
+    db 0C4h, 07Fh, 066h, 08Bh
+    db 0C8h, 07Fh, 062h, 08Bh
+    db 0CCh, 07Fh, 05Eh, 08Bh
+    db 0D1h, 07Fh, 059h, 08Bh
+    db 0D9h, 07Fh, 052h, 08Ah
+    db 0E5h, 07Fh, 046h, 08Ah
+    db 0F1h, 07Fh, 03Ah, 08Ah
+    db 0F4h, 07Fh, 037h, 08Ah
+    db 0F8h, 07Fh, 033h, 08Ah
+    db 0FCh, 07Fh, 030h, 089h
+    db 0FFh, 081h, 07Fh, 02Ch, 089h
+    db 0FFh, 081h, 07Fh, 02Ch, 089h
+    db 0FFh, 081h, 07Fh, 02Ch, 089h
+    db 0FFh, 081h, 07Fh, 02Ch, 089h
+    db 0FDh, 07Fh, 02Fh, 089h
+    db 0FCh, 07Fh, 031h, 088h
+    db 0FCh, 07Fh, 031h, 088h
+    db 0FCh, 07Fh, 031h, 088h
+    db 0FCh, 07Fh, 031h, 088h
+    db 0F9h, 07Fh, 034h, 088h
+    db 0F8h, 07Fh, 035h, 088h
+    db 0F8h, 07Fh, 035h, 088h
+    db 0F5h, 07Fh, 038h, 088h
+    db 0F4h, 07Fh, 039h, 088h
+    db 0F0h, 07Fh, 03Dh, 088h
+    db 0EDh, 07Fh, 040h, 088h
+    db 0ECh, 07Fh, 041h, 088h
+    db 0ECh, 07Fh, 041h, 088h
+    db 0ECh, 07Fh, 041h, 088h
+    db 0EDh, 07Fh, 040h, 088h
+    db 0F0h, 07Fh, 03Dh, 088h
+    db 0F1h, 07Fh, 03Ch, 088h
+    db 0F4h, 07Fh, 03Ah, 087h
+    db 0F8h, 07Fh, 036h, 087h
+    db 0F8h, 07Fh, 036h, 087h
+    db 0F8h, 07Fh, 036h, 087h
+    db 0F8h, 07Fh, 036h, 087h
+    db 0F8h, 07Fh, 036h, 087h
+    db 0F8h, 07Fh, 036h, 087h
+    db 0F4h, 07Fh, 03Ah, 087h
+    db 0F1h, 07Fh, 03Dh, 087h
+    db 0E9h, 07Fh, 045h, 087h
+    db 0E4h, 07Fh, 04Ah, 087h
+    db 0E0h, 07Fh, 04Eh, 087h
+    db 0DCh, 07Fh, 052h, 087h
+    db 0D8h, 07Fh, 055h, 088h
+    db 0D4h, 07Fh, 059h, 088h
+    db 0D0h, 07Fh, 05Dh, 088h
+    db 0CDh, 07Fh, 060h, 088h
+    db 0CCh, 07Fh, 061h, 088h
+    db 0CCh, 07Fh, 061h, 088h
+    db 0CCh, 07Fh, 061h, 088h
+    db 0CCh, 07Fh, 061h, 088h
+    db 0CCh, 07Fh, 061h, 088h
+    db 0CCh, 07Fh, 061h, 088h
+    db 0CCh, 07Fh, 061h, 088h
+    db 0CCh, 07Fh, 060h, 089h
+    db 0CCh, 07Fh, 060h, 089h
+    db 0CCh, 07Fh, 060h, 089h
+    db 0CCh, 07Fh, 060h, 089h
     db 0CCh, 07Fh, 05Fh, 08Ah
+    db 0CCh, 07Fh, 05Eh, 08Bh
+    db 0CCh, 07Fh, 05Eh, 08Bh
     db 0C9h, 07Fh, 05Eh, 08Eh
     db 0C8h, 07Fh, 05Eh, 08Fh
     db 0C8h, 07Fh, 05Bh, 092h
@@ -2533,13 +2533,13 @@ terrain_data:
     db 0BCh, 07Fh, 04Bh, 0AEh
     db 0B8h, 07Fh, 04Fh, 0AEh
     db 0B5h, 07Fh, 052h, 0AEh
-    db 0ADh, 07Fh, 05Ah, 0AEh
-    db 0A5h, 07Fh, 062h, 0AEh
-    db 0A1h, 07Fh, 066h, 0AEh
-    db 0A9h, 07Fh, 05Eh, 0AEh
-    db 0ACh, 07Fh, 05Ah, 0AFh
-    db 0ACh, 07Fh, 057h, 0B2h
-    db 0ADh, 07Fh, 052h, 0B6h
+    db 0AEh, 07Fh, 059h, 0AEh
+    db 0AEh, 07Fh, 059h, 0AEh
+    db 0AEh, 07Fh, 059h, 0AEh
+    db 0AEh, 07Fh, 059h, 0AEh
+    db 0AEh, 07Fh, 058h, 0AFh
+    db 0AEh, 07Fh, 055h, 0B2h
+    db 0AFh, 07Fh, 050h, 0B6h
     db 0B1h, 07Fh, 04Eh, 0B6h
     db 0B9h, 07Fh, 046h, 0B6h
     db 0BCh, 07Fh, 043h, 0B6h
@@ -2585,116 +2585,116 @@ terrain_data:
     db 0A1h, 07Fh, 076h, 09Eh
     db 09Dh, 07Fh, 07Ah, 09Eh
     db 095h, 07Fh, 07Fh, 003h, 09Eh
-    db 08Dh, 07Fh, 07Fh, 00Eh, 09Bh
-    db 085h, 07Fh, 07Fh, 017h, 09Ah
-    db 081h, 07Fh, 07Fh, 01Ah, 09Bh
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 01Bh, 09Bh
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 084h, 07Fh, 07Fh, 018h, 09Ah
-    db 088h, 07Fh, 07Fh, 014h, 09Ah
+    db 08Eh, 07Fh, 07Fh, 00Dh, 09Bh
+    db 08Dh, 07Fh, 07Fh, 00Fh, 09Ah
+    db 08Ch, 07Fh, 07Fh, 00Fh, 09Bh
+    db 08Ch, 07Fh, 07Fh, 00Ch, 09Eh
+    db 08Bh, 07Fh, 07Fh, 00Dh, 09Eh
+    db 08Bh, 07Fh, 07Fh, 00Dh, 09Eh
+    db 08Ah, 07Fh, 07Fh, 00Eh, 09Eh
+    db 08Ah, 07Fh, 07Fh, 00Eh, 09Eh
+    db 089h, 07Fh, 07Fh, 00Fh, 09Eh
+    db 089h, 07Fh, 07Fh, 00Fh, 09Eh
+    db 089h, 07Fh, 07Fh, 012h, 09Bh
+    db 089h, 07Fh, 07Fh, 013h, 09Ah
+    db 08Ah, 07Fh, 07Fh, 012h, 09Ah
+    db 08Bh, 07Fh, 07Fh, 011h, 09Ah
     db 08Ch, 07Fh, 07Fh, 010h, 09Ah
     db 08Ch, 07Fh, 07Fh, 010h, 09Ah
-    db 08Ch, 07Fh, 07Fh, 010h, 09Ah
-    db 08Ch, 07Fh, 07Fh, 010h, 09Ah
-    db 08Ch, 07Fh, 07Fh, 010h, 09Ah
-    db 08Ch, 07Fh, 07Fh, 010h, 09Ah
-    db 08Ch, 07Fh, 07Fh, 010h, 09Ah
-    db 08Ch, 07Fh, 07Fh, 010h, 09Ah
-    db 08Ch, 07Fh, 07Fh, 010h, 09Ah
-    db 08Ch, 07Fh, 07Fh, 010h, 09Ah
-    db 08Ch, 07Fh, 07Fh, 010h, 09Ah
+    db 08Dh, 07Fh, 07Fh, 00Fh, 09Ah
+    db 08Dh, 07Fh, 07Fh, 00Fh, 09Ah
+    db 08Dh, 07Fh, 07Fh, 00Fh, 09Ah
+    db 08Eh, 07Fh, 07Fh, 00Eh, 09Ah
+    db 08Eh, 07Fh, 07Fh, 00Eh, 09Ah
+    db 08Fh, 07Fh, 07Fh, 00Dh, 09Ah
+    db 08Fh, 07Fh, 07Fh, 00Dh, 09Ah
+    db 08Fh, 07Fh, 07Fh, 00Dh, 09Ah
+    db 08Fh, 07Fh, 07Fh, 00Dh, 09Ah
+    db 08Fh, 07Fh, 07Fh, 00Dh, 09Ah
+    db 08Fh, 07Fh, 07Fh, 00Dh, 09Ah
+    db 08Fh, 07Fh, 07Fh, 00Dh, 09Ah
+    db 08Fh, 07Fh, 07Fh, 00Dh, 09Ah
+    db 08Eh, 07Fh, 07Fh, 00Eh, 09Ah
+    db 08Eh, 07Fh, 07Fh, 00Eh, 09Ah
+    db 08Dh, 07Fh, 07Fh, 00Fh, 09Ah
     db 08Ch, 07Fh, 07Fh, 013h, 097h
     db 08Ch, 07Fh, 07Fh, 014h, 096h
     db 08Ch, 07Fh, 07Fh, 014h, 096h
+    db 08Ah, 07Fh, 07Fh, 016h, 096h
     db 089h, 07Fh, 07Fh, 017h, 096h
-    db 088h, 07Fh, 07Fh, 018h, 096h
-    db 088h, 07Fh, 07Fh, 018h, 096h
-    db 088h, 07Fh, 07Fh, 01Bh, 093h
-    db 084h, 07Fh, 07Fh, 020h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 081h, 07Fh, 07Fh, 023h, 092h
-    db 084h, 07Fh, 07Fh, 020h, 092h
-    db 088h, 07Fh, 07Fh, 01Ch, 092h
+    db 089h, 07Fh, 07Fh, 017h, 096h
+    db 089h, 07Fh, 07Fh, 01Ah, 093h
+    db 08Ah, 07Fh, 07Fh, 01Ah, 092h
+    db 08Bh, 07Fh, 07Fh, 019h, 092h
     db 08Ch, 07Fh, 07Fh, 018h, 092h
+    db 08Eh, 07Fh, 07Fh, 016h, 092h
+    db 08Fh, 07Fh, 07Fh, 015h, 092h
+    db 090h, 07Fh, 07Fh, 014h, 092h
+    db 091h, 07Fh, 07Fh, 013h, 092h
+    db 091h, 07Fh, 07Fh, 013h, 092h
+    db 092h, 07Fh, 07Fh, 012h, 092h
+    db 092h, 07Fh, 07Fh, 012h, 092h
+    db 092h, 07Fh, 07Fh, 012h, 092h
+    db 092h, 07Fh, 07Fh, 012h, 092h
+    db 092h, 07Fh, 07Fh, 012h, 092h
+    db 092h, 07Fh, 07Fh, 012h, 092h
+    db 092h, 07Fh, 07Fh, 012h, 092h
+    db 092h, 07Fh, 07Fh, 012h, 092h
+    db 092h, 07Fh, 07Fh, 012h, 092h
+    db 091h, 07Fh, 07Fh, 013h, 092h
+    db 091h, 07Fh, 07Fh, 013h, 092h
+    db 091h, 07Fh, 07Fh, 013h, 092h
     db 090h, 07Fh, 07Fh, 014h, 092h
     db 090h, 07Fh, 07Fh, 014h, 092h
-    db 090h, 07Fh, 07Fh, 014h, 092h
-    db 090h, 07Fh, 07Fh, 014h, 092h
-    db 090h, 07Fh, 07Fh, 014h, 092h
-    db 090h, 07Fh, 07Fh, 014h, 092h
-    db 090h, 07Fh, 07Fh, 014h, 092h
+    db 08Fh, 07Fh, 07Fh, 015h, 092h
+    db 08Eh, 07Fh, 07Fh, 016h, 092h
+    db 08Eh, 07Fh, 07Fh, 016h, 092h
+    db 08Dh, 07Fh, 07Fh, 017h, 092h
+    db 08Ch, 07Fh, 07Fh, 018h, 092h
     db 08Ch, 07Fh, 07Fh, 018h, 092h
     db 089h, 07Fh, 07Fh, 01Bh, 092h
-    db 088h, 07Fh, 07Fh, 01Ch, 092h
-    db 088h, 07Fh, 07Fh, 01Ch, 092h
-    db 084h, 07Fh, 07Fh, 020h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 023h, 093h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 014h, 0A2h
-    db 07Fh, 07Fh, 010h, 0A6h
-    db 07Fh, 07Fh, 010h, 0A6h
-    db 07Fh, 07Fh, 010h, 0A6h
-    db 07Fh, 07Fh, 010h, 0A6h
-    db 07Fh, 07Fh, 013h, 0A3h
-    db 07Fh, 07Fh, 00Bh, 0ABh
-    db 07Fh, 07Fh, 003h, 0B3h
-    db 07Fh, 07Fh, 0B6h
-    db 07Fh, 07Fh, 0B6h
-    db 084h, 07Fh, 07Bh, 0B6h
-    db 084h, 07Fh, 07Bh, 0B6h
-    db 084h, 07Fh, 07Bh, 0B6h
-    db 084h, 07Fh, 07Bh, 0B6h
-    db 084h, 07Fh, 07Bh, 0B6h
-    db 084h, 07Fh, 07Bh, 0B6h
-    db 07Fh, 07Fh, 0B6h
-    db 07Fh, 07Fh, 0B6h
-    db 07Fh, 07Fh, 0B6h
-    db 07Fh, 07Fh, 0B6h
-    db 07Fh, 07Fh, 0B6h
-    db 07Fh, 07Fh, 0B6h
-    db 07Fh, 07Fh, 0B6h
-    db 07Fh, 07Fh, 0B6h
-    db 07Fh, 07Fh, 0B6h
-    db 07Fh, 07Fh, 004h, 0B2h
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 00Ch, 0AAh
-    db 07Fh, 07Fh, 010h, 0A6h
-    db 07Fh, 07Fh, 013h, 0A3h
-    db 07Fh, 07Fh, 013h, 0A3h
-    db 07Fh, 07Fh, 010h, 0A6h
-    db 07Fh, 07Fh, 00Ch, 0AAh
-    db 07Fh, 07Fh, 00Bh, 0ABh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 004h, 0B2h
-    db 081h, 07Fh, 07Eh, 0B6h
-    db 084h, 07Fh, 077h, 0BAh
+    db 089h, 07Fh, 07Fh, 01Ah, 093h
+    db 089h, 07Fh, 07Fh, 017h, 096h
+    db 089h, 07Fh, 07Fh, 013h, 09Ah
+    db 089h, 07Fh, 07Fh, 00Fh, 09Eh
+    db 089h, 07Fh, 07Fh, 00Bh, 0A2h
+    db 089h, 07Fh, 07Fh, 007h, 0A6h
+    db 089h, 07Fh, 07Fh, 007h, 0A6h
+    db 089h, 07Fh, 07Fh, 007h, 0A6h
+    db 089h, 07Fh, 07Fh, 007h, 0A6h
+    db 089h, 07Fh, 07Fh, 00Ah, 0A3h
+    db 089h, 07Fh, 07Fh, 002h, 0ABh
+    db 089h, 07Fh, 079h, 0B3h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 075h, 0B6h
+    db 08Ah, 07Fh, 079h, 0B2h
+    db 089h, 07Fh, 07Eh, 0AEh
+    db 089h, 07Fh, 07Fh, 003h, 0AAh
+    db 089h, 07Fh, 07Fh, 007h, 0A6h
+    db 089h, 07Fh, 07Fh, 00Ah, 0A3h
+    db 089h, 07Fh, 07Fh, 00Ah, 0A3h
+    db 089h, 07Fh, 07Fh, 007h, 0A6h
+    db 088h, 07Fh, 07Fh, 004h, 0AAh
+    db 088h, 07Fh, 07Fh, 003h, 0ABh
+    db 088h, 07Fh, 07Fh, 0AEh
+    db 088h, 07Fh, 07Bh, 0B2h
+    db 088h, 07Fh, 077h, 0B6h
+    db 088h, 07Fh, 073h, 0BAh
     db 088h, 07Fh, 06Fh, 0BEh
     db 089h, 07Fh, 06Ah, 0C2h
     db 08Ch, 07Fh, 066h, 0C3h
@@ -2707,30 +2707,30 @@ terrain_data:
     db 090h, 07Fh, 057h, 0CEh
     db 090h, 07Fh, 057h, 0CEh
     db 08Dh, 07Fh, 05Ah, 0CEh
-    db 081h, 07Fh, 069h, 0CBh
-    db 07Fh, 072h, 0C3h
-    db 07Fh, 07Eh, 0B7h
-    db 07Fh, 07Fh, 003h, 0B3h
-    db 07Fh, 07Fh, 004h, 0B2h
-    db 07Fh, 07Fh, 007h, 0AFh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 00Ch, 0AAh
-    db 07Fh, 07Fh, 010h, 0A6h
-    db 07Fh, 07Fh, 013h, 0A3h
-    db 07Fh, 07Fh, 014h, 0A2h
-    db 07Fh, 07Fh, 014h, 0A2h
-    db 07Fh, 07Fh, 014h, 0A2h
-    db 07Fh, 07Fh, 014h, 0A2h
-    db 081h, 07Fh, 07Fh, 013h, 0A2h
+    db 08Ch, 07Fh, 05Eh, 0CBh
+    db 08Ah, 07Fh, 068h, 0C3h
+    db 089h, 07Fh, 075h, 0B7h
+    db 088h, 07Fh, 07Ah, 0B3h
+    db 087h, 07Fh, 07Ch, 0B2h
+    db 085h, 07Fh, 07Fh, 002h, 0AFh
+    db 085h, 07Fh, 07Fh, 003h, 0AEh
+    db 085h, 07Fh, 07Fh, 003h, 0AEh
+    db 085h, 07Fh, 07Fh, 003h, 0AEh
+    db 085h, 07Fh, 07Fh, 003h, 0AEh
+    db 085h, 07Fh, 07Fh, 003h, 0AEh
+    db 086h, 07Fh, 07Fh, 002h, 0AEh
+    db 086h, 07Fh, 07Fh, 002h, 0AEh
+    db 086h, 07Fh, 07Fh, 002h, 0AEh
+    db 086h, 07Fh, 07Fh, 002h, 0AEh
+    db 086h, 07Fh, 07Fh, 002h, 0AEh
+    db 086h, 07Fh, 07Fh, 006h, 0AAh
+    db 087h, 07Fh, 07Fh, 009h, 0A6h
+    db 087h, 07Fh, 07Fh, 00Ch, 0A3h
+    db 087h, 07Fh, 07Fh, 00Dh, 0A2h
+    db 087h, 07Fh, 07Fh, 00Dh, 0A2h
+    db 088h, 07Fh, 07Fh, 00Ch, 0A2h
+    db 088h, 07Fh, 07Fh, 00Ch, 0A2h
+    db 089h, 07Fh, 07Fh, 00Bh, 0A2h
     db 089h, 07Fh, 07Fh, 00Bh, 0A2h
     db 08Ch, 07Fh, 07Fh, 00Bh, 09Fh
     db 090h, 07Fh, 07Fh, 008h, 09Eh
@@ -2746,33 +2746,33 @@ terrain_data:
     db 088h, 07Fh, 07Fh, 008h, 0A6h
     db 088h, 07Fh, 07Fh, 008h, 0A6h
     db 084h, 07Fh, 07Fh, 00Ch, 0A6h
-    db 081h, 07Fh, 07Fh, 00Fh, 0A6h
-    db 07Fh, 07Fh, 014h, 0A2h
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 023h, 093h
-    db 07Fh, 07Fh, 02Bh, 08Bh
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 02Fh, 087h
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Bh, 08Bh
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 023h, 093h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 017h, 09Fh
-    db 081h, 07Fh, 07Fh, 013h, 0A2h
+    db 084h, 07Fh, 07Fh, 00Ch, 0A6h
+    db 084h, 07Fh, 07Fh, 010h, 0A2h
+    db 084h, 07Fh, 07Fh, 014h, 09Eh
+    db 084h, 07Fh, 07Fh, 018h, 09Ah
+    db 084h, 07Fh, 07Fh, 01Ch, 096h
+    db 084h, 07Fh, 07Fh, 01Fh, 093h
+    db 084h, 07Fh, 07Fh, 020h, 092h
+    db 084h, 07Fh, 07Fh, 021h, 091h
+    db 084h, 07Fh, 07Fh, 022h, 090h
+    db 084h, 07Fh, 07Fh, 023h, 08Fh
+    db 084h, 07Fh, 07Fh, 023h, 08Fh
+    db 084h, 07Fh, 07Fh, 024h, 08Eh
+    db 084h, 07Fh, 07Fh, 024h, 08Eh
+    db 084h, 07Fh, 07Fh, 025h, 08Ch, 001h
+    db 084h, 07Fh, 07Fh, 025h, 08Dh
+    db 084h, 07Fh, 07Fh, 025h, 08Dh
+    db 084h, 07Fh, 07Fh, 025h, 08Dh
+    db 084h, 07Fh, 07Fh, 025h, 08Dh
+    db 084h, 07Fh, 07Fh, 025h, 08Dh
+    db 084h, 07Fh, 07Fh, 024h, 08Eh
+    db 084h, 07Fh, 07Fh, 020h, 092h
+    db 084h, 07Fh, 07Fh, 01Fh, 093h
+    db 084h, 07Fh, 07Fh, 01Ch, 096h
+    db 084h, 07Fh, 07Fh, 018h, 09Ah
+    db 084h, 07Fh, 07Fh, 014h, 09Eh
+    db 084h, 07Fh, 07Fh, 013h, 09Fh
+    db 084h, 07Fh, 07Fh, 010h, 0A2h
     db 084h, 07Fh, 07Fh, 00Ch, 0A6h
     db 084h, 07Fh, 07Fh, 008h, 0AAh
     db 084h, 07Fh, 07Fh, 008h, 0AAh
@@ -2785,42 +2785,42 @@ terrain_data:
     db 088h, 07Fh, 07Fh, 014h, 09Ah
     db 088h, 07Fh, 07Fh, 014h, 09Ah
     db 085h, 07Fh, 07Fh, 017h, 09Ah
-    db 084h, 07Fh, 07Fh, 018h, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Fh, 097h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 023h, 093h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 028h, 08Eh
-    db 07Fh, 07Fh, 02Bh, 08Bh
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 084h, 07Fh, 07Fh, 028h, 08Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 017h, 09Ah
+    db 085h, 07Fh, 07Fh, 01Ah, 097h
+    db 085h, 07Fh, 07Fh, 01Bh, 096h
+    db 085h, 07Fh, 07Fh, 01Bh, 096h
+    db 085h, 07Fh, 07Fh, 01Eh, 093h
+    db 085h, 07Fh, 07Fh, 01Fh, 092h
+    db 085h, 07Fh, 07Fh, 01Fh, 092h
+    db 085h, 07Fh, 07Fh, 01Fh, 092h
+    db 085h, 07Fh, 07Fh, 01Fh, 092h
+    db 085h, 07Fh, 07Fh, 01Fh, 092h
+    db 086h, 07Fh, 07Fh, 01Eh, 092h
+    db 086h, 07Fh, 07Fh, 01Eh, 092h
+    db 086h, 07Fh, 07Fh, 01Eh, 092h
+    db 087h, 07Fh, 07Fh, 01Dh, 092h
+    db 087h, 07Fh, 07Fh, 021h, 08Eh
+    db 087h, 07Fh, 07Fh, 024h, 08Bh
+    db 088h, 07Fh, 07Fh, 024h, 08Ah
+    db 088h, 07Fh, 07Fh, 024h, 08Ah
     db 089h, 07Fh, 07Fh, 023h, 08Ah
+    db 08Ah, 07Fh, 07Fh, 022h, 08Ah
+    db 08Ah, 07Fh, 07Fh, 022h, 08Ah
+    db 08Ah, 07Fh, 07Fh, 022h, 08Ah
+    db 08Ah, 07Fh, 07Fh, 022h, 08Ah
+    db 08Ah, 07Fh, 07Fh, 022h, 08Ah
+    db 08Ah, 07Fh, 07Fh, 022h, 08Ah
     db 091h, 07Fh, 07Fh, 01Bh, 08Ah
     db 094h, 07Fh, 07Fh, 018h, 08Ah
     db 098h, 07Fh, 07Fh, 013h, 08Bh
@@ -2851,128 +2851,128 @@ terrain_data:
     db 090h, 07Fh, 07Fh, 00Ch, 09Ah
     db 08Ch, 07Fh, 07Fh, 010h, 09Ah
     db 089h, 07Fh, 07Fh, 012h, 09Bh
-    db 081h, 07Fh, 07Fh, 017h, 09Eh
-    db 07Fh, 07Fh, 018h, 09Eh
-    db 07Fh, 07Fh, 017h, 09Fh
-    db 07Fh, 07Fh, 014h, 0A2h
-    db 07Fh, 07Fh, 013h, 0A3h
-    db 07Fh, 07Fh, 010h, 0A6h
-    db 07Fh, 07Fh, 00Ch, 0AAh
-    db 07Fh, 07Fh, 00Bh, 0ABh
-    db 07Fh, 07Fh, 008h, 0AEh
-    db 07Fh, 07Fh, 004h, 0B2h
-    db 07Fh, 07Fh, 0B6h
-    db 07Fh, 07Eh, 0B7h
-    db 07Fh, 07Bh, 0BAh
-    db 07Fh, 077h, 0BEh
-    db 07Fh, 076h, 0BFh
-    db 07Fh, 073h, 0C2h
-    db 07Fh, 073h, 0C2h
-    db 07Fh, 073h, 0C2h
-    db 07Fh, 073h, 0C2h
-    db 07Fh, 076h, 09Ch, 004h, 09Fh
-    db 07Fh, 07Fh, 01Bh, 09Bh
-    db 07Fh, 07Fh, 023h, 093h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 024h, 092h
-    db 07Fh, 07Fh, 023h, 093h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 01Fh, 097h
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Ch, 09Ah
-    db 07Fh, 07Fh, 01Fh, 097h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 020h, 096h
-    db 07Fh, 07Fh, 023h, 093h
-    db 07Fh, 07Fh, 02Bh, 08Bh
-    db 07Fh, 07Fh, 02Ch, 08Ah
-    db 07Fh, 07Fh, 02Ch, 08Ah
+    db 088h, 07Fh, 07Fh, 010h, 09Eh
+    db 088h, 07Fh, 07Fh, 010h, 09Eh
+    db 088h, 07Fh, 07Fh, 00Fh, 09Fh
+    db 088h, 07Fh, 07Fh, 00Ch, 0A2h
+    db 088h, 07Fh, 07Fh, 00Bh, 0A3h
+    db 088h, 07Fh, 07Fh, 008h, 0A6h
+    db 088h, 07Fh, 07Fh, 004h, 0AAh
+    db 088h, 07Fh, 07Fh, 003h, 0ABh
+    db 088h, 07Fh, 07Fh, 0AEh
+    db 088h, 07Fh, 07Bh, 0B2h
+    db 088h, 07Fh, 077h, 0B6h
+    db 088h, 07Fh, 076h, 0B7h
+    db 088h, 07Fh, 073h, 0BAh
+    db 088h, 07Fh, 06Fh, 0BEh
+    db 088h, 07Fh, 06Eh, 0BFh
+    db 087h, 07Fh, 06Ch, 0C2h
+    db 087h, 07Fh, 06Ch, 0C2h
+    db 087h, 07Fh, 06Ch, 0C2h
+    db 087h, 07Fh, 06Ch, 0C2h
+    db 087h, 07Fh, 06Fh, 09Ch, 004h, 09Fh
+    db 086h, 07Fh, 07Fh, 015h, 09Bh
+    db 086h, 07Fh, 07Fh, 01Dh, 093h
+    db 086h, 07Fh, 07Fh, 01Eh, 092h
+    db 086h, 07Fh, 07Fh, 01Eh, 092h
+    db 087h, 07Fh, 07Fh, 01Dh, 092h
+    db 087h, 07Fh, 07Fh, 01Dh, 092h
+    db 087h, 07Fh, 07Fh, 01Dh, 092h
+    db 087h, 07Fh, 07Fh, 01Ch, 093h
+    db 087h, 07Fh, 07Fh, 019h, 096h
+    db 087h, 07Fh, 07Fh, 019h, 096h
+    db 087h, 07Fh, 07Fh, 019h, 096h
+    db 087h, 07Fh, 07Fh, 019h, 096h
+    db 087h, 07Fh, 07Fh, 018h, 097h
+    db 087h, 07Fh, 07Fh, 015h, 09Ah
+    db 087h, 07Fh, 07Fh, 015h, 09Ah
+    db 087h, 07Fh, 07Fh, 015h, 09Ah
+    db 087h, 07Fh, 07Fh, 015h, 09Ah
+    db 087h, 07Fh, 07Fh, 018h, 097h
+    db 087h, 07Fh, 07Fh, 019h, 096h
+    db 087h, 07Fh, 07Fh, 019h, 096h
+    db 087h, 07Fh, 07Fh, 019h, 096h
+    db 087h, 07Fh, 07Fh, 019h, 096h
+    db 086h, 07Fh, 07Fh, 01Ah, 096h
+    db 086h, 07Fh, 07Fh, 01Ah, 096h
+    db 086h, 07Fh, 07Fh, 01Ah, 096h
+    db 086h, 07Fh, 07Fh, 01Ah, 096h
+    db 086h, 07Fh, 07Fh, 01Ah, 096h
+    db 086h, 07Fh, 07Fh, 01Dh, 093h
+    db 086h, 07Fh, 07Fh, 021h, 08Fh
+    db 086h, 07Fh, 07Fh, 022h, 08Eh
+    db 086h, 07Fh, 07Fh, 022h, 08Eh
+    db 086h, 07Fh, 07Fh, 023h, 08Dh
+    db 085h, 07Fh, 07Fh, 024h, 08Dh
+    db 085h, 07Fh, 07Fh, 025h, 08Ch
+    db 085h, 07Fh, 07Fh, 025h, 08Ch
+    db 085h, 07Fh, 07Fh, 025h, 08Ch
+    db 085h, 07Fh, 07Fh, 026h, 08Bh
+    db 085h, 07Fh, 07Fh, 026h, 08Bh
+    db 085h, 07Fh, 07Fh, 027h, 08Ah
+    db 085h, 07Fh, 07Fh, 027h, 08Ah
+    db 085h, 07Fh, 07Fh, 027h, 08Ah
+    db 085h, 07Fh, 07Fh, 027h, 08Ah
+    db 084h, 07Fh, 07Fh, 029h, 089h
+    db 085h, 07Fh, 07Fh, 028h, 089h
+    db 085h, 07Fh, 07Fh, 028h, 089h
+    db 085h, 07Fh, 07Fh, 028h, 089h
+    db 085h, 07Fh, 07Fh, 029h, 088h
+    db 085h, 07Fh, 07Fh, 029h, 088h
+    db 085h, 07Fh, 07Fh, 029h, 088h
+    db 085h, 07Fh, 07Fh, 029h, 088h
+    db 085h, 07Fh, 07Fh, 029h, 088h
+    db 086h, 07Fh, 07Fh, 029h, 087h
+    db 086h, 07Fh, 07Fh, 029h, 087h
+    db 086h, 07Fh, 07Fh, 029h, 087h
+    db 086h, 07Fh, 07Fh, 029h, 087h
+    db 086h, 07Fh, 07Fh, 02Ah, 086h
+    db 088h, 07Fh, 07Fh, 028h, 086h
+    db 088h, 07Fh, 07Fh, 028h, 086h
+    db 088h, 07Fh, 07Fh, 028h, 086h
+    db 088h, 07Fh, 07Fh, 028h, 086h
+    db 088h, 07Fh, 07Fh, 029h, 085h
+    db 088h, 07Fh, 07Fh, 029h, 085h
+    db 088h, 07Fh, 07Fh, 029h, 085h
+    db 085h, 07Fh, 07Fh, 02Ch, 085h
+    db 084h, 07Fh, 07Fh, 02Dh, 085h
+    db 084h, 07Fh, 07Fh, 02Eh, 084h
+    db 081h, 07Fh, 07Fh, 031h, 084h
+    db 07Fh, 07Fh, 032h, 084h
+    db 07Fh, 07Fh, 032h, 084h
+    db 07Fh, 07Fh, 032h, 084h
+    db 07Fh, 07Fh, 032h, 084h
+    db 07Fh, 07Fh, 032h, 084h
+    db 07Fh, 07Fh, 031h, 085h
+    db 07Fh, 07Fh, 031h, 085h
+    db 07Fh, 07Fh, 031h, 085h
+    db 07Fh, 07Fh, 031h, 085h
+    db 07Fh, 07Fh, 030h, 086h
+    db 07Fh, 07Fh, 030h, 086h
+    db 07Fh, 07Fh, 030h, 086h
+    db 07Fh, 07Fh, 030h, 086h
+    db 07Fh, 07Fh, 030h, 086h
+    db 07Fh, 07Fh, 030h, 086h
+    db 07Fh, 07Fh, 030h, 086h
+    db 07Fh, 07Fh, 030h, 086h
+    db 07Fh, 07Fh, 030h, 086h
     db 07Fh, 07Fh, 02Fh, 087h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 030h, 086h
-    db 07Fh, 07Fh, 030h, 086h
+    db 07Fh, 07Fh, 02Fh, 087h
+    db 07Fh, 07Fh, 02Fh, 087h
+    db 07Fh, 07Fh, 02Fh, 087h
+    db 07Fh, 07Fh, 02Fh, 087h
+    db 07Fh, 07Fh, 02Fh, 087h
+    db 07Fh, 07Fh, 02Fh, 087h
+    db 07Fh, 07Fh, 02Fh, 087h
+    db 07Fh, 07Fh, 033h, 083h
+    db 07Fh, 07Fh, 033h, 083h
+    db 07Fh, 07Fh, 033h, 083h
     db 07Fh, 07Fh, 033h, 083h
     db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
     db 07Fh, 07Fh, 034h, 082h
-    db 07Fh, 07Fh, 030h, 086h
-    db 084h, 07Fh, 07Fh, 02Ch, 086h
-    db 085h, 07Fh, 07Fh, 02Bh, 086h
-    db 088h, 07Fh, 07Fh, 028h, 086h
-    db 088h, 07Fh, 07Fh, 02Bh, 083h
-    db 088h, 07Fh, 07Fh, 02Ch, 082h
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 088h, 07Fh, 07Fh, 02Eh
-    db 085h, 07Fh, 07Fh, 031h
-    db 084h, 07Fh, 07Fh, 032h
-    db 084h, 07Fh, 07Fh, 032h
-    db 081h, 07Fh, 07Fh, 035h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
-    db 07Fh, 07Fh, 036h
+    db 07Fh, 07Fh, 035h, 081h
+    db 07Fh, 07Fh, 035h, 081h
+    db 07Fh, 07Fh, 035h, 081h
     db 07Fh, 07Fh, 036h
     db 07Fh, 07Fh, 036h
     db 07Fh, 07Fh, 036h
