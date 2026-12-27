@@ -11,7 +11,7 @@ Actor definitions
 -----------------
 
     ACTOR rocket_right, missile_right, 0, move_linear, 2, 0, 90
-    ACTOR invader, alien_ship, 100, move_cosine, 0, 1, 0, 2
+    ACTOR scout, alien_ship, 100, cosine_60, 0, 1, 0, 2
 
 Arguments are name, bitmap, points, motion routine, VX, VY, then optional
 delay in frames, cosine phase (0..39) and boss flag. Optional values default
@@ -31,6 +31,21 @@ Preserve all other registers. SPRITE_STATE is a private word cleared on
 spawn. Return with RET, or jump to move_linear to apply velocity as well.
 The engine handles clipping, address calculation and slot reuse.
 
+Cosine widths and positions
+---------------------------
+
+    INVADER_WAVE 760, 160, 100
+
+The arguments are world Y, center X and full travel width in pixels.
+This example moves the left edge of each ship from X=110 to X=210.
+Center and width both default to 100. Each wave uses the same 40-frame
+period. Changing the center requires no additional table.
+
+Widths 60, 100 and 160 are available. Add a line such as COSINE_WIDTH 120
+beside the other widths in runbook.asm to define cosine_120 and invader_120.
+Each width shares one 40-byte table of signed steps across all its ships.
+For individual PLACE entries X remains the initial position, not the center.
+
 Level placement
 ---------------
 
@@ -45,7 +60,7 @@ The renderer requires the full rectangle to fit. A missed placement is
 skipped when all pooled slots are busy.
 
 RANDOM_X selects a position within the existing fixed mountain margins.
-It does not inspect individual terrain rows. ROCKS_UNTIL emits asteroid
-placements below its argument (exclusive) at assembly time. The alien groups
+It does not inspect individual terrain rows. PLACE automatically merges asteroid
+placements every 40 pixels up to rock_end (exclusive) at assembly time. The alien groups
 also expand at assembly time. The runtime reads one sorted list of six-byte
 records terminated by a world Y of 65535.

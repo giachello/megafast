@@ -20,8 +20,6 @@ SPRITE_PIC_PTR equ 24
 SPRITE_POINTS equ 26
 SPRITE_STRUCT_SIZE equ 28
 
-cosine_table_40 dw 150,	149,	148,	145,	140,	135,	129,	123,	115,	108,	100,	92,	85,	77,	71,	65,	60,	55,	52,	51,	50,	51,	52,	55,	60,	65,	71,	77,	85,	92,	100,	108,	115,	123,	129,	135,	140,	145,	148,	149
-
 %macro SPRITE_ENTRY 8
     dw %1             ; sprite ptr
     dw %2             ; x

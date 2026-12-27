@@ -22,10 +22,40 @@ endstruc
 %endmacro
 
 ACTOR rock,         asteroid,      10, move_linear,  0, 1
-ACTOR invader,      alien_ship,   100, move_cosine,  0, 1, 0, 2
 ACTOR rocket_right, missile_right,  0, move_linear,  2, 0, 90
 ACTOR rocket_left,  missile_left,   0, move_linear, -2, 0, 90
 ACTOR boss,         boss_ship,   1000, move_linear,  0, 0, 0, 0, 1
+
+; Scale absolute samples before differencing so each cycle closes exactly.
+; The last sample repeats the first. Each width costs 40 bytes of steps.
+%macro COSINE_STEPS 42
+    %assign %%width %1
+    %rotate 1
+    %rep 40
+        db ((%2 * %%width + 50) / 100) - ((%1 * %%width + 50) / 100)
+        %rotate 1
+    %endrep
+%endmacro
+
+%macro COSINE_WIDTH 1
+    %if %1 < 1 || %1 > HSIZE
+        %error Invalid cosine travel width
+    %endif
+cosine_%1:
+    mov bx, .steps
+    jmp apply_cosine_step
+.steps:
+    COSINE_STEPS %1, 100,99,98,95,90,85,79,73,65,58,50,42,35,27,21,15,10,5,2,1,0,1,2,5,10,15,21,27,35,42,50,58,65,73,79,85,90,95,98,99,100
+    ACTOR invader_%1, alien_ship, 100, cosine_%1, 0, 1, 0, 2
+%endmacro
+
+COSINE_WIDTH 60
+COSINE_WIDTH 100
+COSINE_WIDTH 120
+COSINE_WIDTH 160
+
+move_cosine equ cosine_100
+invader equ invader_100
 
 struc event
     .y     resw 1
@@ -37,7 +67,7 @@ RANDOM_X equ -1
 ; World Y is the scroll distance when the sprite's top reaches screen Y=0.
 ; X is the screen pixel coordinate including the HUD.
 %assign last_y 0
-%macro PLACE 3
+%macro EMIT_EVENT 3
     %if %1 < last_y || %1 >= 65535
         %error Placements must be sorted by increasing world Y (0..65534)
     %endif
@@ -50,31 +80,54 @@ RANDOM_X equ -1
 %assign next_rock 0
 %macro ROCKS_UNTIL 1
     %rep (%1 - next_rock + 39) / 40
-        PLACE next_rock, RANDOM_X, rock
+        EMIT_EVENT next_rock, RANDOM_X, rock
         %assign next_rock next_rock + 40
     %endrep
 %endmacro
 
-level_events:
-    ROCKS_UNTIL 502
-    PLACE 502, 48, rocket_right
-    ROCKS_UNTIL 532
-    PLACE 532, 48, rocket_right
-    PLACE 554, 48, rocket_right
+; Merge the asteroid stream before every authored placement, including waves.
+%assign rock_end 2700
+%macro PLACE 3
+    %if (%1) < rock_end
+        ROCKS_UNTIL (%1)+1
+    %else
+        ROCKS_UNTIL rock_end
+    %endif
+    EMIT_EVENT %1, %2, %3
+%endmacro
 
-    %assign group_y 640
-    %rep 4
-        %assign ship_y group_y
-        %rep 8
-            ROCKS_UNTIL ship_y+1
-            PLACE ship_y, 148, invader
-            %assign ship_y ship_y+10
-        %endrep
-        %assign group_y group_y+640
+; World Y, center X of the ship's left edge, full travel width.
+%macro INVADER_WAVE 1-3 100,100
+    %assign %%left (%2) - (%3)/2
+    %if %%left < HUD_WIDTH || %%left + (%3) + 16 > HSIZE
+        %error Invader path crosses the playfield boundary
+    %endif
+    ; Initial phase 2 is at 98 percent of the span.
+    %assign %%start %%left + (98 * (%3) + 50) / 100
+    %assign ship_y %1
+    %rep 8
+        PLACE ship_y, %%start, invader_%3
+        %assign ship_y ship_y+10
     %endrep
+%endmacro
 
-    ROCKS_UNTIL 2700
+; looking at the terrain bitmap, add 12 to the x, and use the y.
+
+level_events:
+    PLACE 54,40, rocket_right
+    PLACE 70,286, rocket_left
+    INVADER_WAVE 390, 160, 100
+    PLACE 502, 48, rocket_right
+    PLACE 532, 20, rocket_right
+    PLACE 554, 16, rocket_right
+
+    INVADER_WAVE 900, 160, 60
+    INVADER_WAVE 1280
+    INVADER_WAVE 1990
+    INVADER_WAVE 2560
+
     PLACE 2760, 144, boss
+    ROCKS_UNTIL rock_end
     dw 0FFFFh
 
 world_y     dw 0

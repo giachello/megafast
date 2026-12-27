@@ -82,21 +82,14 @@ move_linear:
     add [si+SPRITE_Y], ax
     ret
 
-; Apply the difference between samples so X starts at the authored position.
-; VX and VY still provide linear drift.
-move_cosine:
-    xor bh, bh
-    mov bl, [si+SPRITE_PHASE]
-    shl bx, 1
-    mov ax, [cosine_table_40+bx]
-    add bx, 2
-    cmp bx, 40*2
-    jb .sample
-    xor bx, bx
-.sample:
-    mov dx, [cosine_table_40+bx]
-    sub dx, ax
-    add [si+SPRITE_X], dx
-    shr bx, 1
-    mov [si+SPRITE_PHASE], bl
+; BX points to 40 signed, pre-scaled X steps. VX/VY add linear drift.
+apply_cosine_step:
+    mov al, [si+SPRITE_PHASE]
+    xlat
+    cbw
+    add [si+SPRITE_X], ax
+    inc byte [si+SPRITE_PHASE]
+    cmp byte [si+SPRITE_PHASE], 40
+    jb move_linear
+    mov byte [si+SPRITE_PHASE], 0
     jmp move_linear
