@@ -41,12 +41,11 @@ CGA_WRAP_SIZE EQU 4096 ; wraparound WORDS (8192 bytes)
 PLAYER_SPRITE_INDEX EQU 31
 BOSS_SLOT_INDEX EQU 23
 HSIZE EQU 320
-VSIZE EQU 184
+VSIZE EQU 200
+BOSS_HEIGHT EQU 32
 HUD_WIDTH EQU 12
 MOUNTAIN_MAX_HEIGHT EQU 30
 TERRAIN_ROW_BYTES EQU (HSIZE-HUD_WIDTH)/4
-ASTEROID_SPAWN_CYCLE_DELAY EQU 20
-ALIEN_WAVE_CYCLE_DELAY EQU 320
 TICKS_ARRAY_SIZE EQU 1000
  
 LASER_Y_OFFSET EQU 12 ; where the laser fires relative to the top of the ship sprite
@@ -221,9 +220,6 @@ scroll_loop:
     mov ax, HUD_WIDTH
 .left_store:
     mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X], ax
-    shr ax, 1
-    shr ax, 1
-    mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X_BYTE], ax
     jmp .continue
 .right:
     mov ax, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X]
@@ -235,9 +231,6 @@ scroll_loop:
     mov ax, HSIZE-16
 .right_store:
     mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X], ax
-    shr ax, 1
-    shr ax, 1
-    mov [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X_BYTE], ax
 
 .continue:
     xor ax, ax                  ; no terrain displacement unless the CRTC advances
@@ -255,10 +248,6 @@ scroll_loop:
     call next_terrain_row
     mov ax, 2                   ; one CGA scanline pair moved down
 .skip_scroll:
-    ; Update sprite positions and recompute VBUF_ADDR from scratch
-    call update_sprites
-
-    ; Spawn/update runbook scheduler.
     call runbook_tick
 
     ; Advance laser for this cycle
@@ -329,7 +318,7 @@ scroll_loop:
     je .boss_failed
     cmp al, 0
     jne .check_game_over
-    cmp word [sprites_list+BOSS_SLOT_INDEX*SPRITE_STRUCT_SIZE+SPRITE_Y], VSIZE
+    cmp word [sprites_list+BOSS_SLOT_INDEX*SPRITE_STRUCT_SIZE+SPRITE_Y], VSIZE-BOSS_HEIGHT
     jl .check_game_over
 .boss_failed:
     call start_new_game
@@ -945,10 +934,7 @@ draw_sprite:
     ret
 
 ; Sprite list helpers
-; Entry layout (30 bytes):
-;   dw sprite_ptr, dw x, dw y, dw vx, dw vy, dw vbuf_addr, db collide_flag, db move_mode
-;   dw scroll_delta_bytes, dw accum_x, dw accum_y, dw draw_bytes, dw height, dw pic_ptr
-;   dw x_byte (x/4), dw points
+; Sprite layout is defined in sprites.asm.
 init_sprites:
     push si
     push di
@@ -959,37 +945,9 @@ init_sprites:
 .loop:
     push cx
 
-    mov bx, [si+SPRITE_PTR]
-    mov ax, [bx+4]                     ; bytes_per_row
-    mov [si+SPRITE_DRAW_BYTES], ax
-    mov ax, [bx+2]                     ; height_pixels
-    mov [si+SPRITE_HEIGHT], ax
-    lea ax, [bx+6]                     ; pic_ptr = sprite_ptr + 6
-    mov [si+SPRITE_PIC_PTR], ax
-
-    ; Compute and cache the sprite's video buffer start address for faster drawing later.
-    mov ax, [si+SPRITE_Y]         ; y
-    mov bx, ax
-    and bx, 1
-    mov cl, 13
-    shl bx, cl             ; (y & 1) * 0x2000
-    shr ax, 1
-    mov cl, 4
-    shl ax, cl             ; (y >> 1) * 16
-    mov dx, ax
-    shl dx, 1
-    shl dx, 1              ; (y >> 1) * 64
-    add dx, ax             ; (y >> 1) * 80
-    add bx, dx
-    mov ax, [start_addr]
-    shl ax, 1              ; words -> bytes
-    add bx, ax
-    mov ax, [si+2]         ; x
-    shr ax, 1
-    shr ax, 1              ; x / 4
-    mov [si+SPRITE_X_BYTE], ax
-    add bx, ax
-    mov [si+SPRITE_VBUF_ADDR], bx        ; cached video-buffer start address
+    mov di, [si+SPRITE_PTR]
+    call set_sprite_bitmap_and_cache
+    call position_sprite
 
     ; Draw only active sprites at init time.
     cmp byte [si+SPRITE_COLLIDE], 6
@@ -1061,15 +1019,17 @@ update_sprites:
     jae .addr_done
     cmp al, 1
     je .to_explode_1
-    cmp al, 2
-    je .to_explode_2
-    cmp al, 3
-    je .to_explode_3
-    cmp al, 4
-    je .to_explode_4
     cmp al, 5
-    jae .to_explode_5
-    jmp .state_done
+    je .to_explode_5
+    ; States 2..4 advance to the next explosion bitmap.
+    xor ah, ah
+    mov bx, ax
+    shl bx, 1
+    mov di, [.explosions+bx-4]
+    inc byte [si+SPRITE_COLLIDE]
+    jmp .set_explosion_sprite
+.explosions:
+    dw explode_2, explode_3, explode_4
 
 .to_explode_1:
     cmp si, sprites_list + PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE
@@ -1081,8 +1041,8 @@ update_sprites:
     call update_score_display
 .no_score_add:
     play_sound sound_explosion
-    mov bx, explode_1
-    mov dl, 2
+    mov di, explode_1
+    mov byte [si+SPRITE_COLLIDE], 2
     jmp .set_explosion_sprite
 
 .player_hit:
@@ -1108,141 +1068,29 @@ update_sprites:
     mov byte [si+SPRITE_COLLIDE], 6
     jmp .addr_done
 
-.to_explode_2:
-    mov bx, explode_2
-    mov dl, 3
-    jmp .set_explosion_sprite
-
-.to_explode_3:
-    mov bx, explode_3
-    mov dl, 4
-    jmp .set_explosion_sprite
-
-.to_explode_4:
-    mov bx, explode_4
-    mov dl, 5
-    jmp .set_explosion_sprite
-
-.to_explode_5: 
-; terminal situation, the sprite is now fully exploded and should be removed from the screen 
-; and ignored for collisions. collide = 5 means a last erase will happen. 6 is fully exploded 
-; and the sprite is inactive.
+.to_explode_5:
     cmp si, sprites_list + PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE
     jne .set_explode_done
     mov byte [player_respawn_delay], 40
 .set_explode_done:
     mov byte [si+SPRITE_COLLIDE], 6
-.to_explode_7:
     jmp .addr_done
 
 .set_explosion_sprite:
-    mov [si+SPRITE_PTR], bx
-    mov [si+SPRITE_COLLIDE], dl
-    mov ax, [bx+4]
-    mov [si+SPRITE_DRAW_BYTES], ax
-    mov ax, [bx+2]
-    mov [si+SPRITE_HEIGHT], ax
-    lea ax, [bx+6]
-    mov [si+SPRITE_PIC_PTR], ax
-
+    call set_sprite_bitmap_and_cache
 .state_done:
-    ; Spawn is the first stationary frame. ACCUM_X starts at zero per spawn.
-    cmp byte [si+SPRITE_MOVE_MODE], MOVE_DELAYED
-    jne .move_x
-    inc word [si+SPRITE_ACCUM_X]
-    cmp word [si+SPRITE_ACCUM_X], MISSILE_WAIT_FRAMES
-    jb .x_ready
-    mov byte [si+SPRITE_MOVE_MODE], 0
-.move_x:
-    mov ax, [si+SPRITE_X]     ; x
-    add ax, [si+SPRITE_VX]     ; vx
-    mov [si+SPRITE_X], ax
-    shr ax, 1
-    shr ax, 1
-    mov [si+SPRITE_X_BYTE], ax
-.x_ready:
-    mov dx, [si+SPRITE_Y]
-    ; Enemy slots, including the boss, move with the terrain. HUD and player
-    ; use screen coordinates. Apply scrolling even during a launch delay.
     cmp si, sprites_list + (BOSS_SLOT_INDEX+1)*SPRITE_STRUCT_SIZE
-    jae .screen_relative
-    add dx, bp
-.screen_relative:
-
-    ; If movement mode byte is 1: cosine table drives X oscillation; Y advances relative to terrain.
-    cmp byte [si+SPRITE_MOVE_MODE], 1
-    jne .linear_y
-    mov ax, [si+SPRITE_VY]    ; VY = cosine phase index
-    inc ax
-    cmp ax, 40
-    jb .cos_idx_ok
-    xor ax, ax
-.cos_idx_ok:
-    mov [si+SPRITE_VY], ax
-    shl ax, 1
-    mov bx, ax
-    mov ax, [cosine_table_40+bx]
-    mov [si+SPRITE_X], ax     ; set X from cosine table (absolute position)
-    shr ax, 1
-    shr ax, 1
-    mov [si+SPRITE_X_BYTE], ax
-    mov di, dx
-    inc di                    ; one extra pixel per frame
-    jmp .y_updated
-
-.linear_y:
-    mov di, dx
-    add di, [si+SPRITE_VY]     ; new y
-
-.y_updated:
-    mov [si+SPRITE_Y], di
-    ; Out-of-bounds check on full sprite rectangle.
-    mov ax, [si+SPRITE_X]
-    test ax, 8000h
-    jnz .out_of_bounds
-    cmp ax, HUD_WIDTH
-    jae .x_in_playfield
-    cmp si, sprites_list + 24*SPRITE_STRUCT_SIZE
-    jb .out_of_bounds
-    cmp si, sprites_list + PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE
-    je .out_of_bounds
-.x_in_playfield:
-    mov bx, [si+SPRITE_PTR]
-    mov dx, [bx]                   ; width_pixels
-    add dx, ax
-    cmp dx, 320
-    ja .out_of_bounds
-
-    mov ax, di                     ; y
-    test ax, 8000h
-    jnz .out_of_bounds
-    mov dx, [bx+2]                 ; height_pixels
-    add dx, ax
-    cmp dx, 200
-    ja .out_of_bounds
-
-    ; Activate sprite transitioning from inactive (7) to active (0)
-    cmp byte [si+SPRITE_COLLIDE], 7
-    jne .full_vbuf
-    mov byte [si+SPRITE_COLLIDE], 0
-
-.full_vbuf:
-    ; Recompute VBUF_ADDR from scratch: y_base[y] + start_addr*2 + x_byte
-    ; BC00 mirror auto-wraps any sum > 16383 to the correct physical byte.
-    mov bx, di
-    shl bx, 1
-    mov bx, [y_base+bx]
-    mov ax, [start_addr]
-    shl ax, 1
-    add bx, ax
-    add bx, [si+SPRITE_X_BYTE]
-    mov [si+SPRITE_VBUF_ADDR], bx
-    jmp .addr_done
-
-.out_of_bounds:
-    mov byte [si+SPRITE_COLLIDE], 7
+    jae .position               ; HUD and player are screen-relative
+    add [si+SPRITE_Y], bp
+    cmp word [si+SPRITE_WAIT], 0
+    je .move
+    dec word [si+SPRITE_WAIT]   ; spawn frame counts toward the delay
+    jnz .position
+.move:
+    call word [si+SPRITE_MOTION]
+.position:
+    call position_sprite
 .addr_done:
-
     pop cx
     add si, SPRITE_STRUCT_SIZE
     dec cx
@@ -1250,6 +1098,45 @@ update_sprites:
     pop si
     pop di
     pop bp
+    ret
+
+; Shared by new placements and active sprites. SI points to the slot.
+; Checks out of bounds for the sprite, updates its memory position and updates its collision status if necessary.
+position_sprite:
+    mov ax, [si+SPRITE_X]
+    cmp ax, HSIZE
+    jae .outside
+    cmp ax, HUD_WIDTH
+    jae .check_size
+    cmp si, sprites_list + (BOSS_SLOT_INDEX+1)*SPRITE_STRUCT_SIZE
+    jb .outside
+    cmp si, sprites_list + PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE
+    je .outside
+.check_size:
+    mov bx, [si+SPRITE_PTR]
+    mov dx, [bx]
+    add dx, ax
+    cmp dx, HSIZE
+    ja .outside
+    mov bx, [si+SPRITE_Y]
+    cmp bx, VSIZE 
+    jae .outside
+    mov dx, [si+SPRITE_HEIGHT]
+    add dx, bx
+    cmp dx, VSIZE
+    ja .outside
+
+    shr ax, 1
+    shr ax, 1
+    shl bx, 1
+    add ax, [y_base+bx]
+    mov dx, [start_addr]
+    shl dx, 1
+    add ax, dx
+    mov [si+SPRITE_VBUF_ADDR], ax
+    ret
+.outside:
+    mov byte [si+SPRITE_COLLIDE], 7
     ret
 
 ; -----------------------------
@@ -1349,31 +1236,15 @@ respawn_player:
 
     mov ax, [player_spawn_x]
     mov [si+SPRITE_X], ax
-    shr ax, 1
-    shr ax, 1
-    mov [si+SPRITE_X_BYTE], ax
-
     mov ax, [player_spawn_y]
     mov [si+SPRITE_Y], ax
 
     mov word [si+SPRITE_VX], 0
     mov word [si+SPRITE_VY], 0
-    mov byte [si+SPRITE_MOVE_MODE], 0
     mov word [si+SPRITE_POINTS], 0
-    mov word [si+SPRITE_SCROLL_DELTA_BYTES], 0
-    mov word [si+SPRITE_ACCUM_X], 0
-    mov word [si+SPRITE_ACCUM_Y], 0
-
-    mov bx, [si+SPRITE_Y]
-    shl bx, 1
-    mov bx, [y_base+bx]
-    mov ax, [start_addr]
-    shl ax, 1
-    add bx, ax
-    add bx, [si+SPRITE_X_BYTE]
-    mov [si+SPRITE_VBUF_ADDR], bx
 
     mov byte [si+SPRITE_COLLIDE], 0
+    call position_sprite
     play_sound melody
 
     pop di
@@ -1817,7 +1688,7 @@ laser_next_slot db 0
 ; ------------------------------ Precomputed Y offsets for CGA mode 4 row addressing math
 y_base:
 %assign __y 0
-%rep 200
+%rep VSIZE
 %if (__y & 1)
     dw 8192 + ((__y-1)/2)*80
 %else

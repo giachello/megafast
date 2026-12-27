@@ -1,53 +1,51 @@
-Description of the wave state machine
-=====================================
+Terrain-based runbook
+======================
 
-`runbook_rt` is a per-wave runtime state machine layered on top of static `runbook_defs`.
+Edit runbook.asm to define actors and place them in level_events.
+The only entry points are runbook_reset at game start and runbook_tick once
+per frame. The caller restores the sprite list on restart. AX supplies the
+actual downward scroll in pixels, including zero on a stationary frame.
+The tick advances world_y, updates live sprites, then consumes all due events.
 
-Core loop is in [`runbook_tick`](/Users/giac/Coding/cgahscroll/rungine.asm:45), and it runs in two passes each frame:
+Actor definitions
+-----------------
 
-1. Pass 1 (`delay + lock`):
-- Decrements `WAVE_RT_DELAY_REMAIN`; when it expires, it arms another wave via `WAVE_RT_DELAY_TARGET` (`runbook_arm_wave_by_id`).
-- Selects one exclusive wave (if any) as `runbook_exclusive_owner`; only that wave can run in pass 2.
+    ACTOR rocket_right, missile_right, 0, move_linear, 2, 0, 90
+    ACTOR invader, alien_ship, 100, move_cosine, 0, 1, 0, 2
 
-2. Pass 2 (`start + spawn`):
-- Skips non-owner waves if an exclusive owner exists.
-- For each wave, state progression is effectively:
+Arguments are name, bitmap, points, motion routine, VX, VY, then optional
+delay in frames, cosine phase (0..39) and boss flag. Optional values default
+to zero. The boss flag reserves slot 23 and enables the game's boss checks.
 
-`Disabled`
-- `WAVE_RT_ENABLED=0`, ignored by auto-start checks.
-- Entered by `runbook_disable_wave_by_id` / `runbook_stop_other_waves`.
+Movement is relative to terrain. Zero velocity keeps an actor on its ledge.
+A delay of 90 holds the actor on frames 0 through 89, including its spawn
+frame. Motion begins on frame 90. Zero delay begins on the first update
+after spawning. move_cosine adds a 40-frame horizontal oscillation to the
+linear drift. Its phase determines where on the curve the actor starts.
+HUD and player slots stay in screen coordinates.
 
-`Idle/Waiting`
-- `PENDING=0`, not armed.
-- Waits for either explicit arm (`WAVE_RT_ARMED=1`) or auto-start condition:
-  - enabled
-  - repeats allowed (`REPEATS_LEFT > 0` unless forever)
-  - `runbook_clock >= WAVE_RT_NEXT_START`
+To add a movement primitive, supply a near routine label in ACTOR. SI points
+to the sprite and BP holds the scroll delta already added to SPRITE_Y.
+Update SPRITE_X and SPRITE_Y in pixels. AX, BX, CX and DX are scratch.
+Preserve all other registers. SPRITE_STATE is a private word cleared on
+spawn. Return with RET, or jump to move_linear to apply velocity as well.
+The engine handles clipping, address calculation and slot reuse.
 
-`Armed`
-- Explicit/manual trigger path: clears `ARMED`, immediately queues a burst (`PENDING=def.spawns`, `GAP=0`).
+Level placement
+---------------
 
-`Burst Active`
-- `PENDING>0`
-- If `GAP>0`, decrements cooldown.
-- If `GAP=0`, tries one spawn (`runbook_spawn_kind`).
-  - spawn fail: stay in same state, retry next tick.
-  - spawn success: `PENDING--`
-    - if more pending: set `GAP=def.gap`
-    - if burst finished: may schedule delayed follow-up wave (on final repeat only).
+    PLACE 502, 48, rocket_right
+    PLACE 532, 48, rocket_right
 
-`Delayed Follow-up Pending`
-- `DELAY_TARGET!=WAVE_DISABLE_ID`, `DELAY_REMAIN` counts down in pass 1.
-- On expiry, target wave gets armed.
+Arguments are world Y, screen X including the HUD, and actor name. Keep
+placements in ascending Y order. Equal positions are allowed. World Y counts
+pixels scrolled since reset. The actor's top reaches screen Y=0 at that
+distance. Crossing a placement by one pixel starts the actor at screen Y=1.
+The renderer requires the full rectangle to fit. A missed placement is
+skipped when all pooled slots are busy.
 
-The runtime fields being mutated are:
-- enable/control: `ENABLED`, `ARMED`
-- burst pacing: `PENDING`, `GAP`
-- schedule: `NEXT_START`, `REPEATS_LEFT`
-- chain trigger: `DELAY_TARGET`, `DELAY_REMAIN`
-
-Helpers that make those transitions explicit are:
-- [`runbook_queue_burst_from_def`](/Users/giac/Coding/cgahscroll/rungine.asm:217)
-- [`runbook_maybe_schedule_on_complete`](/Users/giac/Coding/cgahscroll/rungine.asm:225)
-- [`runbook_clear_rt_state_in_di`](/Users/giac/Coding/cgahscroll/rungine.asm:245)
-
+RANDOM_X selects a position within the existing fixed mountain margins.
+It does not inspect individual terrain rows. ROCKS_UNTIL emits asteroid
+placements below its argument (exclusive) at assembly time. The alien groups
+also expand at assembly time. The runtime reads one sorted list of six-byte
+records terminated by a world Y of 65535.

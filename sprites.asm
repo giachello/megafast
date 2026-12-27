@@ -10,16 +10,15 @@ SPRITE_VX equ 6
 SPRITE_VY equ 8
 SPRITE_VBUF_ADDR equ 10
 SPRITE_COLLIDE equ 12
-SPRITE_MOVE_MODE equ 13
-SPRITE_SCROLL_DELTA_BYTES equ 14
-SPRITE_ACCUM_X equ 16
-SPRITE_ACCUM_Y equ 18
+SPRITE_PHASE equ 13
+SPRITE_MOTION equ 14
+SPRITE_WAIT equ 16
+SPRITE_STATE equ 18
 SPRITE_DRAW_BYTES equ 20
 SPRITE_HEIGHT equ 22
 SPRITE_PIC_PTR equ 24
-SPRITE_X_BYTE equ 26
-SPRITE_POINTS equ 28
-SPRITE_STRUCT_SIZE equ 30
+SPRITE_POINTS equ 26
+SPRITE_STRUCT_SIZE equ 28
 
 cosine_table_40 dw 150,	149,	148,	145,	140,	135,	129,	123,	115,	108,	100,	92,	85,	77,	71,	65,	60,	55,	52,	51,	50,	51,	52,	55,	60,	65,	71,	77,	85,	92,	100,	108,	115,	123,	129,	135,	140,	145,	148,	149
 
@@ -31,32 +30,21 @@ cosine_table_40 dw 150,	149,	148,	145,	140,	135,	129,	123,	115,	108,	100,	92,	85
     dw %5             ; vy
     dw 0FFFFh         ; vbuf_addr
     db %6             ; collide
-    db %7             ; move mode
-    dw 0              ; scroll bytes since last update
-    dw 0              ; accumulated x movement
-    dw 0              ; accumulated y movement
+    db %7             ; phase
+    dw 0              ; motion routine
+    dw 0              ; movement delay
+    dw 0              ; private motion state
     dw 0              ; cached draw bytes
     dw 0              ; cached height
     dw 0              ; cached pic ptr
-    dw 0              ; cached x byte (x/4)
     dw %8             ; points awarded when this sprite starts exploding
 %endmacro
 
-; SPRITE_ENTRY Bitmap, X, Y, speed X, speed Y (or index into cosine table), collision status, movement mode  
-; the first 24 items are arbitrary, only entries 24-31 are fixed.
+; SPRITE_ENTRY Bitmap, X, Y, speed X, speed Y, collision status, phase, points
+; Slots 0..22 are pooled, 23 is the boss, 24..30 are HUD, 31 is the player.
 sprites_list:
-    ; 0
-    SPRITE_ENTRY alien_ship, 0, 0, -2, 0, 7, 1, 100
-    ; 1
-    SPRITE_ENTRY alien_ship, 0, 0, -2, 10, 7, 1, 100
-    ; 2
-    SPRITE_ENTRY alien_ship, 0, 0, -2, 20, 7, 1, 100
-    ; 3
-    SPRITE_ENTRY alien_ship, 0, 0, -2, 30, 7, 1, 100
-
-%rep 20
-    ; 2..30 inactive
-    SPRITE_ENTRY asteroid, 0, 0, 0, 0, 7, 0, 10
+%rep BOSS_SLOT_INDEX+1
+    SPRITE_ENTRY asteroid, 0, 0, 0, 0, 7, 0, 0
 %endrep
 
     ; score and ships indicator
