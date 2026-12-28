@@ -111,10 +111,13 @@ RANDOM_X equ -1
     %endrep
 %endmacro
 
-; looking at the terrain bitmap, add 12 to the x, and use the y.
+; looking at the terrain bitmap:
+; add 12 to the x. For sprites on the right side of terrain, subtract sprite size.
+; ensure x coords are 4 pixel aligned.
+; 
 
 level_events:
-    PLACE 54,40, rocket_right
+    PLACE 54,36, rocket_right
     PLACE 70,286, rocket_left
     INVADER_WAVE 390, 160, 100
     PLACE 502, 48, rocket_right
@@ -122,9 +125,9 @@ level_events:
     PLACE 554, 16, rocket_right
 
     INVADER_WAVE 900, 160, 60
-    INVADER_WAVE 1280
-    INVADER_WAVE 1990
-    INVADER_WAVE 2560
+    INVADER_WAVE 1480
+    INVADER_WAVE 2080, 160, 100
+    INVADER_WAVE 2600, 180, 100
 
     PLACE 2760, 144, boss
     ROCKS_UNTIL rock_end

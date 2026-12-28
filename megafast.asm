@@ -33,7 +33,7 @@ SC_CODE_MASK   EQU 7Fh
 
 ;CLOCK_TICKS EQU 19912 ; number of PIT ticks for ~1/59.94 Hz delay (for smooth scrolling)
 CLOCK_TICKS EQU 39824 ; number of PIT ticks for ~1/30s delay (for smooth scrolling)
-;CLOCK_TICKS EQU 0 ; standard 18.2 Hz rate
+; CLOCK_TICKS EQU 0 ; standard 18.2 Hz rate
 SCROLL_INTERVAL EQU 2 ; frames per two-scanline scroll step
 CGA_BASE EQU 0B800h
 CGA_START_ADDR EQU 0 ; start address

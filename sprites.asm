@@ -77,15 +77,16 @@ db 0AFh,07Fh,0FFh,0EAh
 db 008h,055h,055h,0A0h
 db 000h,0A0h,000h,000h
 
+; Flush tail for mounting against the right mountain.
 missile_left dw 16,8,4
-db 000h,000h,00Ah,000h
-db 00Ah,0FFh,0FDh,020h
-db 0A9h,055h,055h,0F8h
-db 000h,000h,02Ah,000h
-db 000h,000h,02Ah,000h
-db 0ABh,0FFh,0FDh,0FAh
-db 00Ah,055h,055h,020h
-db 000h,000h,00Ah,000h
+db 000h,000h,000h,00Ah
+db 00Ah,0FFh,0FDh,0AAh
+db 0A9h,055h,055h,0D5h
+db 000h,000h,000h,02Ah
+db 000h,000h,000h,02Ah
+db 0ABh,0FFh,0FDh,0FDh
+db 00Ah,055h,055h,0AAh
+db 000h,000h,000h,00Ah
 
 alien_ship dw 16,8,4
 db 00h,020h,00h,080h
