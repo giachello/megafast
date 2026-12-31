@@ -4,6 +4,7 @@ runbook_reset:
     mov word [world_y], 0
     mov word [next_event], level_events
     mov byte [boss_active], 0
+    mov byte [burst_round], 0
     ret
 
 runbook_tick:

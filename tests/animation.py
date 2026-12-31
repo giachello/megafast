@@ -7,12 +7,15 @@ from types import SimpleNamespace
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_16
 from unicorn.x86_const import (
-    UC_X86_REG_BX, UC_X86_REG_CX, UC_X86_REG_DI, UC_X86_REG_ES,
+    UC_X86_REG_EFLAGS, UC_X86_REG_BX, UC_X86_REG_CX, UC_X86_REG_DI, UC_X86_REG_ES,
     UC_X86_REG_AX, UC_X86_REG_DX, UC_X86_REG_IP, UC_X86_REG_SI, UC_X86_REG_SP,
 )
 
 # Export addresses from the real program without shipping a test table in the COM.
 names = """
+init_sprites seed_sprites_list_defaults start_new_game advance_level level_card_active level_number
+level_text ticks_elapsed tick_level_card LEVEL_TICKS world_y level_events
+tick_boss_bursts burst_round draw_sprites erase_sprites
 draw_sprite clear_sprite runbook_reset runbook_tick sprites_list next_event test_events
 missile_right missile_left alien_ship alien_left alien_right boss_ship boss_active
 asteroid asteroid_90 asteroid_180 asteroid_270 start_addr
@@ -63,7 +66,7 @@ def call(addr, ax=0):
     cpu.reg_write(UC_X86_REG_SP, 0xff00)
     cpu.mem_write(0xff00, pack("<H", 0xfff0))
     cpu.reg_write(UC_X86_REG_AX, ax)
-    cpu.emu_start(addr, 0xfff0, count=30000)
+    cpu.emu_start(addr, 0xfff0, count=200000)
     assert cpu.reg_read(UC_X86_REG_IP) == 0xfff0
 
 
@@ -137,6 +140,10 @@ assert word(rock) == sym.asteroid
 # A fresh encounter stays on screen for 536 updates, irrespective of terrain.
 def encounter():
     cpu.mem_write(256, data)
+    cpu.reg_write(UC_X86_REG_ES, 0x2000)
+    cpu.mem_write(0x20000, bytes(16384))
+    call(sym.init_sprites)
+    call(sym.erase_sprites)
     call(sym.runbook_reset)
     cpu.mem_write(sym.next_event, pack("<H", sym.test_events))
     tick()
@@ -180,15 +187,53 @@ for expected in [5, 1, 0]:
     if expected:
         tick()
         assert word(boss) == sym.boss_ship and word(sym.score) == 0
-for bitmap in explosions:
-    tick()
-    assert word(boss) == bitmap
-tick()
-assert byte(boss + sym.SPRITE_COLLIDE) == 6 and word(sym.score) == 1000
-encounter()
-# Exercise both odd and even byte widths at normal and wrapping CGA addresses.
+# Eight simultaneous explosions run through all four frames, four times.
 video = 0x20000
 cpu.reg_write(UC_X86_REG_ES, video >> 4)
+layouts = set()
+for group in range(4):
+    for bitmap in explosions:
+        call(sym.tick_boss_bursts)
+        assert not cpu.reg_read(UC_X86_REG_EFLAGS) & 1
+        assert byte(sym.burst_round) == group + 1
+        assert all(word(slot) == bitmap for slot in slots[:8])
+        positions = frozenset((word(slot+sym.SPRITE_X), word(slot+sym.SPRITE_Y))
+                              for slot in slots[:8])
+        assert len(positions) == 8
+        layouts.add(positions)
+        call(sym.draw_sprites)
+        call(sym.erase_sprites)
+assert len(layouts) == 4
+call(sym.tick_boss_bursts)
+assert cpu.reg_read(UC_X86_REG_EFLAGS) & 1
+assert word(sym.score) == 1000
+
+# Seed and restore with ES pointing at CGA, as it does in the game.
+cpu.mem_write(256, data)
+call(sym.seed_sprites_list_defaults)
+cpu.mem_write(sym.ticks_elapsed, pack("<H", 65530))
+# Supply a visible mock BIOS font and test that the level banner disappears.
+cpu.mem_write(0xffa6e, bytes([255])*128*8)
+call(sym.start_new_game)
+assert cpu.mem_read(sym.level_text, 8) == b"LEVEL 1\0"
+assert byte(video + 48*80 + 33) != 0
+for elapsed in (sym.LEVEL_TICKS-1, sym.LEVEL_TICKS):
+    cpu.mem_write(sym.ticks_elapsed, pack("<H", (65530+elapsed) % 65536))
+    call(sym.tick_level_card)
+    assert byte(sym.level_card_active) == (elapsed < sym.LEVEL_TICKS)
+assert byte(video + 48*80 + 33) == 0
+cpu.mem_write(sym.score, pack("<H", 1000))
+cpu.mem_write(sym.lives, b"\x02")
+cpu.mem_write(sym.level_number, pack("<H", 9))
+cpu.mem_write(boss + sym.SPRITE_COLLIDE, b"\x00")
+call(sym.advance_level)
+assert cpu.mem_read(sym.level_text, 9) == b"LEVEL 10\0"
+assert word(sym.score) == 1000 and byte(sym.lives) == 2
+assert byte(boss + sym.SPRITE_COLLIDE) == 7 and byte(slots[30]+sym.SPRITE_COLLIDE) == 7
+assert word(sym.world_y) == 0 and word(sym.next_event) == sym.level_events
+assert not byte(sym.boss_active) and not byte(sym.burst_round)
+cpu.mem_write(video, bytes(16384))
+# Exercise both odd and even byte widths at normal and wrapping CGA addresses.
 mines = [sym.mine_0, sym.mine_1, sym.mine_2, sym.mine_3]
 fighters = [sym.alien_ship, sym.alien_left, sym.alien_right]
 for bitmap in mines + fighters:

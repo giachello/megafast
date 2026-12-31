@@ -34,6 +34,9 @@ SC_CODE_MASK   EQU 7Fh
 ;CLOCK_TICKS EQU 19912 ; number of PIT ticks for ~1/59.94 Hz delay (for smooth scrolling)
 CLOCK_TICKS EQU 39824 ; number of PIT ticks for ~1/30s delay (for smooth scrolling)
 ; CLOCK_TICKS EQU 0 ; standard 18.2 Hz rate
+; The PIT interprets a zero divisor as 65536.
+PIT_DIVISOR EQU ((CLOCK_TICKS-1) & 0FFFFh)+1
+LEVEL_TICKS EQU (1193182 + PIT_DIVISOR/2) / PIT_DIVISOR
 SCROLL_INTERVAL EQU 2 ; frames per two-scanline scroll step
 CGA_BASE EQU 0B800h
 CGA_START_ADDR EQU 0 ; start address
@@ -90,6 +93,7 @@ start:
     ; Set DS = CS
     push cs
     pop ds
+    call load_high_scores
     ; Set ES = CGA base for direct screen access
     mov ax, CGA_BASE
     mov es, ax
@@ -128,6 +132,14 @@ scroll_loop:
     jmp .wait_tick
 .got_tick:
     mov byte [tick_flag], 0
+    cmp byte [level_card_active], 0
+    je .playing
+    call read_key_event
+    cmp al, SC_ESC
+    je exit_to_dos
+    call tick_level_card
+    jmp scroll_loop
+.playing:
 
 %ifdef DEBUG_TICKS
     call record_ticks
@@ -142,6 +154,19 @@ scroll_loop:
     call erase_sprites
     ; Erase laser at old position
     call erase_laser
+
+    ; Freeze terrain and gameplay until all four bursts have been drawn.
+    cmp byte [boss_active], 0
+    je .read_input
+    cmp byte [boss_hp], 0
+    jne .read_input
+    call tick_boss_bursts
+    jc .next_level
+    call draw_sprites
+    jmp scroll_loop
+.next_level:
+    call advance_level
+    jmp scroll_loop
 
 
 ; Handle keyboard input (before scroll so VBUF_ADDR recompute sees latest X/Y)
@@ -305,15 +330,11 @@ scroll_loop:
 .do_respawn:
     call respawn_player
 
-    ; Boss resolution:
-    ; - collide=6: player killed boss => victory
-    ; - collide=7 or x<=0 while alive: boss reached bottom => restart game
+    ; A surviving boss reaching the bottom restarts the game.
 .boss_status_check:
     cmp byte [boss_active], 0
     je .check_game_over
     mov al, [sprites_list+BOSS_SLOT_INDEX*SPRITE_STRUCT_SIZE+SPRITE_COLLIDE]
-    cmp al, 6
-    je .boss_victory
     cmp al, 7
     je .boss_failed
     cmp al, 0
@@ -323,9 +344,6 @@ scroll_loop:
 .boss_failed:
     call start_new_game
     jmp scroll_loop
-.boss_victory:
-    mov byte [victory_flag], 1
-    jmp exit_to_dos
 .check_game_over:
     cmp byte [lives], 0
     je exit_to_dos
@@ -336,20 +354,10 @@ scroll_loop:
 
     jmp scroll_loop
 
-    ; Back to text mode
+    ; Keep the game timer running for the two-second GAME OVER message.
 exit_to_dos:
-    call restore_int1c
-    call restore_int9
-    xor ax, ax
-    call set_pit_rate ; set clock back to 18.2hz
-
     stop_sound
-    mov ax, game_over_text
-    cmp byte [victory_flag], 0
-    je .print_end_text
-    mov ax, victory_text
-.print_end_text:
-    mov bx, ax
+    mov bx, game_over_text
     mov ax, 0bbh
     push ax                        ; color mask
     mov ax, 96
@@ -360,10 +368,17 @@ exit_to_dos:
     call write_string
     add sp, 8
 
-
-    mov ah, 00h     ; Wait for key
-    int 16h
-
+    mov bx, [ticks_elapsed]
+.wait_game_over:
+    mov ax, [ticks_elapsed]
+    sub ax, bx
+    cmp ax, 2*LEVEL_TICKS
+    jb .wait_game_over
+    call restore_int1c
+    call restore_int9
+    xor ax, ax
+    call set_pit_rate
+    call high_score_screen
 
     mov ax, 0003h ; restore text mode
     int 10h
@@ -703,7 +718,11 @@ seed_sprites_list_defaults:
     mov si, sprites_list
     mov di, sprites_list_seed
     mov cx, (32*SPRITE_STRUCT_SIZE)/2
+    push es
+    push ds
+    pop es
     rep movsw
+    pop es
     pop cx
     pop di
     pop si
@@ -711,6 +730,13 @@ seed_sprites_list_defaults:
 
 ; Reset all gameplay state and restart a fresh run.
 start_new_game:
+    mov word [level_number], 1
+    mov word [score], 0
+    mov byte [lives], 3
+    jmp start_level
+advance_level:
+    inc word [level_number]
+start_level:
     push ax
     push bx
     push cx
@@ -725,7 +751,11 @@ start_new_game:
     mov si, sprites_list_seed
     mov di, sprites_list
     mov cx, (32*SPRITE_STRUCT_SIZE)/2
+    push es
+    push ds
+    pop es
     rep movsw
+    pop es
 
     mov word [start_addr], CGA_START_ADDR
     mov byte [scroll_counter], 0
@@ -736,27 +766,144 @@ start_new_game:
 
     mov word [laser_active_arr], 0
     mov word [laser_active_arr+2], 0
-    mov word [score], 0
-    mov byte [lives], 3
     mov byte [player_respawn_delay], 0
     call runbook_reset
-    mov byte [victory_flag], 0
-
-    call init_sprites
-    call update_score_display
-
-    mov ax, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X]
-    mov [player_spawn_x], ax
-    mov ax, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_Y]
-    mov [player_spawn_y], ax
-
-    set_cga_palette 0,1,1 ; blue background
-
+    ; The seed has three life icons. Hide those lost in previous levels.
+    cmp byte [lives], 3
+    jae .card
+    mov byte [sprites_list+30*SPRITE_STRUCT_SIZE+SPRITE_COLLIDE], 7
+    cmp byte [lives], 2
+    jae .card
+    mov byte [sprites_list+29*SPRITE_STRUCT_SIZE+SPRITE_COLLIDE], 7
+.card:
+    set_cga_palette 0,1,0
+    call show_level_card
     pop di
     pop si
     pop cx
     pop bx
     pop ax
+    ret
+
+; Build a centered decimal label, including multi-digit level numbers.
+show_level_card:
+    mov ax, [level_number]
+    mov bx, 10
+    xor cx, cx
+.digit:
+    xor dx, dx
+    div bx
+    add dl, '0'
+    push dx
+    inc cx
+    or ax, ax
+    jnz .digit
+    mov di, level_text+6
+    mov bx, (HSIZE-6*8)/2
+.store:
+    pop ax
+    mov [di], al
+    inc di
+    sub bx, 4
+    loop .store
+    mov byte [di], 0
+    mov ax, 0FFh
+    push ax
+    mov ax, (VSIZE-8)/2
+    push ax
+    push bx
+    mov ax, level_text
+    push ax
+    call write_string
+    add sp, 8
+    mov ax, [ticks_elapsed]
+    mov [level_card_start], ax
+    mov byte [level_card_active], 1
+    ret
+
+tick_level_card:
+    mov ax, [ticks_elapsed]
+    sub ax, [level_card_start]
+    cmp ax, LEVEL_TICKS
+    jb .waiting
+    mov byte [level_card_active], 0
+    call clear_screen
+    call update_score_display
+    call init_sprites
+    mov ax, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X]
+    mov [player_spawn_x], ax
+    mov ax, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_Y]
+    mov [player_spawn_y], ax
+    set_cga_palette 0,1,1
+.waiting:
+    ret
+
+; Reuse the first eight enemy slots after erasing the final gameplay frame.
+; Each group starts together, so the first slot signals completion for all.
+tick_boss_bursts:
+    push si
+    push di
+    mov si, sprites_list
+    cmp byte [burst_round], 0
+    jne .animate
+    mov ax, [sprites_list+BOSS_SLOT_INDEX*SPRITE_STRUCT_SIZE+SPRITE_POINTS]
+    add [score], ax
+    call update_score_display
+    mov word [laser_active_arr], 0
+    mov word [laser_active_arr+2], 0
+    mov di, sprites_list + 8*SPRITE_STRUCT_SIZE
+    mov cx, BOSS_SLOT_INDEX+1-8
+.hide:
+    mov byte [di+SPRITE_COLLIDE], 6
+    add di, SPRITE_STRUCT_SIZE
+    loop .hide
+    jmp .begin
+.animate:
+    mov cx, 8
+.next_frame:
+    call tick_animation
+    jc .finished_round
+    add si, SPRITE_STRUCT_SIZE
+    loop .next_frame
+    jmp .draw
+.finished_round:
+    cmp byte [burst_round], 4
+    je .done
+.begin:
+    play_sound sound_explosion
+    xor bx, bx
+    mov bl, [burst_round]
+    mov cl, 4
+    shl bx, cl
+    add bx, burst_offsets
+    inc byte [burst_round]
+    mov cx, 8
+.spawn:
+    xor ax, ax
+    mov al, [bx]
+    add ax, [sprites_list+BOSS_SLOT_INDEX*SPRITE_STRUCT_SIZE+SPRITE_X]
+    mov [si+SPRITE_X], ax
+    xor ax, ax
+    mov al, [bx+1]
+    add ax, [sprites_list+BOSS_SLOT_INDEX*SPRITE_STRUCT_SIZE+SPRITE_Y]
+    mov [si+SPRITE_Y], ax
+    mov byte [si+SPRITE_COLLIDE], 2
+    push bx
+    mov ax, explosion
+    call start_animation
+    call position_sprite
+    pop bx
+    add bx, 2
+    add si, SPRITE_STRUCT_SIZE
+    loop .spawn
+.draw:
+    clc
+    jmp .return
+.done:
+    stc
+.return:
+    pop di
+    pop si
     ret
 
 ; -----------------------------
@@ -1649,6 +1796,7 @@ int1c_handler:
 
 %include "utility.asm"
 %include "graphics.asm"
+%include "highscores.asm"
 %include "animation.asm"
 %include "rungine.asm"
 %include "debug.asm"
@@ -1681,7 +1829,17 @@ title_line_1 times 40 db 0
 copyright_text db " (C) THX 2026",0
 title_line_2 db "PRESS SPACE TO PLAY",0
 game_over_text db "GAME OVER",0
-victory_text db "VICTORY!",0
+level_text db "LEVEL ", 0,0,0,0,0,0
+level_number dw 1
+level_card_active db 0
+level_card_start dw 0
+burst_round db 0
+; Four groups of eight (X,Y) offsets across the 64x32 hull.
+burst_offsets:
+    db 20,8, 28,4, 36,8, 12,12, 44,12, 20,16, 28,20, 36,16
+    db  8,4, 24,0, 40,4, 52,8,  4,16, 16,20, 32,24, 48,20
+    db  0,8, 12,0, 28,8, 44,0, 56,12,  8,24, 24,20, 44,24
+    db  0,0, 16,8, 32,0, 56,4,  0,24, 16,20, 36,24, 56,24
 scratch_string times 256 db 0
 stats_pending db 0
 
@@ -1705,7 +1863,6 @@ tick_acc dw 0
 score dw 0
 lives db 3
 player_respawn_delay db 0
-victory_flag db 0
 bios_charset_ptr dw 0FA6Eh,0f000h      ; CGA font data 
 player_spawn_x dw 64
 player_spawn_y dw 64
