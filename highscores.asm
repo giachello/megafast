@@ -176,11 +176,7 @@ hi_clear:
     xor bx, bx
     mov [start_addr], bx
     call set_start_addr
-    cld
-    xor ax, ax
-    xor di, di
-    mov cx, 8192
-    rep stosw
+    call clear_screen
     set_cga_palette 0,1,0
     ret
 

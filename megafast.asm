@@ -43,12 +43,9 @@ CGA_START_ADDR EQU 0 ; start address
 CGA_WRAP_SIZE EQU 4096 ; wraparound WORDS (8192 bytes)
 PLAYER_SPRITE_INDEX EQU 31
 BOSS_SLOT_INDEX EQU 23
-HSIZE EQU 320
 VSIZE EQU 200
 BOSS_HEIGHT EQU 32
-HUD_WIDTH EQU 12
 MOUNTAIN_MAX_HEIGHT EQU 30
-TERRAIN_ROW_BYTES EQU (HSIZE-HUD_WIDTH)/4
 TICKS_ARRAY_SIZE EQU 1000
  
 LASER_Y_OFFSET EQU 12 ; where the laser fires relative to the top of the ship sprite
@@ -93,6 +90,8 @@ start:
     ; Set DS = CS
     push cs
     pop ds
+    call load_starting_level
+    jc level_load_failed
     call load_high_scores
     ; Set ES = CGA base for direct screen access
     mov ax, CGA_BASE
@@ -116,9 +115,12 @@ start:
     mov ah, 00h
     int 1Ah            ; CX:DX = ticks since midnight
     mov [seed], dx
+    cmp byte [direct_start], 0
+    jne .play
     call show_title_screen
+.play:
     call seed_sprites_list_defaults
-    call start_new_game
+    call start_selected_game
 
 
 ; ------------------------------------------------- MAIN LOOP
@@ -349,7 +351,7 @@ scroll_loop:
     je exit_to_dos
 
 %ifdef DEBUG_PALETTE
-    set_cga_palette 0,1,0 ; black background
+    call apply_level_colors
 %endif
 
     jmp scroll_loop
@@ -374,10 +376,7 @@ exit_to_dos:
     sub ax, bx
     cmp ax, 2*LEVEL_TICKS
     jb .wait_game_over
-    call restore_int1c
-    call restore_int9
-    xor ax, ax
-    call set_pit_rate
+    call restore_game_interrupts
     call high_score_screen
 
     mov ax, 0003h ; restore text mode
@@ -387,6 +386,12 @@ exit_to_dos:
     call print_ticks_array
 %endif
     ret
+
+restore_game_interrupts:
+    call restore_int1c
+    call restore_int9
+    xor ax, ax
+    jmp set_pit_rate
 
 ; -----------------------------
 ; Draw two successive terrain rows at the same offset in separate CGA banks.
@@ -420,7 +425,7 @@ next_terrain_row:
     pop es
 
     mov si, [terrain_ptr]
-    cmp si, terrain_data_end
+    cmp si, [terrain_data_end]
     jae .copy
     mov bp, HUD_WIDTH
 .run:
@@ -485,9 +490,11 @@ next_terrain_row:
     jb .run
     mov [terrain_ptr], si
     add word [terrain_tile_ptr], TERRAIN_ROW_BYTES
-    cmp word [terrain_tile_ptr], terrain_lunar_tile_end
+    mov ax, [terrain_tile_end]
+    cmp [terrain_tile_ptr], ax
     jb .copy
-    mov word [terrain_tile_ptr], terrain_lunar_tile
+    mov ax, [terrain_tile_start]
+    mov [terrain_tile_ptr], ax
 
 .copy:
     mov si, terrain_line
@@ -731,6 +738,7 @@ seed_sprites_list_defaults:
 ; Reset all gameplay state and restart a fresh run.
 start_new_game:
     mov word [level_number], 1
+start_selected_game:
     mov word [score], 0
     mov byte [lives], 3
     jmp start_level
@@ -746,6 +754,8 @@ start_level:
     stop_sound
     call clear_screen
 
+    call select_level_file
+
     ; Restore sprite list defaults.
     cld
     mov si, sprites_list_seed
@@ -759,8 +769,10 @@ start_level:
 
     mov word [start_addr], CGA_START_ADDR
     mov byte [scroll_counter], 0
-    mov word [terrain_ptr], terrain_data
-    mov word [terrain_tile_ptr], terrain_lunar_tile
+    mov ax, [terrain_start]
+    mov [terrain_ptr], ax
+    mov ax, [terrain_tile_start]
+    mov [terrain_tile_ptr], ax
     mov bx, [start_addr]
     call set_start_addr
 
@@ -776,13 +788,28 @@ start_level:
     jae .card
     mov byte [sprites_list+29*SPRITE_STRUCT_SIZE+SPRITE_COLLIDE], 7
 .card:
-    set_cga_palette 0,1,0
+    xor al, al                  ; black backdrop for the level label
+    call apply_level_palette
     call show_level_card
     pop di
     pop si
     pop cx
     pop bx
     pop ax
+    ret
+
+; CGA color select: background in bits 0..3, bright foreground in bit 4,
+; palette selection in bit 5. The level card supplies its own background.
+apply_level_colors:
+    mov al, [level_buffer+level_header.background]
+apply_level_palette:
+    or al, 10h
+    cmp byte [level_buffer+level_header.palette], 0
+    je .write
+    or al, 20h
+.write:
+    mov dx, 03D9h
+    out dx, al
     ret
 
 ; Build a centered decimal label, including multi-digit level numbers.
@@ -834,7 +861,7 @@ tick_level_card:
     mov [player_spawn_x], ax
     mov ax, [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_Y]
     mov [player_spawn_y], ax
-    set_cga_palette 0,1,1
+    call apply_level_colors
 .waiting:
     ret
 
@@ -1798,6 +1825,8 @@ int1c_handler:
 %include "graphics.asm"
 %include "highscores.asm"
 %include "animation.asm"
+%include "level_format.inc"
+%include "level_loader.asm"
 %include "rungine.asm"
 %include "debug.asm"
 
@@ -1812,8 +1841,8 @@ section .data align=16
 ; -----------------------------
 seed  dw 0
 scroll_counter db 0
-terrain_ptr dw terrain_data
-terrain_tile_ptr dw terrain_lunar_tile
+terrain_ptr dw 0
+terrain_tile_ptr dw 0
 terrain_line times HSIZE/4 db 0
 terrain_left_masks db 0FFh, 03Fh, 00Fh, 003h
 terrain_right_masks db 0C0h, 0F0h, 0FCh, 0FFh
@@ -1831,6 +1860,7 @@ title_line_2 db "PRESS SPACE TO PLAY",0
 game_over_text db "GAME OVER",0
 level_text db "LEVEL ", 0,0,0,0,0,0
 level_number dw 1
+direct_start db 0
 level_card_active db 0
 level_card_start dw 0
 burst_round db 0
@@ -1889,7 +1919,6 @@ y_base:
 %include "sprites.asm"
 %include "sounds.asm"
 %include "sequences.asm"
-%include "runbook.asm"
 
 sprites_list_seed times (32*SPRITE_STRUCT_SIZE) db 0
 
@@ -1898,6 +1927,8 @@ ticks_array times TICKS_ARRAY_SIZE dw 0
 ticks_index dw 0
 %endif
 
-%include "images/terrain-lunar-tile.asm"
-%include "images/terrain.asm"
-terrain_data_end:
+; The DOS loader leaves the rest of the COM segment available for level data.
+; Keep this in BSS so the executable contains no zero-filled level buffer.
+section .bss
+level_buffer resb 1
+section .data

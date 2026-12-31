@@ -1,11 +1,69 @@
 Terrain-based runbook
 ======================
 
-Edit runbook.asm to define actors and place them in level_events.
+Edit runbook1.asm or runbook2.asm to define actors and place them in level_events.
+Run make LEVEL1.BIN or make LEVEL2.BIN after editing the level. No new COM
+build is needed unless you add engine resources or change the format.
 The only entry points are runbook_reset at game start and runbook_tick once
 per frame. The caller restores the sprite list on restart. AX supplies the
 actual downward scroll in pixels, including zero on a stationary frame.
 The tick advances world_y, updates live sprites, then consumes all due events.
+
+Level binary, version 2
+-----------------------
+
+level1.asm and level2.asm are standalone NASM sources assembled at ORG 0.
+Keep both binaries in the DOS working directory. Startup loads the file for the requested level (default 1).
+On each level change, select_level_file loads the matching file into the
+same buffer before resetting terrain, tile and event pointers. Odd levels
+use LEVEL1.BIN, even levels use LEVEL2.BIN. Score and lives carry forward.
+load_level takes DS:DX pointing at a filename and returns carry on failure.
+
+The 20-byte header contains the four ASCII bytes MFLV followed by seven
+unsigned little-endian words and two color bytes. Offsets start at byte zero.
+
+    Byte   Field
+       4   Version (2)
+       6   Tile start (20)
+       8   RLE terrain start
+      10   Actor templates start
+      12   Events start
+      14   End of file, exclusive (exact file length)
+      16   Mine actor template offset for the boss
+      18   CGA background index (0..15)
+      19   Foreground palette (0 green/red/yellow, 1 cyan/magenta/white)
+
+Edit LEVEL_COLORS in level1.asm or level2.asm and rebuild that binary.
+For example, LEVEL_COLORS CGA_BLACK, CYAN_MAGENTA_WHITE selects black
+with cyan, magenta and white. The level label uses the selected palette
+on black. Gameplay uses the configured background. Both palettes use
+bright foreground colors.
+
+Sections are contiguous with no padding. Subtract adjacent offsets to
+obtain byte lengths. The tile is one or more 77-byte rows of packed CGA
+pixels. It repeats vertically. Terrain is a stream of nonzero 7-bit run
+lengths with bit 7 marking solid rock. Each row totals 308 pixels.
+A level with fewer terrain rows than gameplay distance scrolls into blank
+space after its last row.
+
+Templates are 16 bytes. In order they contain six words (bitmap ID, points,
+motion ID, signed VX and VY, delay), two bytes (phase and boss flag) and
+an animation ID word. Zero animation means static. Include a mine template
+even if the level has no boss. Each six-byte event is three words (world Y,
+X or FFFFh for random X, and a file offset to a template). Equal Y values
+are allowed. An empty event section is valid. There is no terminator.
+
+level_format.inc is shared between the two builds. Append new bitmap,
+movement and sequence labels to the corresponding RESOURCES list to give
+them stable one-based IDs. Reordering IDs or changing record sizes requires
+a new format version. Executable routines stay in the COM. The loader
+checks boundaries, terrain runs, IDs and event references, then converts
+the offsets and IDs to near pointers in RAM. The original file is unchanged.
+The entire file must fit between level_buffer and the stack with 4096 bytes
+reserved for stack growth. Larger files are rejected before play.
+
+Run python3 tests/levels.py with NASM and Unicorn to exercise file loading,
+terrain scrolling, event dispatch, variable section lengths and error paths.
 
 Actor definitions
 -----------------
@@ -74,8 +132,9 @@ This example moves the left edge of each ship from X=110 to X=210.
 Center and width both default to 100. Each wave uses the same 40-frame
 period. Changing the center requires no additional table.
 
-Widths 60, 100 and 160 are available. Add a line such as COSINE_WIDTH 120
-beside the other widths in runbook.asm to define cosine_120 and invader_120.
+Widths 30, 60, 100, 120 and 160 are available. For another width, add
+COSINE_WIDTH in rungine.asm, append its cosine routine to motion_ids in
+level_format.inc, and add the matching INVADER_TYPE in runbook1.asm.
 Each width shares one 40-byte table of signed steps across all its ships.
 For individual PLACE entries X remains the initial position, not the center.
 
@@ -93,7 +152,8 @@ The renderer requires the full rectangle to fit. A missed placement is
 skipped when all pooled slots are busy.
 
 RANDOM_X selects a position within the existing fixed mountain margins.
-It does not inspect individual terrain rows. PLACE automatically merges asteroid
+If the first CGA byte (four pixels) contains scenery, the event is skipped
+without retrying. Fixed X placements bypass this check. PLACE merges asteroid
 placements every 40 pixels up to rock_end (exclusive) at assembly time. The alien groups
 also expand at assembly time. The runtime reads one sorted list of six-byte
-records terminated by a world Y of 65535.
+records ending at the file length in the header.

@@ -194,59 +194,47 @@ db 0E4h,00Dh
 db 0EEh,0BEh
 db 00Eh,0C0h
 
-; Swept-wing fighters, nose down toward the player.
-alien_left dw 16,16,4
+; Rounded wing tips and cockpit, nose down toward the player.
+alien_left dw 16,12,4
 db 000h,000h,080h,080h
-db 000h,003h,0C3h,0C0h
-db 00Ch,00Bh,0EEh,002h
-db 03Eh,0BDh,078h,02Fh
-db 09Ah,0F7h,0FFh,0F8h
-db 002h,0DEh,000h,0A8h
-db 00Bh,0E0h,000h,000h
-db 02Eh,000h,000h,000h
-db 000h,002h,0C2h,0C0h
-db 008h,001h,075h,040h
-db 02Ch,02Fh,0F8h,00Bh
-db 0BFh,0F5h,0FAh,0BCh
-db 082h,0FFh,06Ah,058h
-db 00Bh,0D8h,000h,008h
-db 00Fh,080h,000h,000h
-db 030h,000h,000h,000h
+db 000h,009h,059h,050h
+db 02Eh,0B5h,0FAh,0AEh
+db 0BEh,0D0h,07Ah,0F8h
+db 022h,0FFh,080h,0A0h
+db 00Bh,0F8h,000h,000h
+db 000h,002h,0E2h,0E0h
+db 00Ah,02Fh,0FFh,088h
+db 0BFh,095h,06Fh,0FEh
+db 096h,0F5h,0E8h,058h
+db 00Bh,05Eh,000h,000h
+db 002h,0A0h,000h,000h
 
-alien_right dw 16,16,4
+alien_right dw 16,12,4
 db 002h,002h,000h,000h
-db 003h,0C3h,0C0h,000h
-db 080h,0BBh,0E0h,030h
-db 0F8h,02Dh,07Eh,0BCh
-db 02Fh,0FFh,0DFh,0A6h
-db 02Ah,000h,0B7h,080h
-db 000h,000h,00Bh,0E0h
-db 000h,000h,000h,0B8h
-db 003h,083h,080h,000h
-db 001h,05Dh,040h,020h
-db 0E0h,02Fh,0F8h,038h
-db 03Eh,0AFh,05Fh,0FEh
-db 025h,0A9h,0FFh,082h
-db 020h,000h,027h,0E0h
-db 000h,000h,002h,0F0h
-db 000h,000h,000h,00Ch
+db 005h,065h,060h,000h
+db 0BAh,0AFh,05Eh,0B8h
+db 02Fh,0ADh,007h,0BEh
+db 00Ah,002h,0FFh,088h
+db 000h,000h,02Fh,0E0h
+db 00Bh,08Bh,080h,000h
+db 022h,0FFh,0F8h,0A0h
+db 0BFh,0F9h,056h,0FEh
+db 025h,02Bh,05Fh,096h
+db 000h,000h,0B5h,0E0h
+db 000h,000h,00Ah,080h
 
-alien_ship dw 16,16,4
+alien_ship dw 16,12,4
 db 000h,020h,008h,000h
+db 000h,056h,095h,000h
+db 02Eh,0EDh,07Bh,0B8h
+db 0BEh,0B4h,01Eh,0BEh
+db 028h,02Fh,0F8h,028h
+db 000h,00Bh,0E0h,000h
 db 000h,0B8h,02Eh,000h
-db 020h,0BFh,0FEh,008h
-db 0B2h,0F9h,06Fh,08Eh
-db 0BEh,0BDh,07Eh,0BEh
-db 0A0h,02Fh,0F8h,00Ah
-db 000h,00Bh,0E0h,000h
-db 000h,003h,0C0h,000h
-db 000h,030h,00Ch,000h
-db 000h,057h,0D5h,000h
-db 030h,0BBh,0EEh,00Ch
-db 0BFh,0F9h,06Fh,0FEh
-db 0B9h,06Fh,0F9h,06Eh
-db 080h,02Dh,078h,002h
-db 000h,00Bh,0E0h,000h
+db 008h,0BFh,0FEh,020h
+db 0BFh,0E5h,05Bh,0FEh
+db 0B5h,0ADh,07Ah,05Eh
+db 000h,02Dh,078h,000h
 db 000h,002h,080h,000h
 
 ; 8x8 reduction of vert_space_ship, retaining nonzero colors in each 2x2 block.

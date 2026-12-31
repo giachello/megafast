@@ -1,16 +1,4 @@
-; Actors share immutable defaults. Each placement gets its own movement state.
-struc actor
-    .bitmap resw 1
-    .points resw 1
-    .motion resw 1
-    .vx     resw 1
-    .vy     resw 1
-    .delay  resw 1
-    .phase  resb 1
-    .boss   resb 1
-    .animation resw 1
-endstruc
-
+; Level-local actor templates followed by sorted placements.
 ; Name, bitmap, points, motion routine, vx, vy [, delay, phase, boss, movement animation]
 ; Velocities are signed pixels per frame relative to the terrain.
 %macro ACTOR 6-10 0,0,0,0
@@ -29,44 +17,18 @@ ACTOR rocket_left,  missile_left,   0, move_linear, -2, 0, 90, 0, 0, missile_thr
 ACTOR boss,         boss_ship,   1000, move_boss,    0, 0, 0, 0, 1
 ACTOR mine,         mine_0,         0, move_linear,  0, 2, 0, 0, 0, mine_spin
 
-; Scale absolute samples before differencing so each cycle closes exactly.
-; The last sample repeats the first. Each width costs 40 bytes of steps.
-%macro COSINE_STEPS 42
-    %assign %%width %1
-    %rotate 1
-    %rep 40
-        db ((%2 * %%width + 50) / 100) - ((%1 * %%width + 50) / 100)
-        %rotate 1
-    %endrep
-%endmacro
-
-%macro COSINE_WIDTH 1
-    %if %1 < 1 || %1 > HSIZE
-        %error Invalid cosine travel width
-    %endif
-cosine_%1:
-    mov bx, .steps
-    jmp apply_cosine_step
-.steps:
-    COSINE_STEPS %1, 100,99,98,95,90,85,79,73,65,58,50,42,35,27,21,15,10,5,2,1,0,1,2,5,10,15,21,27,35,42,50,58,65,73,79,85,90,95,98,99,100
+%macro INVADER_TYPE 1
     ACTOR invader_%1, alien_ship, 100, cosine_%1, 0, 1, 0, 2, 0, alien_bank
 %endmacro
 
-COSINE_WIDTH 60
-COSINE_WIDTH 100
-COSINE_WIDTH 120
-COSINE_WIDTH 160
+INVADER_TYPE 60
+INVADER_TYPE 100
+INVADER_TYPE 120
+INVADER_TYPE 160
 
 move_cosine equ cosine_100
 invader equ invader_100
 
-struc event
-    .y     resw 1
-    .x     resw 1
-    .actor resw 1
-endstruc
-
-RANDOM_X equ -1
 ; World Y is the scroll distance when the sprite's top reaches screen Y=0.
 ; X is the screen pixel coordinate including the HUD.
 %assign last_y 0
@@ -134,16 +96,3 @@ level_events:
 
     PLACE 2760, 144, boss
     ROCKS_UNTIL rock_end
-    dw 0FFFFh
-
-world_y     dw 0
-next_event  dw level_events
-boss_active db 0
-
-BOSS_HITS equ 10
-MINE_INTERVAL equ 24
-boss_hp db 0
-mine_timer db 0
-mine_lane db 0
-mine_offsets dw 24, 0, 52       ; center, port, starboard on a 64-pixel hull
-boss_overlap db 0               ; renderer overlap is not a laser hit

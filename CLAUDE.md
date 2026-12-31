@@ -39,7 +39,7 @@ graphics.asm   — CGA drawing primitives (fill_rect, fill_rect_8px_aligned, tex
 sprites.asm    — sprite struct constants, sprite data (bitmaps + initial list), cosine table
 sounds.asm     — PC speaker frequency tables
 rungine.asm    — wave/spawn engine (state machine tick)
-runbook.asm    — wave schedule data + spawn profiles (data-only, no code)
+runbook1.asm    — wave schedule data + spawn profiles (data-only, no code)
 scancode.asm   — standalone diagnostic, not included in the game
 ```
 
@@ -64,9 +64,9 @@ The leftmost 12 pixels are reserved for the vertical score and life indicators. 
 - `SPRITE_MOVE_MODE 1` uses `cosine_table_40` (40-entry table in `sprites.asm`) to oscillate sprite Y sinusoidally while it moves linearly in X — used for alien ship weaving.
 - Collision detection is coarse: the draw routine checks destination video bytes for non-zero values.
 
-### Wave Engine (rungine.asm / runbook.asm)
+### Wave Engine (rungine.asm / runbook1.asm)
 
-`runbook_defs` (in `runbook.asm`) defines a static table of wave entries. `runbook_rt` is the parallel runtime state. `runbook_tick` runs two passes each frame:
+`runbook_defs` (in `runbook1.asm`) defines a static table of wave entries. `runbook_rt` is the parallel runtime state. `runbook_tick` runs two passes each frame:
 1. **Pass 1**: counts down delayed-arm timers, identifies the exclusive wave owner for this tick.
 2. **Pass 2**: starts bursts (auto or armed), paces inter-spawn gaps, calls `runbook_spawn_kind`.
 

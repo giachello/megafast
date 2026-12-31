@@ -16,7 +16,7 @@ names = """
 init_sprites seed_sprites_list_defaults start_new_game advance_level level_card_active level_number
 level_text ticks_elapsed tick_level_card LEVEL_TICKS world_y level_events
 tick_boss_bursts burst_round draw_sprites erase_sprites
-draw_sprite clear_sprite runbook_reset runbook_tick sprites_list next_event test_events
+draw_sprite clear_sprite runbook_reset runbook_tick sprites_list next_event level_buffer bind_level
 missile_right missile_left alien_ship alien_left alien_right boss_ship boss_active
 asteroid asteroid_90 asteroid_180 asteroid_270 start_addr
 explode_1 explode_2 explode_3 explode_4
@@ -32,13 +32,6 @@ source = """cpu 8086
 ANIMATION eight, HOLD, EIGHT_WAY
     FRAME 1, asteroid, asteroid_90, asteroid_180, asteroid_270, explode_1, explode_2, explode_3, explode_4
 END_ANIMATION
-test_events:
-    dw 0, 100, rock
-    dw 0, 36, rocket_right
-    dw 0, 284, rocket_left
-    dw 0, 148, invader_100
-    dw 0, 144, boss
-    dw 0FFFFh
 dw """ + ",".join(names) + "\n"
 
 with TemporaryDirectory() as temp:
@@ -48,6 +41,19 @@ with TemporaryDirectory() as temp:
     run(["nasm", "-f", "bin", str(asm), "-o", str(com)],
         cwd=Path(__file__).resolve().parents[1], check=True)
     data = com.read_bytes()
+    # Assemble the fixture in the level's address space, with the same actors.
+    asm.write_text('''%include "level1.asm"
+    dw 0, 100, rock
+    dw 0, 36, rocket_right
+    dw 0, 284, rocket_left
+    dw 0, 148, invader_100
+    dw 0, 144, boss
+''')
+    run(["nasm", "-f", "bin", str(asm), "-o", str(com)],
+        cwd=Path(__file__).resolve().parents[1], check=True)
+    raw = com.read_bytes()
+    events, end = unpack("<HH", raw[12:16])
+    fixture = raw[:14] + pack("<H", events+len(raw)-end) + raw[16:events] + raw[end:]
 
 sym = SimpleNamespace(**dict(zip(names, unpack("<" + "H"*len(names), data[-2*len(names):]))))
 cpu = Uc(UC_ARCH_X86, UC_MODE_16)
@@ -76,8 +82,10 @@ def tick(delta=0):
 
 
 cpu.mem_write(256, data)
+cpu.mem_write(sym.level_buffer, fixture)
+call(sym.bind_level, len(fixture))
+assert not cpu.reg_read(UC_X86_REG_EFLAGS) & 1
 call(sym.runbook_reset)
-cpu.mem_write(sym.next_event, pack("<H", sym.test_events))
 slots = [sym.sprites_list+i*sym.SPRITE_STRUCT_SIZE for i in range(32)]
 rock, right, left, alien = slots[:4]
 player = slots[sym.PLAYER_SPRITE_INDEX]
@@ -145,7 +153,6 @@ def encounter():
     call(sym.init_sprites)
     call(sym.erase_sprites)
     call(sym.runbook_reset)
-    cpu.mem_write(sym.next_event, pack("<H", sym.test_events))
     tick()
     assert byte(sym.boss_hp) == 10
 
@@ -224,27 +231,29 @@ for elapsed in (sym.LEVEL_TICKS-1, sym.LEVEL_TICKS):
 assert byte(video + 48*80 + 33) == 0
 cpu.mem_write(sym.score, pack("<H", 1000))
 cpu.mem_write(sym.lives, b"\x02")
-cpu.mem_write(sym.level_number, pack("<H", 9))
+# This isolated fixture has only the odd-level map. tests/levels.py covers disk swaps.
+cpu.mem_write(sym.level_number, pack("<H", 10))
 cpu.mem_write(boss + sym.SPRITE_COLLIDE, b"\x00")
 call(sym.advance_level)
-assert cpu.mem_read(sym.level_text, 9) == b"LEVEL 10\0"
+assert cpu.mem_read(sym.level_text, 9) == b"LEVEL 11\0"
 assert word(sym.score) == 1000 and byte(sym.lives) == 2
 assert byte(boss + sym.SPRITE_COLLIDE) == 7 and byte(slots[30]+sym.SPRITE_COLLIDE) == 7
-assert word(sym.world_y) == 0 and word(sym.next_event) == sym.level_events
+assert word(sym.world_y) == 0 and word(sym.next_event) == word(sym.level_events)
 assert not byte(sym.boss_active) and not byte(sym.burst_round)
 cpu.mem_write(video, bytes(16384))
 # Exercise both odd and even byte widths at normal and wrapping CGA addresses.
 mines = [sym.mine_0, sym.mine_1, sym.mine_2, sym.mine_3]
 fighters = [sym.alien_ship, sym.alien_left, sym.alien_right]
 for bitmap in mines + fighters:
-    size = 16 if bitmap in fighters else 12
-    stride = size // 4
-    assert cpu.mem_read(bitmap, 6) == pack("<HHH", size, size, stride)
+    width = 16 if bitmap in fighters else 12
+    height = 12
+    stride = width // 4
+    assert cpu.mem_read(bitmap, 6) == pack("<HHH", width, height, stride)
     for offset in (100, 8190):
         expected = bytearray(16384)
-        for row in range(size):
+        for row in range(height):
             for col in range(stride):
-                addr = (row//(size//2))*8192 + (offset + (row%(size//2))*80 + col) % 8192
+                addr = (row//(height//2))*8192 + (offset + (row%(height//2))*80 + col) % 8192
                 expected[addr] = byte(bitmap + 6 + row*stride + col)
         cpu.mem_write(video + (offset+stride-1) % 8192, b"\x01")
         cpu.mem_write(rock + sym.SPRITE_COLLIDE, b"\x00")
@@ -252,7 +261,7 @@ for bitmap in mines + fighters:
         cpu.reg_write(UC_X86_REG_SI, bitmap + 6)
         for routine in (sym.draw_sprite, sym.clear_sprite):
             cpu.reg_write(UC_X86_REG_DI, offset)
-            cpu.reg_write(UC_X86_REG_CX, size)
+            cpu.reg_write(UC_X86_REG_CX, height)
             cpu.reg_write(UC_X86_REG_DX, stride)
             call(routine)
             assert byte(rock + sym.SPRITE_COLLIDE) == 1

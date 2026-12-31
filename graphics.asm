@@ -416,17 +416,14 @@ fill_rect_8px_aligned:
     ret
 
 ; -----------------------------
-; clear screen
+; Clear both 8 KiB CGA banks, independent of the CRTC display offset.
+; ES points to CGA_BASE. CGA_WRAP_SIZE is measured in words per bank.
 clear_screen:
+    push di
+    cld
     xor ax, ax
-    push ax
-    push ax
-    mov ax, HSIZE-1
-    push ax
-    mov ax, VSIZE
-    push ax
-    xor ax, ax
-    push ax
-    call fill_rect
-    add sp, 10
+    xor di, di
+    mov cx, 2*CGA_WRAP_SIZE
+    rep stosw
+    pop di
     ret

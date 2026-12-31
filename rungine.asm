@@ -2,7 +2,8 @@
 ; Update existing sprites before admitting new ones at their terrain positions.
 runbook_reset:
     mov word [world_y], 0
-    mov word [next_event], level_events
+    mov ax, [level_events]
+    mov [next_event], ax
     mov byte [boss_active], 0
     mov byte [burst_round], 0
     ret
@@ -14,11 +15,11 @@ runbook_tick:
     push di
 .next:
     mov bx, [next_event]
+    cmp bx, [level_end]
+    jae .done
     mov ax, [world_y]
     sub ax, [bx+event.y]
     jb .done
-    cmp word [bx+event.y], 0FFFFh
-    je .done
     mov di, [bx+event.actor]
     cmp byte [di+actor.boss], 0
     jne .boss
@@ -28,10 +29,6 @@ runbook_tick:
     jmp .advance
 .boss:
     mov si, sprites_list + BOSS_SLOT_INDEX*SPRITE_STRUCT_SIZE
-    mov byte [boss_active], 1
-    mov byte [boss_hp], BOSS_HITS
-    mov byte [mine_timer], MINE_INTERVAL
-    mov byte [mine_lane], 0
 .spawn:
     mov [si+SPRITE_Y], ax       ; overshoot for odd rows or larger scroll steps
     mov ax, [bx+event.x]
@@ -45,7 +42,36 @@ runbook_tick:
     div cx
     mov ax, HUD_WIDTH+MOUNTAIN_MAX_HEIGHT
     add ax, dx
+
+    ; Sample the first four pixels before activating a random placement.
+    ; Wrap within the 8 KiB bank, then restore the scanline parity bit.
+    mov bx, [si+SPRITE_Y]
+    cmp bx, VSIZE
+    jae .advance
+    shl bx, 1
+    mov bx, [y_base+bx]
+    mov cx, ax
+    shr cx, 1
+    shr cx, 1
+    add bx, cx
+    mov dx, [start_addr]
+    shl dx, 1
+    add bx, dx
+    and bx, 1FFFh
+    test byte [si+SPRITE_Y], 1
+    jz .check_byte
+    or bx, 2000h
+.check_byte:
+    cmp byte [es:bx], 0
+    jne .advance
 .position:
+    cmp byte [di+actor.boss], 0
+    je .init
+    mov byte [boss_active], 1
+    mov byte [boss_hp], BOSS_HITS
+    mov byte [mine_timer], MINE_INTERVAL
+    mov byte [mine_lane], 0
+.init:
     call init_actor
 .advance:
     add word [next_event], event_size
@@ -153,7 +179,7 @@ move_boss:
     mov [mine_lane], bl
     mov [si+SPRITE_Y], dx
     push di
-    mov di, mine
+    mov di, [mine_actor]
     call init_actor
     pop di
 .full:
@@ -181,3 +207,43 @@ apply_cosine_step:
     jb move_linear
     mov byte [si+SPRITE_PHASE], 0
     jmp move_linear
+
+; Scale absolute samples before differencing so each cycle closes exactly.
+; The last sample repeats the first. Each width costs 40 bytes of steps.
+%macro COSINE_STEPS 42
+    %assign %%width %1
+    %rotate 1
+    %rep 40
+        db ((%2 * %%width + 50) / 100) - ((%1 * %%width + 50) / 100)
+        %rotate 1
+    %endrep
+%endmacro
+
+%macro COSINE_WIDTH 1
+    %if %1 < 1 || %1 > HSIZE
+        %error Invalid cosine travel width
+    %endif
+cosine_%1:
+    mov bx, .steps
+    jmp apply_cosine_step
+.steps:
+    COSINE_STEPS %1, 100,99,98,95,90,85,79,73,65,58,50,42,35,27,21,15,10,5,2,1,0,1,2,5,10,15,21,27,35,42,50,58,65,73,79,85,90,95,98,99,100
+%endmacro
+
+COSINE_WIDTH 30
+COSINE_WIDTH 60
+COSINE_WIDTH 100
+COSINE_WIDTH 120
+COSINE_WIDTH 160
+
+world_y     dw 0
+next_event  dw 0
+boss_active db 0
+
+BOSS_HITS equ 10
+MINE_INTERVAL equ 24
+boss_hp db 0
+mine_timer db 0
+mine_lane db 0
+mine_offsets dw 24, 0, 52       ; center, port, starboard on a 64-pixel hull
+boss_overlap db 0               ; renderer overlap is not a laser hit
