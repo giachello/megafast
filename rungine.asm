@@ -104,6 +104,14 @@ init_actor:
     mov ax, [di+actor.motion]
     mov [si+SPRITE_MOTION], ax
     mov ax, [di+actor.vx]
+    cmp ax, RANDOM_VX
+    jne .vx_ready
+    call rand16
+    test ax, 8000h
+    mov ax, 1
+    jz .vx_ready
+    neg ax
+.vx_ready:
     mov [si+SPRITE_VX], ax
     mov ax, [di+actor.vy]
     mov [si+SPRITE_VY], ax

@@ -1,6 +1,6 @@
 """Run the 8086 level reader with a simulated DOS file and real NASM output."""
 from pathlib import Path
-from struct import pack, unpack, unpack_from
+from struct import iter_unpack, pack, unpack, unpack_from
 from subprocess import run
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -16,7 +16,8 @@ names = """load_starting_level start_selected_game direct_start load_level level
 terrain_tile_ptr terrain_tile_start terrain_tile_end next_terrain_row level_events
 next_event runbook_tick boss_active start_new_game seed_sprites_list_defaults
 advance_level level_number level_text score lives tick_level_card ticks_elapsed LEVEL_TICKS
-clear_screen start_addr world_y sprites_list SPRITE_X SPRITE_COLLIDE asteroid seed""".split()
+tick_player_respawn player_respawn_delay player_spawn_x player_spawn_y PLAYER_SPRITE_INDEX SPRITE_STRUCT_SIZE
+clear_screen start_addr world_y sprites_list SPRITE_X SPRITE_VX SPRITE_VY SPRITE_COLLIDE asteroid seed""".split()
 with TemporaryDirectory() as temp:
     asm = Path(temp) / "test.asm"
     out = Path(temp) / "test.bin"
@@ -27,6 +28,12 @@ with TemporaryDirectory() as temp:
     level = out.read_bytes()
     run(["nasm", "-f", "bin", "level2.asm", "-o", out], cwd=root, check=True)
     level2 = out.read_bytes()
+    run(["nasm", "-f", "bin", "level3.asm", "-o", out], cwd=root, check=True)
+    level3 = out.read_bytes()
+    run(["nasm", "-f", "bin", "level4.asm", "-o", out], cwd=root, check=True)
+    level4 = out.read_bytes()
+
+levels = {1: level, 2: level2, 3: level3, 4: level4}
 
 sym = SimpleNamespace(**dict(zip(names, unpack("<"+"H"*len(names), game[-2*len(names):]))))
 cpu = Uc(UC_ARCH_X86, UC_MODE_16)
@@ -121,12 +128,12 @@ cases += [(s, None) for s in ("", "  ", " 10", " 2 3", " G", " 0x2", " 3!", " -1
 for tail, requested in cases:
     cpu.mem_write(0x80, bytes([len(tail)]) + tail.encode() + b"\r")
     number = 1 if requested is None else requested
-    index = 1 if number % 2 else 2
-    assert load(level if index == 1 else level2, sym.load_starting_level,
+    index = number if number in levels else (1 if number % 2 else 2)
+    assert load(levels[index], sym.load_starting_level,
                 f"LEVEL{index}.BIN\0".encode())
     assert cpu.mem_read(sym.direct_start, 1)[0] == (requested is not None)
     call(sym.start_selected_game)
-    check_colors(0x11 if index == 1 else 0x30)
+    check_colors(0x30 if index in (2, 4) else 0x11)
     assert word(sym.level_number) == number
     label = f"LEVEL {number}\0".encode()
     assert cpu.mem_read(sym.level_text, len(label)) == label
@@ -162,14 +169,14 @@ for frame in range(1, 2761):
 assert cpu.mem_read(sym.boss_active, 1) == b"\x01"
 assert word(sym.next_event) == word(sym.level_end)
 
-# Drive actual level transitions with both independently assembled files.
+# Drive actual level transitions with independently assembled files.
 cpu.mem_write(sym.score, pack("<H", 1234))
 cpu.mem_write(sym.lives, b"\x02")
 for number in range(2, 11):
-    index = 1 if number % 2 else 2
-    blob = level if index == 1 else level2
+    index = number if number in levels else (1 if number % 2 else 2)
+    blob = levels[index]
     load(blob, sym.advance_level, f"LEVEL{index}.BIN\0".encode())
-    check_colors(0x11 if index == 1 else 0x30)
+    check_colors(0x30 if index in (2, 4) else 0x11)
     assert word(sym.level_number) == number
     label = f"LEVEL {number}\0".encode()
     assert cpu.mem_read(sym.level_text, len(label)) == label
@@ -185,11 +192,59 @@ for number in range(2, 11):
     call(sym.runbook_tick, 2)
     assert word(sym.world_y) == 2
 
-# A failed boss encounter on an even level must restore the first level.
+# Level 3 triples the 68 asteroid attempts and chooses a direction once per spawn.
+events3 = unpack_from("<H", level3, 12)[0]
+rocks = [y for y, x, _ in iter_unpack("<3H", level3[events3:]) if x == 0xffff]
+assert rocks == [i * 2700 // 204 for i in range(204)]
+directions = set()
+for seed in range(8):
+    cpu.mem_write(0x80, b"\x02 3\r")
+    assert load(level3, sym.load_starting_level, b"LEVEL3.BIN\0")
+    call(sym.start_selected_game)
+    check_colors(0x11)
+    cpu.mem_write(sym.seed, pack("<H", seed))
+    call(sym.runbook_tick)
+    vx = word(sym.sprites_list + sym.SPRITE_VX)
+    directions.add(vx)
+    assert word(sym.sprites_list + sym.SPRITE_VY) == 1
+    x = word(sym.sprites_list + sym.SPRITE_X)
+    call(sym.runbook_tick)
+    assert word(sym.sprites_list + sym.SPRITE_X) == (x + vx) & 0xffff
+assert directions == {1, 0xffff}
+
+# A failed boss encounter on level 3 must restore the first level.
 load(level, sym.start_new_game)
 check_colors(0x11)
 assert word(sym.level_number) == 1 and word(sym.score) == 0
 assert word(sym.next_event) == sym.level_buffer + events
+
+# Place the spawn row at the last byte of a CGA bank, then obstruct
+# the other bank across the wrap just before the clearance wait expires.
+player = sym.sprites_list + sym.PLAYER_SPRITE_INDEX * sym.SPRITE_STRUCT_SIZE
+state = player + sym.SPRITE_COLLIDE
+cpu.mem_write(state, b"\x06")
+cpu.mem_write(sym.player_respawn_delay, b"\x28")
+offset = (8191 - word(sym.player_spawn_y)//2*80 - word(sym.player_spawn_x)//4)//2
+cpu.mem_write(sym.start_addr, pack("<H", offset))
+for _ in range(40):
+    call(sym.tick_player_respawn)
+assert cpu.mem_read(sym.player_respawn_delay, 1) == b"\x00"
+cpu.mem_write(video + 8191, b"\x01")
+for _ in range(25):
+    call(sym.tick_player_respawn)
+assert cpu.mem_read(state, 1) == b"\x06"
+cpu.mem_write(video + 8191, b"\x00")
+for _ in range(20):
+    call(sym.tick_player_respawn)
+cpu.mem_write(video + 8192 + 2, b"\x01")
+call(sym.tick_player_respawn)
+cpu.mem_write(video + 8192 + 2, b"\x00")
+for _ in range(20):
+    call(sym.tick_player_respawn)
+    assert cpu.mem_read(state, 1) == b"\x06"
+call(sym.tick_player_respawn)
+assert cpu.mem_read(state, 1) == b"\x00"
+assert word(player + sym.SPRITE_X) == word(sym.player_spawn_x)
 
 # A different tile height, one RLE row, two templates and one placement.
 a = 20 + 77 + 3

@@ -276,6 +276,7 @@ scroll_loop:
     mov ax, 2                   ; one CGA scanline pair moved down
 .skip_scroll:
     call runbook_tick
+    call tick_player_respawn
 
     ; Advance laser for this cycle
     call advance_laser
@@ -320,17 +321,6 @@ scroll_loop:
     jmp .pause_check
 .pause_done:
 %endif
-
-    cmp byte [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_COLLIDE], 6
-    jne .boss_status_check
-    cmp byte [lives], 0
-    je exit_to_dos
-    cmp byte [player_respawn_delay], 0
-    je .do_respawn
-    dec byte [player_respawn_delay]
-    jmp .boss_status_check
-.do_respawn:
-    call respawn_player
 
     ; A surviving boss reaching the bottom restarts the game.
 .boss_status_check:
@@ -1267,6 +1257,7 @@ update_sprites:
     cmp si, sprites_list + PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE
     jne .set_explode_done
     mov byte [player_respawn_delay], 40
+    mov byte [spawn_clear_ticks], 0
 .set_explode_done:
     mov byte [si+SPRITE_COLLIDE], 6
     jmp .addr_done
@@ -1420,6 +1411,45 @@ set_sprite_bitmap_and_cache:
     mov [si+SPRITE_PIC_PTR], ax
     ret
 
+
+; After scrolling, only terrain is visible. The fixed spawn Y is even.
+; Check both scanlines across the 16-pixel nose before drawing any sprites.
+tick_player_respawn:
+    cmp byte [sprites_list+PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE+SPRITE_COLLIDE], 6
+    jne .done
+    cmp byte [lives], 0
+    je .done
+    cmp byte [player_respawn_delay], 0
+    je .check
+    dec byte [player_respawn_delay]
+    ret
+.check:
+    mov bx, [player_spawn_y]
+    shl bx, 1
+    mov ax, [start_addr]
+    shl ax, 1
+    add ax, [y_base+bx]
+    mov bx, [player_spawn_x]
+    shr bx, 1
+    shr bx, 1
+    add bx, ax
+    mov cx, 4
+.column:
+    and bx, CGA_WRAP_SIZE*2-1
+    mov al, [es:bx]
+    or al, [es:bx+CGA_WRAP_SIZE*2]
+    jnz .blocked
+    inc bx
+    loop .column
+    ; Let 20 more game ticks pass after the first clear sample.
+    cmp byte [spawn_clear_ticks], 20
+    jae respawn_player
+    inc byte [spawn_clear_ticks]
+.done:
+    ret
+.blocked:
+    mov byte [spawn_clear_ticks], 0
+    ret
 
 ; Respawn sprite 31 at saved spawn position and reactivate it.
 respawn_player:
@@ -1893,6 +1923,7 @@ tick_acc dw 0
 score dw 0
 lives db 3
 player_respawn_delay db 0
+spawn_clear_ticks db 0
 bios_charset_ptr dw 0FA6Eh,0f000h      ; CGA font data 
 player_spawn_x dw 64
 player_spawn_y dw 64

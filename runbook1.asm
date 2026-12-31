@@ -84,14 +84,30 @@ invader equ invader_100
 level_events:
     PLACE 54,36, rocket_right
     PLACE 70,286, rocket_left
+    PLACE 108, 92, rocket_right
+    PLACE 212, 288, rocket_left
+    PLACE 304, 36, rocket_right
+    PLACE 374, 292, rocket_left
     INVADER_WAVE 390, 160, 100
     PLACE 502, 48, rocket_right
     PLACE 532, 20, rocket_right
     PLACE 554, 16, rocket_right
 
+    PLACE 734, 52, rocket_right
     INVADER_WAVE 900, 160, 60
+    PLACE 1010, 284, rocket_left
+    PLACE 1182, 140, rocket_left
+    PLACE 1362, 48, rocket_right
     INVADER_WAVE 1480
+    PLACE 1604, 148, rocket_left
+    PLACE 1694, 48, rocket_right
+    PLACE 1822, 292, rocket_left
+    PLACE 2000, 68, rocket_right
     INVADER_WAVE 2080, 160, 100
+    PLACE 2218, 268, rocket_left
+    PLACE 2392, 84, rocket_right
+    PLACE 2478, 296, rocket_left
+    PLACE 2568, 76, rocket_right
     INVADER_WAVE 2600, 180, 100
 
     PLACE 2760, 144, boss

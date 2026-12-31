@@ -62,8 +62,8 @@ invader equ invader_100
     EMIT_EVENT %1, %2, %3
 %endmacro
 
-; World Y, center X of the ship's left edge, full travel width.
-%macro INVADER_WAVE 1-3 100,100
+; World Y, center X of the ship's left edge, full travel width, optional ship count.
+%macro INVADER_WAVE 1-4 100,100,8
     %assign %%left (%2) - (%3)/2
     %if %%left < HUD_WIDTH || %%left + (%3) + 16 > HSIZE
         %error Invader path crosses the playfield boundary
@@ -71,29 +71,39 @@ invader equ invader_100
     ; Initial phase 2 is at 98 percent of the span.
     %assign %%start %%left + (98 * (%3) + 50) / 100
     %assign ship_y %1
-    %rep 8
+    %rep %4
         PLACE ship_y, %%start, invader_%3
         %assign ship_y ship_y+10
     %endrep
 %endmacro
 
-; looking at the terrain bitmap:
-; add 12 to the x. For sprites on the right side of terrain, subtract sprite size.
-; ensure x coords are 4 pixel aligned.
-; 
-
+; At even world Y, an 8-pixel rocket covers terrain rows Y-8 through Y-1.
+; X includes the HUD. Align the tail with the edge of the open run.
 level_events:
-    PLACE 54,36, rocket_right
-    PLACE 70,286, rocket_left
-    INVADER_WAVE 390, 160, 30
-    PLACE 502, 48, rocket_right
-    PLACE 532, 20, rocket_right
-    PLACE 554, 16, rocket_right
+    PLACE 18, 296, rocket_left      ; open run ends at X=312
+    INVADER_WAVE 390, 200, 30, 2
+    PLACE 404, 148, rocket_right
+    INVADER_WAVE 410, 200, 30, 6
+    PLACE 548, 164, rocket_right
+    PLACE 818, 68, rocket_left
+    PLACE 924, 40, rocket_right
 
-    INVADER_WAVE 1000, 160, 30
-    INVADER_WAVE 1780
-    INVADER_WAVE 2080, 160, 100
-    INVADER_WAVE 2500, 180, 100
+    PLACE 990, 284, rocket_left
+    INVADER_WAVE 1000, 86, 30
+    PLACE 1458, 296, rocket_left
+    INVADER_WAVE 1500, 200, 100
+    PLACE 1684, 96, rocket_right
+    PLACE 1722, 84, rocket_right
+    PLACE 1866, 276, rocket_left
+    INVADER_WAVE 1880, 160, 100
+    PLACE 2066, 72, rocket_left
+    PLACE 2106, 276, rocket_right
+    PLACE 2190, 24, rocket_right
+    PLACE 2346, 92, rocket_left
+    PLACE 2410, 212, rocket_right   ; right side of the interior mountain
+    INVADER_WAVE 2560, 180, 100
 
+    PLACE 2738, 140, rocket_right
+    PLACE 2822, 28, rocket_right
     PLACE 2850, 144, boss
     ROCKS_UNTIL rock_end

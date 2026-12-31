@@ -55,6 +55,14 @@ load_starting_level:
 
 ; Return the filename digit for the logical level, including direct starts.
 level_digit:
+    mov ax, [level_number]
+    dec ax
+    cmp ax, 4
+    jae .fallback
+    add al, '1'
+    ret
+.fallback:
+    ; Keep the original odd/even selection outside levels 1 through 4.
     mov al, '1'
     test byte [level_number], 1
     jnz .done

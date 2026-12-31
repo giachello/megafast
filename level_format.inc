@@ -20,6 +20,7 @@ HSIZE equ 320
 HUD_WIDTH equ 12
 TERRAIN_ROW_BYTES equ (HSIZE-HUD_WIDTH)/4
 RANDOM_X equ -1
+RANDOM_VX equ -32768            ; choose -1 or +1 at spawn
 
 struc level_header
     .magic   resb 4
