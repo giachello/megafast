@@ -18,7 +18,21 @@ SPRITE_DRAW_BYTES equ 20
 SPRITE_HEIGHT equ 22
 SPRITE_PIC_PTR equ 24
 SPRITE_POINTS equ 26
-SPRITE_STRUCT_SIZE equ 28
+SPRITE_ANIM equ 28
+SPRITE_PENDING equ 30
+SPRITE_FRAME equ 32
+SPRITE_TIMER equ 34
+SPRITE_FACING equ 35
+SPRITE_STRUCT_SIZE equ 36
+FACE_LEFT equ 0
+FACE_RIGHT equ 1
+FACE_UP equ 2
+FACE_DOWN equ 3
+FACE_UP_LEFT equ 4
+FACE_UP_RIGHT equ 5
+FACE_DOWN_LEFT equ 6
+FACE_DOWN_RIGHT equ 7
+FACE_FIXED equ 80h
 
 %macro SPRITE_ENTRY 8
     dw %1             ; sprite ptr
@@ -36,6 +50,7 @@ SPRITE_STRUCT_SIZE equ 28
     dw 0              ; cached height
     dw 0              ; cached pic ptr
     dw %8             ; points awarded when this sprite starts exploding
+    times SPRITE_STRUCT_SIZE-SPRITE_ANIM db 0
 %endmacro
 
 ; SPRITE_ENTRY Bitmap, X, Y, speed X, speed Y, collision status, phase, points
@@ -87,6 +102,117 @@ db 000h,000h,000h,02Ah
 db 0ABh,0FFh,0FDh,0FDh
 db 00Ah,055h,055h,0AAh
 db 000h,000h,000h,00Ah
+
+; Thrust frames keep the nose fixed and vary the exhaust inside 16x8.
+thrust_right_1 dw 16,8,4
+db 000h,0A0h,000h,000h
+db 000h,07Fh,0FFh,0A0h
+db 00Bh,055h,055h,06Ah
+db 000h,0A8h,000h,000h
+db 000h,0A8h,000h,000h
+db 00Bh,07Fh,0FFh,0EAh
+db 000h,055h,055h,0A0h
+db 000h,0A0h,000h,000h
+
+thrust_left_1 dw 16,8,4
+db 000h,000h,00Ah,000h
+db 00Ah,0FFh,0FDh,000h
+db 0A9h,055h,055h,0E0h
+db 000h,000h,02Ah,000h
+db 000h,000h,02Ah,000h
+db 0ABh,0FFh,0FDh,0E0h
+db 00Ah,055h,055h,000h
+db 000h,000h,00Ah,000h
+
+thrust_right_2 dw 16,8,4
+db 000h,0A0h,000h,000h
+db 002h,07Fh,0FFh,0A0h
+db 00Bh,055h,055h,06Ah
+db 000h,0A8h,000h,000h
+db 000h,0A8h,000h,000h
+db 02Fh,07Fh,0FFh,0EAh
+db 002h,055h,055h,0A0h
+db 000h,0A0h,000h,000h
+
+thrust_left_2 dw 16,8,4
+db 000h,000h,00Ah,000h
+db 00Ah,0FFh,0FDh,080h
+db 0A9h,055h,055h,0E0h
+db 000h,000h,02Ah,000h
+db 000h,000h,02Ah,000h
+db 0ABh,0FFh,0FDh,0F8h
+db 00Ah,055h,055h,080h
+db 000h,000h,00Ah,000h
+
+thrust_right_3 dw 16,8,4
+db 000h,0A0h,000h,000h
+db 00Ah,07Fh,0FFh,0A0h
+db 02Fh,055h,055h,06Ah
+db 000h,0A8h,000h,000h
+db 000h,0A8h,000h,000h
+db 0AFh,07Fh,0FFh,0EAh
+db 00Ah,055h,055h,0A0h
+db 000h,0A0h,000h,000h
+
+thrust_left_3 dw 16,8,4
+db 000h,000h,00Ah,000h
+db 00Ah,0FFh,0FDh,0A0h
+db 0A9h,055h,055h,0F8h
+db 000h,000h,02Ah,000h
+db 000h,000h,02Ah,000h
+db 0ABh,0FFh,0FDh,0FAh
+db 00Ah,055h,055h,0A0h
+db 000h,000h,00Ah,000h
+
+asteroid_90 dw 8,8,2
+db 003h,0B0h
+db 0BEh,0BBh
+db 070h,01Bh
+db 02Bh,0F8h
+db 02Bh,0ECh
+db 0B0h,07Fh
+db 02Ch,01Eh
+db 002h,0A0h
+
+asteroid_180 dw 8,8,2
+db 001h,0A0h
+db 02Ch,038h
+db 0B0h,06Eh
+db 02Eh,0ECh
+db 02Bh,0F8h
+db 0B0h,02Fh
+db 0B5h,0FBh
+db 00Bh,0F0h
+
+asteroid_270 dw 8,8,2
+db 00Ah,080h
+db 0B4h,038h
+db 0FDh,00Eh
+db 03Bh,0E8h
+db 02Fh,0E8h
+db 0E4h,00Dh
+db 0EEh,0BEh
+db 00Eh,0C0h
+
+alien_left dw 16,8,4
+db 000h,000h,000h,008h
+db 000h,03Fh,002h,080h
+db 00Ah,0A5h,058h,000h
+db 080h,020h,080h,080h
+db 000h,00Ch,000h,020h
+db 000h,0BFh,0AAh,000h
+db 0A8h,01Fh,042h,000h
+db 000h,080h,020h,000h
+
+alien_right dw 16,8,4
+db 020h,000h,000h,000h
+db 002h,080h,0FCh,000h
+db 000h,025h,05Ah,0A0h
+db 002h,002h,008h,002h
+db 008h,000h,030h,000h
+db 000h,0AAh,0FEh,000h
+db 000h,081h,0F4h,02Ah
+db 000h,008h,002h,000h
 
 alien_ship dw 16,8,4
 db 00h,020h,00h,080h
@@ -298,6 +424,79 @@ db 0Ch,0Ch
 db 03h,0FCh
 db 00h,0Ch
 db 0h,0h
+
+; 16x16 mines. Eight rotating spikes around a fixed shaded core.
+mine_0 dw 16,16,4
+db 000h,003h,0C0h,000h
+db 00Fh,002h,080h,0F0h
+db 002h,096h,096h,080h
+db 002h,07Fh,0A9h,080h
+db 0E9h,0AAh,095h,06Bh
+db 000h,069h,055h,000h
+db 00Eh,089h,062h,0B0h
+db 000h,002h,080h,000h
+db 000h,002h,080h,000h
+db 00Eh,089h,062h,0B0h
+db 000h,06Eh,0A9h,000h
+db 0E9h,0AEh,0A5h,06Bh
+db 002h,06Ah,055h,080h
+db 002h,095h,056h,080h
+db 00Fh,002h,080h,0F0h
+db 000h,003h,0C0h,000h
+
+mine_1 dw 16,16,4
+db 000h,000h,030h,000h
+db 003h,0A0h,0A0h,000h
+db 000h,096h,096h,0ACh
+db 0EAh,07Fh,0A9h,080h
+db 001h,0AAh,095h,068h
+db 00Ah,069h,055h,000h
+db 03Ch,009h,06Ah,000h
+db 000h,00Ah,003h,0C0h
+db 003h,0C0h,0A0h,000h
+db 000h,0A9h,060h,03Ch
+db 000h,06Eh,0A9h,0A0h
+db 029h,0AEh,0A5h,040h
+db 002h,06Ah,055h,0ABh
+db 03Ah,095h,056h,000h
+db 000h,00Ah,00Ah,0C0h
+db 000h,00Ch,000h,000h
+
+mine_2 dw 16,16,4
+db 000h,030h,00Ch,000h
+db 000h,028h,028h,000h
+db 030h,016h,094h,00Ch
+db 00Ah,07Fh,0A9h,0A0h
+db 001h,0AAh,095h,040h
+db 0FAh,069h,055h,0AFh
+db 000h,029h,068h,000h
+db 000h,0F0h,00Fh,000h
+db 000h,0F0h,00Fh,000h
+db 000h,029h,068h,000h
+db 0FAh,06Eh,0A9h,0AFh
+db 001h,0AEh,0A5h,040h
+db 00Ah,06Ah,055h,0A0h
+db 030h,015h,054h,00Ch
+db 000h,028h,028h,000h
+db 000h,030h,00Ch,000h
+
+mine_3 dw 16,16,4
+db 000h,00Ch,000h,000h
+db 000h,00Ah,00Ah,0C0h
+db 03Ah,096h,096h,000h
+db 002h,07Fh,0A9h,0ABh
+db 029h,0AAh,095h,040h
+db 000h,069h,055h,0A0h
+db 000h,0A9h,060h,03Ch
+db 003h,0C0h,0A0h,000h
+db 000h,00Ah,003h,0C0h
+db 03Ch,009h,06Ah,000h
+db 00Ah,06Eh,0A9h,000h
+db 001h,0AEh,0A5h,068h
+db 0EAh,06Ah,055h,080h
+db 000h,095h,056h,0ACh
+db 003h,0A0h,0A0h,000h
+db 000h,000h,030h,000h
 
 boss_ship dw 64,32,16
     db 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

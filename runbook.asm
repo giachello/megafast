@@ -8,23 +8,26 @@ struc actor
     .delay  resw 1
     .phase  resb 1
     .boss   resb 1
+    .animation resw 1
 endstruc
 
-; Name, bitmap, points, motion routine, vx, vy [, delay, phase, boss]
+; Name, bitmap, points, motion routine, vx, vy [, delay, phase, boss, movement animation]
 ; Velocities are signed pixels per frame relative to the terrain.
-%macro ACTOR 6-9 0,0,0
+%macro ACTOR 6-10 0,0,0,0
     %if %8 < 0 || %8 >= 40
         %error Invalid initial phase
     %endif
 %1:
     dw %2, %3, %4, %5, %6, %7
     db %8, %9
+    dw %10
 %endmacro
 
-ACTOR rock,         asteroid,      10, move_linear,  0, 1
-ACTOR rocket_right, missile_right,  0, move_linear,  2, 0, 90
-ACTOR rocket_left,  missile_left,   0, move_linear, -2, 0, 90
-ACTOR boss,         boss_ship,   1000, move_linear,  0, 0, 0, 0, 1
+ACTOR rock,         asteroid,      10, move_linear,  0, 1, 0, 0, 0, asteroid_rotate
+ACTOR rocket_right, missile_right,  0, move_linear,  2, 0, 90, 0, 0, missile_thrust
+ACTOR rocket_left,  missile_left,   0, move_linear, -2, 0, 90, 0, 0, missile_thrust
+ACTOR boss,         boss_ship,   1000, move_boss,    0, 0, 0, 0, 1
+ACTOR mine,         mine_0,         0, move_linear,  0, 2, 0, 0, 0, mine_spin
 
 ; Scale absolute samples before differencing so each cycle closes exactly.
 ; The last sample repeats the first. Each width costs 40 bytes of steps.
@@ -46,7 +49,7 @@ cosine_%1:
     jmp apply_cosine_step
 .steps:
     COSINE_STEPS %1, 100,99,98,95,90,85,79,73,65,58,50,42,35,27,21,15,10,5,2,1,0,1,2,5,10,15,21,27,35,42,50,58,65,73,79,85,90,95,98,99,100
-    ACTOR invader_%1, alien_ship, 100, cosine_%1, 0, 1, 0, 2
+    ACTOR invader_%1, alien_ship, 100, cosine_%1, 0, 1, 0, 2, 0, alien_bank
 %endmacro
 
 COSINE_WIDTH 60
@@ -136,3 +139,11 @@ level_events:
 world_y     dw 0
 next_event  dw level_events
 boss_active db 0
+
+BOSS_HITS equ 10
+MINE_INTERVAL equ 24
+boss_hp db 0
+mine_timer db 0
+mine_lane db 0
+mine_offsets dw 24, 0, 48       ; center, port, starboard on a 64-pixel hull
+boss_overlap db 0               ; renderer overlap is not a laser hit

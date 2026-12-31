@@ -592,7 +592,26 @@ advance_laser:
     mov [laser_y_arr+di], ax
     ; Deactivate when laser exits top of screen (y goes negative)
     test ax, 8000h
-    jz .next
+    js .consume
+    ; Test the entire beam against the boss before drawing it. A hit
+    ; consumes the beam so it cannot do damage again on subsequent frames.
+    cmp byte [boss_active], 0
+    je .next
+    mov bx, sprites_list+BOSS_SLOT_INDEX*SPRITE_STRUCT_SIZE
+    cmp byte [bx+SPRITE_COLLIDE], 0
+    jne .next
+    sub ax, [bx+SPRITE_Y]
+    add ax, LASER_Y_SIZE-1
+    cmp ax, BOSS_HEIGHT+LASER_Y_SIZE-1
+    jae .next
+    mov ax, [laser_x_arr+di]
+    sub ax, [bx+SPRITE_X]
+    cmp ax, 64
+    jae .next
+    dec byte [boss_hp]
+    jnz .consume
+    mov byte [bx+SPRITE_COLLIDE], 1
+.consume:
     mov byte [laser_active_arr+si], 0
 .next:
     inc si
@@ -715,6 +734,8 @@ start_new_game:
     mov bx, [start_addr]
     call set_start_addr
 
+    mov word [laser_active_arr], 0
+    mov word [laser_active_arr+2], 0
     mov word [score], 0
     mov byte [lives], 3
     mov byte [player_respawn_delay], 0
@@ -1019,17 +1040,10 @@ update_sprites:
     jae .addr_done
     cmp al, 1
     je .to_explode_1
-    cmp al, 5
-    je .to_explode_5
-    ; States 2..4 advance to the next explosion bitmap.
-    xor ah, ah
-    mov bx, ax
-    shl bx, 1
-    mov di, [.explosions+bx-4]
-    inc byte [si+SPRITE_COLLIDE]
-    jmp .set_explosion_sprite
-.explosions:
-    dw explode_2, explode_3, explode_4
+    ; Collision scans may set bit zero again during an explosion.
+    call tick_animation
+    jc .explosion_done
+    jmp .exploding
 
 .to_explode_1:
     cmp si, sprites_list + PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE
@@ -1041,9 +1055,14 @@ update_sprites:
     call update_score_display
 .no_score_add:
     play_sound sound_explosion
-    mov di, explode_1
     mov byte [si+SPRITE_COLLIDE], 2
-    jmp .set_explosion_sprite
+    mov ax, explosion
+    call start_animation
+.exploding:
+    cmp si, sprites_list + (BOSS_SLOT_INDEX+1)*SPRITE_STRUCT_SIZE
+    jae .position
+    add [si+SPRITE_Y], bp
+    jmp .position
 
 .player_hit:
     cmp byte [lives], 0
@@ -1068,7 +1087,7 @@ update_sprites:
     mov byte [si+SPRITE_COLLIDE], 6
     jmp .addr_done
 
-.to_explode_5:
+.explosion_done:
     cmp si, sprites_list + PLAYER_SPRITE_INDEX*SPRITE_STRUCT_SIZE
     jne .set_explode_done
     mov byte [player_respawn_delay], 40
@@ -1076,8 +1095,6 @@ update_sprites:
     mov byte [si+SPRITE_COLLIDE], 6
     jmp .addr_done
 
-.set_explosion_sprite:
-    call set_sprite_bitmap_and_cache
 .state_done:
     cmp si, sprites_list + (BOSS_SLOT_INDEX+1)*SPRITE_STRUCT_SIZE
     jae .position               ; HUD and player are screen-relative
@@ -1087,7 +1104,12 @@ update_sprites:
     dec word [si+SPRITE_WAIT]   ; spawn frame counts toward the delay
     jnz .position
 .move:
+    push word [si+SPRITE_X]
+    push word [si+SPRITE_Y]
     call word [si+SPRITE_MOTION]
+    pop dx
+    pop ax
+    call update_animation
 .position:
     call position_sprite
 .addr_done:
@@ -1264,7 +1286,12 @@ draw_sprites:
     cmp byte [si+SPRITE_COLLIDE], 6
     jae .skip_draw
     push si
+    ; Only advance_laser may trigger the boss's death sequence.
+    mov bx, boss_overlap
+    cmp si, sprites_list+BOSS_SLOT_INDEX*SPRITE_STRUCT_SIZE
+    je .draw
     lea bx, [si+SPRITE_COLLIDE]
+.draw:
     mov cx, [si+SPRITE_HEIGHT]
     mov dx, [si+SPRITE_DRAW_BYTES]
     mov di, [si+SPRITE_VBUF_ADDR]
@@ -1618,6 +1645,7 @@ int1c_handler:
 
 %include "utility.asm"
 %include "graphics.asm"
+%include "animation.asm"
 %include "rungine.asm"
 %include "debug.asm"
 
@@ -1699,6 +1727,7 @@ y_base:
 
 %include "sprites.asm"
 %include "sounds.asm"
+%include "sequences.asm"
 %include "runbook.asm"
 
 sprites_list_seed times (32*SPRITE_STRUCT_SIZE) db 0

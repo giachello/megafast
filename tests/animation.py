@@ -1,0 +1,188 @@
+"""Run with python3 tests/animation.py using NASM and the Unicorn Python package."""
+from pathlib import Path
+from struct import pack, unpack
+from subprocess import run
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+
+from unicorn import Uc, UC_ARCH_X86, UC_MODE_16
+from unicorn.x86_const import (
+    UC_X86_REG_AX, UC_X86_REG_DX, UC_X86_REG_IP, UC_X86_REG_SI, UC_X86_REG_SP,
+)
+
+# Export addresses from the real program without shipping a test table in the COM.
+names = """
+runbook_reset runbook_tick sprites_list next_event test_events
+missile_right missile_left alien_left alien_right boss_ship boss_active
+asteroid asteroid_90 asteroid_180 asteroid_270 start_addr
+explode_1 explode_2 explode_3 explode_4
+thrust_left_1 thrust_left_2 thrust_left_3 thrust_right_1 thrust_right_2 thrust_right_3
+player_respawn_delay lives update_animation set_facing eight
+boss_hp BOSS_SLOT_INDEX SPRITE_Y mine_0 mine_1 mine_2 mine_3 score
+advance_laser laser_x_arr laser_y_arr laser_active_arr LASER_Y_SPEED
+SPRITE_STRUCT_SIZE SPRITE_TIMER SPRITE_PENDING SPRITE_X SPRITE_COLLIDE
+SPRITE_VX SPRITE_FACING SPRITE_PIC_PTR PLAYER_SPRITE_INDEX FACE_FIXED
+""".split()
+source = """cpu 8086
+%include "megafast.asm"
+ANIMATION eight, HOLD, EIGHT_WAY
+    FRAME 1, asteroid, asteroid_90, asteroid_180, asteroid_270, explode_1, explode_2, explode_3, explode_4
+END_ANIMATION
+test_events:
+    dw 0, 100, rock
+    dw 0, 36, rocket_right
+    dw 0, 284, rocket_left
+    dw 0, 148, invader_100
+    dw 0, 144, boss
+    dw 0FFFFh
+dw """ + ",".join(names) + "\n"
+
+with TemporaryDirectory() as temp:
+    asm = Path(temp) / "test.asm"
+    com = asm.with_suffix(".com")
+    asm.write_text(source)
+    run(["nasm", "-f", "bin", str(asm), "-o", str(com)],
+        cwd=Path(__file__).resolve().parents[1], check=True)
+    data = com.read_bytes()
+
+sym = SimpleNamespace(**dict(zip(names, unpack("<" + "H"*len(names), data[-2*len(names):]))))
+cpu = Uc(UC_ARCH_X86, UC_MODE_16)
+cpu.mem_map(0, 0x100000)
+
+
+def word(addr):
+    return int.from_bytes(cpu.mem_read(addr, 2), "little")
+
+
+def byte(addr):
+    return cpu.mem_read(addr, 1)[0]
+
+
+def call(addr, ax=0):
+    cpu.reg_write(UC_X86_REG_SP, 0xff00)
+    cpu.mem_write(0xff00, pack("<H", 0xfff0))
+    cpu.reg_write(UC_X86_REG_AX, ax)
+    cpu.emu_start(addr, 0xfff0, count=30000)
+    assert cpu.reg_read(UC_X86_REG_IP) == 0xfff0
+
+
+def tick(delta=0):
+    cpu.mem_write(sym.start_addr, pack("<H", (word(sym.start_addr)-20*delta) % 4096))
+    call(sym.runbook_tick, delta)
+
+
+cpu.mem_write(256, data)
+call(sym.runbook_reset)
+cpu.mem_write(sym.next_event, pack("<H", sym.test_events))
+slots = [sym.sprites_list+i*sym.SPRITE_STRUCT_SIZE for i in range(32)]
+rock, right, left, alien = slots[:4]
+player = slots[sym.PLAYER_SPRITE_INDEX]
+rocks = [sym.asteroid, sym.asteroid_90, sym.asteroid_180, sym.asteroid_270]
+explosions = [sym.explode_1, sym.explode_2, sym.explode_3, sym.explode_4]
+missiles = [
+    (left, sym.missile_left, [sym.thrust_left_1, sym.thrust_left_2, sym.thrust_left_3]),
+    (right, sym.missile_right, [sym.thrust_right_1, sym.thrust_right_2, sym.thrust_right_3]),
+]
+for frame in range(98):
+    tick(2 if frame % 2 else 0)
+    if 24 <= frame < 33:
+        mine = slots[4]
+        assert word(mine) == [sym.mine_0, sym.mine_1, sym.mine_2, sym.mine_3][(frame-24)//2 % 4]
+        assert word(mine + sym.SPRITE_X) == 168
+        assert word(mine + sym.SPRITE_Y) == 56 + 2*(frame-24) + 2*((frame-23)//2)
+    if frame in (64, 97):
+        assert word(slots[sym.BOSS_SLOT_INDEX] + sym.SPRITE_Y) == 128-frame
+    if frame < 41:
+        assert word(rock) == rocks[frame//3 % 4]
+        x = word(alien + sym.SPRITE_X)
+        if frame and x != previous:
+            assert word(alien) == (sym.alien_right if x > previous else sym.alien_left)
+        previous = x
+    for slot, idle, flames in missiles:
+        expected = idle if frame < 90 else flames[[0, 0, 1, 1, 2, 1, 1][(frame-90) % 7]]
+        assert word(slot) == expected
+        assert word(slot + sym.SPRITE_PIC_PTR) == expected + 6
+assert byte(sym.boss_active) and word(slots[23]) == sym.boss_ship
+
+# Reverse midway through frame one. The countdown must survive the turn.
+cpu.mem_write(right + sym.SPRITE_VX, pack("<h", -2))
+tick()
+assert word(right) == sym.thrust_left_1 and byte(right + sym.SPRITE_TIMER) == 1
+tick()
+assert word(right) == sym.thrust_left_2
+
+for slot in (right, player):
+    cpu.mem_write(slot + sym.SPRITE_COLLIDE, b"\x01")
+    for bitmap in explosions:
+        tick()
+        assert word(slot) == bitmap
+        cpu.mem_write(slot + sym.SPRITE_COLLIDE, b"\x03")  # repeated overlap
+    tick()
+    assert byte(slot + sym.SPRITE_COLLIDE) == 6
+assert byte(sym.player_respawn_delay) == 40 and byte(sym.lives) == 2
+
+cpu.reg_write(UC_X86_REG_SI, rock)
+cpu.mem_write(rock + sym.SPRITE_PENDING, pack("<H", sym.eight))
+directions = [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1)]
+for i, (dx, dy) in enumerate(directions):
+    cpu.mem_write(rock + sym.SPRITE_X, pack("<HH", 100+dx, 100+dy))
+    cpu.reg_write(UC_X86_REG_DX, 100)
+    call(sym.update_animation, 100)
+    assert byte(rock + sym.SPRITE_FACING) == i
+    assert word(rock) == (rocks + explosions)[i]
+call(sym.set_facing, sym.FACE_FIXED)
+call(sym.update_animation, 100)
+assert word(rock) == sym.asteroid
+# A fresh encounter stays on screen for 536 updates, irrespective of terrain.
+def encounter():
+    cpu.mem_write(256, data)
+    call(sym.runbook_reset)
+    cpu.mem_write(sym.next_event, pack("<H", sym.test_events))
+    tick()
+    assert byte(sym.boss_hp) == 10
+
+
+boss = slots[sym.BOSS_SLOT_INDEX]
+encounter()
+for frame in range(1, 537):
+    tick(2 if frame % 3 == 0 else 0)
+    if frame == 104:
+        assert word(boss + sym.SPRITE_Y) == 24
+    assert (word(boss + sym.SPRITE_Y) == 168) == (frame == 536)
+
+encounter()
+for _ in range(48):
+    tick()
+
+
+def beam(i, x, y):
+    cpu.mem_write(sym.laser_active_arr+i, b"\x01")
+    cpu.mem_write(sym.laser_x_arr+2*i, pack("<H", x))
+    cpu.mem_write(sym.laser_y_arr+2*i, pack("<H", y+sym.LASER_Y_SPEED))
+
+
+# Miss the right edge and the bottom, then hit with the tip of one beam.
+beam(0, 208, 48)
+beam(1, 144, 80)
+beam(2, 144, 41)
+call(sym.advance_laser)
+assert byte(sym.boss_hp) == 9 and not byte(sym.laser_active_arr+2)
+cpu.mem_write(sym.laser_active_arr, bytes(4))
+for expected in [5, 1, 0]:
+    for i in range(4):
+        beam(i, 160, 60)
+    call(sym.advance_laser)
+    assert byte(sym.boss_hp) == expected
+    assert byte(boss + sym.SPRITE_COLLIDE) == (expected == 0)
+    call(sym.advance_laser)
+    assert byte(sym.boss_hp) == expected
+    if expected:
+        tick()
+        assert word(boss) == sym.boss_ship and word(sym.score) == 0
+for bitmap in explosions:
+    tick()
+    assert word(boss) == bitmap
+tick()
+assert byte(boss + sym.SPRITE_COLLIDE) == 6 and word(sym.score) == 1000
+encounter()
+print("Animation and boss checks passed")

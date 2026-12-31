@@ -10,11 +10,11 @@ The tick advances world_y, updates live sprites, then consumes all due events.
 Actor definitions
 -----------------
 
-    ACTOR rocket_right, missile_right, 0, move_linear, 2, 0, 90
+    ACTOR rocket_right, missile_right, 0, move_linear, 2, 0, 90, 0, 0, missile_thrust
     ACTOR scout, alien_ship, 100, cosine_60, 0, 1, 0, 2
 
 Arguments are name, bitmap, points, motion routine, VX, VY, then optional
-delay in frames, cosine phase (0..39) and boss flag. Optional values default
+delay, cosine phase (0..39), boss flag and movement sequence. Options default
 to zero. The boss flag reserves slot 23 and enables the game's boss checks.
 
 Movement is relative to terrain. Zero velocity keeps an actor on its ledge.
@@ -30,6 +30,39 @@ Update SPRITE_X and SPRITE_Y in pixels. AX, BX, CX and DX are scratch.
 Preserve all other registers. SPRITE_STATE is a private word cleared on
 spawn. Return with RET, or jump to move_linear to apply velocity as well.
 The engine handles clipping, address calculation and slot reuse.
+
+Animation
+---------
+
+Define sequences in sequences.asm. Each FRAME starts with a duration of
+1..255 game ticks. The bitmap columns share that timer across turns.
+
+    ANIMATION missile_thrust, LOOP, LEFT_RIGHT
+        FRAME 2, thrust_left_1, thrust_right_1
+        FRAME 2, thrust_left_2, thrust_right_2
+        FRAME 1, thrust_left_3, thrust_right_3
+        FRAME 2, thrust_left_2, thrust_right_2
+    END_ANIMATION
+
+SINGLE takes one bitmap. LEFT_RIGHT takes left then right. EIGHT_WAY takes
+left, right, up, down, up-left, up-right, down-left, down-right.
+Keep all frames the same size as the base bitmap used for spawn clearance.
+Use precomputed CGA bitmaps. No rotation or mirroring occurs during play.
+
+The actor's base bitmap is shown during its delay. Its sequence begins on
+the first motion step, or at spawn if there is no delay. Omit the sequence
+for a static image. LOOP repeats. HOLD retains the final frame and allows
+further turns. ONCE signals completion via carry from tick_animation and
+disables playback. Explosion completion retires the sprite.
+
+Direction follows actual displacement excluding terrain scroll. Stationary
+frames keep facing. For a manual override, pass a FACE_* value in AL to
+set_facing with FACE_FIXED set. Call again without that bit for automatic
+turns. A motion routine can pass a sequence address in AX to request_animation.
+Requesting the current sequence preserves its countdown.
+
+Run python3 tests/animation.py with NASM and the Unicorn Python package to
+exercise the assembled routines without booting DOS.
 
 Cosine widths and positions
 ---------------------------
