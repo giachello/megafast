@@ -135,7 +135,7 @@ move_boss:
     mov byte [mine_timer], MINE_INTERVAL
     mov dx, [si+SPRITE_Y]
     add dx, BOSS_HEIGHT
-    cmp dx, VSIZE-16
+    cmp dx, VSIZE-12
     ja .done
     xor bx, bx
     mov bl, [mine_lane]

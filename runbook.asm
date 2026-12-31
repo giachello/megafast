@@ -145,5 +145,5 @@ MINE_INTERVAL equ 24
 boss_hp db 0
 mine_timer db 0
 mine_lane db 0
-mine_offsets dw 24, 0, 48       ; center, port, starboard on a 64-pixel hull
+mine_offsets dw 24, 0, 52       ; center, port, starboard on a 64-pixel hull
 boss_overlap db 0               ; renderer overlap is not a laser hit

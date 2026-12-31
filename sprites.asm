@@ -194,35 +194,61 @@ db 0E4h,00Dh
 db 0EEh,0BEh
 db 00Eh,0C0h
 
-alien_left dw 16,8,4
-db 000h,000h,000h,008h
-db 000h,03Fh,002h,080h
-db 00Ah,0A5h,058h,000h
-db 080h,020h,080h,080h
-db 000h,00Ch,000h,020h
-db 000h,0BFh,0AAh,000h
-db 0A8h,01Fh,042h,000h
-db 000h,080h,020h,000h
+; Swept-wing fighters, nose down toward the player.
+alien_left dw 16,16,4
+db 000h,000h,080h,080h
+db 000h,003h,0C3h,0C0h
+db 00Ch,00Bh,0EEh,002h
+db 03Eh,0BDh,078h,02Fh
+db 09Ah,0F7h,0FFh,0F8h
+db 002h,0DEh,000h,0A8h
+db 00Bh,0E0h,000h,000h
+db 02Eh,000h,000h,000h
+db 000h,002h,0C2h,0C0h
+db 008h,001h,075h,040h
+db 02Ch,02Fh,0F8h,00Bh
+db 0BFh,0F5h,0FAh,0BCh
+db 082h,0FFh,06Ah,058h
+db 00Bh,0D8h,000h,008h
+db 00Fh,080h,000h,000h
+db 030h,000h,000h,000h
 
-alien_right dw 16,8,4
-db 020h,000h,000h,000h
-db 002h,080h,0FCh,000h
-db 000h,025h,05Ah,0A0h
-db 002h,002h,008h,002h
-db 008h,000h,030h,000h
-db 000h,0AAh,0FEh,000h
-db 000h,081h,0F4h,02Ah
-db 000h,008h,002h,000h
+alien_right dw 16,16,4
+db 002h,002h,000h,000h
+db 003h,0C3h,0C0h,000h
+db 080h,0BBh,0E0h,030h
+db 0F8h,02Dh,07Eh,0BCh
+db 02Fh,0FFh,0DFh,0A6h
+db 02Ah,000h,0B7h,080h
+db 000h,000h,00Bh,0E0h
+db 000h,000h,000h,0B8h
+db 003h,083h,080h,000h
+db 001h,05Dh,040h,020h
+db 0E0h,02Fh,0F8h,038h
+db 03Eh,0AFh,05Fh,0FEh
+db 025h,0A9h,0FFh,082h
+db 020h,000h,027h,0E0h
+db 000h,000h,002h,0F0h
+db 000h,000h,000h,00Ch
 
-alien_ship dw 16,8,4
-db 00h,020h,00h,080h
-db 00h,0AAh,0AAh,0A0h
-db 0Ah,09h,06h,0Ah
-db 00h,080h,0A0h,020h
-db 00h,08h,02h,00h
-db 02h,020h,00h,088h
-db 02h,02h,058h,08h
-db 00h,02Ah,0AAh,080h
+alien_ship dw 16,16,4
+db 000h,020h,008h,000h
+db 000h,0B8h,02Eh,000h
+db 020h,0BFh,0FEh,008h
+db 0B2h,0F9h,06Fh,08Eh
+db 0BEh,0BDh,07Eh,0BEh
+db 0A0h,02Fh,0F8h,00Ah
+db 000h,00Bh,0E0h,000h
+db 000h,003h,0C0h,000h
+db 000h,030h,00Ch,000h
+db 000h,057h,0D5h,000h
+db 030h,0BBh,0EEh,00Ch
+db 0BFh,0F9h,06Fh,0FEh
+db 0B9h,06Fh,0F9h,06Eh
+db 080h,02Dh,078h,002h
+db 000h,00Bh,0E0h,000h
+db 000h,002h,080h,000h
+
 ; 8x8 reduction of vert_space_ship, retaining nonzero colors in each 2x2 block.
 space_ship dw 8,8,2
 db 00h,080h
@@ -425,78 +451,62 @@ db 03h,0FCh
 db 00h,0Ch
 db 0h,0h
 
-; 16x16 mines. Eight rotating spikes around a fixed shaded core.
-mine_0 dw 16,16,4
-db 000h,003h,0C0h,000h
-db 00Fh,002h,080h,0F0h
-db 002h,096h,096h,080h
-db 002h,07Fh,0A9h,080h
-db 0E9h,0AAh,095h,06Bh
-db 000h,069h,055h,000h
-db 00Eh,089h,062h,0B0h
-db 000h,002h,080h,000h
-db 000h,002h,080h,000h
-db 00Eh,089h,062h,0B0h
-db 000h,06Eh,0A9h,000h
-db 0E9h,0AEh,0A5h,06Bh
-db 002h,06Ah,055h,080h
-db 002h,095h,056h,080h
-db 00Fh,002h,080h,0F0h
-db 000h,003h,0C0h,000h
+; 12x12 mines. Eight rotating spikes around a fixed shaded core.
+mine_0 dw 12,12,3
+db 000h,03Ch,000h
+db 00Ah,014h,0A0h
+db 001h,0FAh,040h
+db 0E6h,0A9h,05Bh
+db 009h,055h,060h
+db 000h,028h,000h
+db 000h,028h,000h
+db 009h,069h,060h
+db 0E6h,0FAh,05Bh
+db 001h,0A5h,040h
+db 00Ah,014h,0A0h
+db 000h,03Ch,000h
 
-mine_1 dw 16,16,4
-db 000h,000h,030h,000h
-db 003h,0A0h,0A0h,000h
-db 000h,096h,096h,0ACh
-db 0EAh,07Fh,0A9h,080h
-db 001h,0AAh,095h,068h
-db 00Ah,069h,055h,000h
-db 03Ch,009h,06Ah,000h
-db 000h,00Ah,003h,0C0h
-db 003h,0C0h,0A0h,000h
-db 000h,0A9h,060h,03Ch
-db 000h,06Eh,0A9h,0A0h
-db 029h,0AEh,0A5h,040h
-db 002h,06Ah,055h,0ABh
-db 03Ah,095h,056h,000h
-db 000h,00Ah,00Ah,0C0h
-db 000h,00Ch,000h,000h
+mine_1 dw 12,12,3
+db 000h,00Fh,000h
+db 002h,096h,00Ch
+db 0E9h,0FAh,060h
+db 006h,0A9h,05Bh
+db 039h,055h,040h
+db 000h,0A0h,0F0h
+db 00Fh,00Ah,000h
+db 001h,069h,06Ch
+db 0E6h,0FAh,050h
+db 009h,0A5h,06Bh
+db 030h,096h,080h
+db 000h,0F0h,000h
 
-mine_2 dw 16,16,4
-db 000h,030h,00Ch,000h
-db 000h,028h,028h,000h
-db 030h,016h,094h,00Ch
-db 00Ah,07Fh,0A9h,0A0h
-db 001h,0AAh,095h,040h
-db 0FAh,069h,055h,0AFh
-db 000h,029h,068h,000h
-db 000h,0F0h,00Fh,000h
-db 000h,0F0h,00Fh,000h
-db 000h,029h,068h,000h
-db 0FAh,06Eh,0A9h,0AFh
-db 001h,0AEh,0A5h,040h
-db 00Ah,06Ah,055h,0A0h
-db 030h,015h,054h,00Ch
-db 000h,028h,028h,000h
-db 000h,030h,00Ch,000h
+mine_2 dw 12,12,3
+db 003h,000h,0C0h
+db 000h,096h,000h
+db 029h,0FAh,068h
+db 006h,0A9h,050h
+db 0F1h,055h,04Fh
+db 003h,082h,0C0h
+db 003h,082h,0C0h
+db 0F1h,069h,04Fh
+db 006h,0FAh,050h
+db 029h,0A5h,068h
+db 000h,096h,000h
+db 003h,000h,0C0h
 
-mine_3 dw 16,16,4
-db 000h,00Ch,000h,000h
-db 000h,00Ah,00Ah,0C0h
-db 03Ah,096h,096h,000h
-db 002h,07Fh,0A9h,0ABh
-db 029h,0AAh,095h,040h
-db 000h,069h,055h,0A0h
-db 000h,0A9h,060h,03Ch
-db 003h,0C0h,0A0h,000h
-db 000h,00Ah,003h,0C0h
-db 03Ch,009h,06Ah,000h
-db 00Ah,06Eh,0A9h,000h
-db 001h,0AEh,0A5h,068h
-db 0EAh,06Ah,055h,080h
-db 000h,095h,056h,0ACh
-db 003h,0A0h,0A0h,000h
-db 000h,000h,030h,000h
+mine_3 dw 12,12,3
+db 000h,0F0h,000h
+db 030h,096h,080h
+db 009h,0FAh,06Bh
+db 0E6h,0A9h,050h
+db 001h,055h,06Ch
+db 00Fh,00Ah,000h
+db 000h,0A0h,0F0h
+db 039h,069h,040h
+db 006h,0FAh,05Bh
+db 0E9h,0A5h,060h
+db 002h,096h,00Ch
+db 000h,00Fh,000h
 
 boss_ship dw 64,32,16
     db 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

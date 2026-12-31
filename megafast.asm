@@ -889,7 +889,7 @@ draw_sprite:
     jmp .done
 
 .draw_rows:
-    ; Use byte copies only for a row that crosses the bank boundary.
+    ; Odd byte counts and bank crossings both require byte copies.
     push di
     push ax
     mov ax, di
@@ -897,7 +897,9 @@ draw_sprite:
     add ax, dx
     cmp ax, 2000h
     pop ax
-    ja .wrapped_row
+    ja .byte_row
+    test dl, 1
+    jnz .byte_row
     push di
     mov cx, dx
     shr cx, 1
@@ -916,7 +918,7 @@ draw_sprite:
     shr cx, 1
     rep movsw
     jmp .row_done
-.wrapped_row:
+.byte_row:
     push ax
     mov cx, dx
 .wrapped_byte:
@@ -1362,13 +1364,15 @@ clear_sprite:
     and ax, 1FFFh
     add ax, dx
     cmp ax, 2000h
-    ja .wrapped_row
+    ja .byte_row
+    test dl, 1
+    jnz .byte_row
     xor ax, ax
     mov cx, dx
     shr cx, 1
     rep stosw
     jmp .row_done
-.wrapped_row:
+.byte_row:
     xor ax, ax
     mov cx, dx
 .wrapped_byte:

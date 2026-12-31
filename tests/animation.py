@@ -7,13 +7,14 @@ from types import SimpleNamespace
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_16
 from unicorn.x86_const import (
+    UC_X86_REG_BX, UC_X86_REG_CX, UC_X86_REG_DI, UC_X86_REG_ES,
     UC_X86_REG_AX, UC_X86_REG_DX, UC_X86_REG_IP, UC_X86_REG_SI, UC_X86_REG_SP,
 )
 
 # Export addresses from the real program without shipping a test table in the COM.
 names = """
-runbook_reset runbook_tick sprites_list next_event test_events
-missile_right missile_left alien_left alien_right boss_ship boss_active
+draw_sprite clear_sprite runbook_reset runbook_tick sprites_list next_event test_events
+missile_right missile_left alien_ship alien_left alien_right boss_ship boss_active
 asteroid asteroid_90 asteroid_180 asteroid_270 start_addr
 explode_1 explode_2 explode_3 explode_4
 thrust_left_1 thrust_left_2 thrust_left_3 thrust_right_1 thrust_right_2 thrust_right_3
@@ -185,4 +186,31 @@ for bitmap in explosions:
 tick()
 assert byte(boss + sym.SPRITE_COLLIDE) == 6 and word(sym.score) == 1000
 encounter()
+# Exercise both odd and even byte widths at normal and wrapping CGA addresses.
+video = 0x20000
+cpu.reg_write(UC_X86_REG_ES, video >> 4)
+mines = [sym.mine_0, sym.mine_1, sym.mine_2, sym.mine_3]
+fighters = [sym.alien_ship, sym.alien_left, sym.alien_right]
+for bitmap in mines + fighters:
+    size = 16 if bitmap in fighters else 12
+    stride = size // 4
+    assert cpu.mem_read(bitmap, 6) == pack("<HHH", size, size, stride)
+    for offset in (100, 8190):
+        expected = bytearray(16384)
+        for row in range(size):
+            for col in range(stride):
+                addr = (row//(size//2))*8192 + (offset + (row%(size//2))*80 + col) % 8192
+                expected[addr] = byte(bitmap + 6 + row*stride + col)
+        cpu.mem_write(video + (offset+stride-1) % 8192, b"\x01")
+        cpu.mem_write(rock + sym.SPRITE_COLLIDE, b"\x00")
+        cpu.reg_write(UC_X86_REG_BX, rock + sym.SPRITE_COLLIDE)
+        cpu.reg_write(UC_X86_REG_SI, bitmap + 6)
+        for routine in (sym.draw_sprite, sym.clear_sprite):
+            cpu.reg_write(UC_X86_REG_DI, offset)
+            cpu.reg_write(UC_X86_REG_CX, size)
+            cpu.reg_write(UC_X86_REG_DX, stride)
+            call(routine)
+            assert byte(rock + sym.SPRITE_COLLIDE) == 1
+            assert cpu.mem_read(video, 16384) == expected
+            expected = bytearray(16384)
 print("Animation and boss checks passed")
